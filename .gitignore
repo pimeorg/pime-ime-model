@@ -1,0 +1,29 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+runtime/c/build/
+runtime/pime_backend/build/
+build/
+dist/
+*.dll
+*.exe
+*.so
+*.dylib
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+
+# Training intermediates, logs, and raw/third-party corpora
+logs/
+*.pt
+*.pth
+*.ckpt
+*.bin
+artifacts/corpus/
+artifacts/tokens/
+artifacts/checkpoints/
+artifacts/wetype_*.json

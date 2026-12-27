@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IME-5.5M Browser Demo (Zero-Dependency On-Device)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .row { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    select, input[type=file], button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; }
+    textarea { width: 100%; height: 110px; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 1.1rem; box-sizing: border-box; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip { background: #2563eb; color: #fff; border: none; border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 0.95rem; }
+    .chip:hover { background: #1d4ed8; }
+    .ghost { margin-top: 12px; padding: 10px 14px; background: #1e293b; border-left: 3px solid #38bdf8; border-radius: 6px; font-size: 0.95rem; }
+    .meta { color: #94a3b8; font-size: 0.82rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>IME-5.5M 中英混输超小上下文预测（纯浏览器本地运行）</h1>
+  <div class="sub">选择本地 <code>ime_5m_q4.imebin</code> (~3.8 MB) 即可零服务器实时预测与整句联想。</div>
+  <div class="row">
+    <input type="file" id="fileInput" accept=".imebin" />
+    <select id="domain">
+      <option value="6">聊天 IM (&lt;APP_IM&gt;)</option>
+      <option value="8">代码/技术 (&lt;APP_CODE&gt;)</option>
+      <option value="7">文档写作 (&lt;APP_DOC&gt;)</option>
+      <option value="9">搜索框 (&lt;APP_SEARCH&gt;)</option>
+    </select>
+    <span id="status" class="meta">等待加载模型...</span>
+  </div>
+  <textarea id="input" placeholder="输入中文、英文或中英混输，例如：帮我 review 一下这个"></textarea>
+  <div class="chips" id="chips"></div>
+  <div class="ghost" id="ghost">Ghost-Text 联想：—</div>
+  <div class="meta" id="perf"></div>
+
+  <script type="module">
+    import { IMEModel } from "./ime_engine.mjs";
+    let model = null, ctx = null;
+    const statusEl = document.getElementById("status");
+    const inputEl = document.getElementById("input");
+    const domainEl = document.getElementById("domain");
+    const chipsEl = document.getElementById("chips");
+    const ghostEl = document.getElementById("ghost");
+    const perfEl = document.getElementById("perf");
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const t0 = performance.now();
+      const buf = await f.arrayBuffer();
+      model = new IMEModel(buf);
+      ctx = model.createContext();
+      statusEl.textContent = `已加载 ${f.name} (${(buf.byteLength / 1048576).toFixed(2)} MB, ${(performance.now() - t0).toFixed(0)} ms)`;
+      runPredict();
+    });
+
+    function runPredict() {
+      if (!ctx) return;
+      const text = inputEl.value;
+      if (!text) return;
+      const t0 = performance.now();
+      ctx.reset();
+      ctx.feedText(text, Number(domainEl.value));
+      const preds = ctx.predictNext(6);
+      const t1 = performance.now();
+      const ghost = ctx.predictGhost(5);
+      const t2 = performance.now();
+
+      chipsEl.innerHTML = "";
+      for (const p of preds) {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = `${p.text} (${(p.prob * 100).toFixed(1)}%)`;
+        btn.onclick = () => { inputEl.value += p.text; runPredict(); };
+        chipsEl.appendChild(btn);
+      }
+      ghostEl.textContent = `Ghost-Text 联想：${text}${ghost}`;
+      perfEl.textContent = `上下文 ${ctx.curLen} tokens | 首词预测 ${(t1 - t0).toFixed(1)} ms | 整句联想 ${(t2 - t1).toFixed(1)} ms`;
+    }
+
+    inputEl.addEventListener("input", runPredict);
+    domainEl.addEventListener("change", runPredict);
+  </script>
+</body>
+</html>

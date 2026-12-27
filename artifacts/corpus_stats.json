@@ -1,0 +1,17 @@
+{
+  "unique_clean_docs": 2666433,
+  "duplicates_dropped": 591021,
+  "unique_by_lang": {
+    "zh": 1158508,
+    "en": 972902,
+    "mixed": 535023
+  },
+  "train_docs_after_upsample": 3652805,
+  "train_total_chars": 682939785,
+  "val_docs": 40440,
+  "val_by_lang": {
+    "zh": 17612,
+    "en": 14777,
+    "mixed": 8051
+  }
+}
