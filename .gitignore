@@ -27,3 +27,4 @@ artifacts/corpus/
 artifacts/tokens/
 artifacts/checkpoints/
 artifacts/wetype_*.json
+artifacts/v4_dashboard_cache.json

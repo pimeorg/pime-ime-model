@@ -1,0 +1,8032 @@
+[
+  {
+    "id": "hf_001",
+    "category": "highfreq_nonreg",
+    "before": "为什么",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "buxing",
+    "expected": "不行",
+    "candidates": [
+      "不行",
+      "步行",
+      "不兴",
+      "不幸",
+      "不姓"
+    ]
+  },
+  {
+    "id": "hf_002",
+    "category": "highfreq_nonreg",
+    "before": "我好像",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wangle",
+    "expected": "忘了",
+    "candidates": [
+      "忘了",
+      "望了",
+      "亡了",
+      "玩过了",
+      "旺了"
+    ]
+  },
+  {
+    "id": "hf_003",
+    "category": "highfreq_nonreg",
+    "before": "把模型部署到",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianshang",
+    "expected": "线上",
+    "candidates": [
+      "线上",
+      "相上",
+      "想上",
+      "显上",
+      "先上"
+    ]
+  },
+  {
+    "id": "hf_004",
+    "category": "highfreq_nonreg",
+    "before": "把",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "moxing",
+    "expected": "模型",
+    "candidates": [
+      "模型",
+      "魔星",
+      "魔性",
+      "墨刑",
+      "末行"
+    ]
+  },
+  {
+    "id": "hf_005",
+    "category": "highfreq_nonreg",
+    "before": "我",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "haoxiang",
+    "expected": "好像",
+    "candidates": [
+      "好像",
+      "好想",
+      "好香",
+      "号向",
+      "豪享"
+    ]
+  },
+  {
+    "id": "hf_006",
+    "category": "highfreq_nonreg",
+    "before": "向",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "lingdao",
+    "expected": "领导",
+    "candidates": [
+      "领导",
+      "领到",
+      "灵道",
+      "另到",
+      "零到"
+    ]
+  },
+  {
+    "id": "hf_007",
+    "category": "highfreq_nonreg",
+    "before": "你连语料",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "jiagou",
+    "expected": "架构",
+    "candidates": [
+      "架构",
+      "家狗",
+      "加购",
+      "甲沟",
+      "建构"
+    ]
+  },
+  {
+    "id": "hf_008",
+    "category": "highfreq_nonreg",
+    "before": "我怎么",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ganjue",
+    "expected": "感觉",
+    "candidates": [
+      "感觉",
+      "敢觉",
+      "干绝",
+      "甘决",
+      "赶脚"
+    ]
+  },
+  {
+    "id": "hf_009",
+    "category": "highfreq_nonreg",
+    "before": "这个模型",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xiaoguo",
+    "expected": "效果",
+    "candidates": [
+      "效果",
+      "小果",
+      "消过",
+      "笑过",
+      "校果"
+    ]
+  },
+  {
+    "id": "hf_010",
+    "category": "highfreq_nonreg",
+    "before": "需要大量",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shijian",
+    "expected": "时间",
+    "candidates": [
+      "时间",
+      "14:41",
+      "世间",
+      "实践",
+      "事件"
+    ]
+  },
+  {
+    "id": "hf_011",
+    "category": "highfreq_nonreg",
+    "before": "关掉这个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chuangkou",
+    "expected": "窗口",
+    "candidates": [
+      "窗口",
+      "仓库",
+      "藏口",
+      "创口",
+      "床口"
+    ]
+  },
+  {
+    "id": "hf_012",
+    "category": "highfreq_nonreg",
+    "before": "新建一个代码",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cangku",
+    "expected": "仓库",
+    "candidates": [
+      "仓库",
+      "窗口",
+      "藏库",
+      "创库",
+      "苍酷"
+    ]
+  },
+  {
+    "id": "hf_013",
+    "category": "highfreq_nonreg",
+    "before": "用这台",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "diannao",
+    "expected": "电脑",
+    "candidates": [
+      "电脑",
+      "电恼",
+      "点脑",
+      "电闹",
+      "典脑"
+    ]
+  },
+  {
+    "id": "hf_014",
+    "category": "highfreq_nonreg",
+    "before": "今天天气真",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "bucuo",
+    "expected": "不错",
+    "candidates": [
+      "不错",
+      "不搓",
+      "不措",
+      "补错",
+      "步错"
+    ]
+  },
+  {
+    "id": "hf_015",
+    "category": "highfreq_nonreg",
+    "before": "你别",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zheyang",
+    "expected": "这样",
+    "candidates": [
+      "这样",
+      "遮阳",
+      "折扬",
+      "这养",
+      "哲阳"
+    ]
+  },
+  {
+    "id": "hf_016",
+    "category": "highfreq_nonreg",
+    "before": "我怎么",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhidao",
+    "expected": "知道",
+    "candidates": [
+      "知道",
+      "指导",
+      "直道",
+      "制导",
+      "职道"
+    ]
+  },
+  {
+    "id": "hf_017",
+    "category": "highfreq_nonreg",
+    "before": "这家店的菜真",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "haochi",
+    "expected": "好吃",
+    "candidates": [
+      "好吃",
+      "号吃",
+      "豪吃",
+      "好迟",
+      "浩驰"
+    ]
+  },
+  {
+    "id": "hf_018",
+    "category": "highfreq_nonreg",
+    "before": "明天早上",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jidian",
+    "expected": "几点",
+    "candidates": [
+      "几点",
+      "机电",
+      "积淀",
+      "基点",
+      "祭奠"
+    ]
+  },
+  {
+    "id": "hf_019",
+    "category": "highfreq_nonreg",
+    "before": "你这是什么",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yisi",
+    "expected": "意思",
+    "candidates": [
+      "意思",
+      "一丝",
+      "疑似",
+      "遗思",
+      "已死"
+    ]
+  },
+  {
+    "id": "hf_020",
+    "category": "highfreq_nonreg",
+    "before": "别担心，",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "meishi",
+    "expected": "没事",
+    "candidates": [
+      "没事",
+      "美食",
+      "美式",
+      "每时",
+      "没市"
+    ]
+  },
+  {
+    "id": "hf_021",
+    "category": "highfreq_nonreg",
+    "before": "这个功能还没",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zuowan",
+    "expected": "做完",
+    "candidates": [
+      "做完",
+      "坐完",
+      "昨晚",
+      "左弯",
+      "作完"
+    ]
+  },
+  {
+    "id": "hf_022",
+    "category": "highfreq_nonreg",
+    "before": "手机快没",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dianle",
+    "expected": "电了",
+    "candidates": [
+      "电了",
+      "点了",
+      "店了",
+      "垫了",
+      "典了"
+    ]
+  },
+  {
+    "id": "hf_023",
+    "category": "highfreq_nonreg",
+    "before": "周末去哪里",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wan",
+    "expected": "玩",
+    "candidates": [
+      "玩",
+      "晚",
+      "完",
+      "万",
+      "碗"
+    ]
+  },
+  {
+    "id": "hf_024",
+    "category": "highfreq_nonreg",
+    "before": "这是一个很好的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jihui",
+    "expected": "机会",
+    "candidates": [
+      "机会",
+      "集会",
+      "忌讳",
+      "几回",
+      "记会"
+    ]
+  },
+  {
+    "id": "hf_025",
+    "category": "highfreq_nonreg",
+    "before": "晚饭你想吃",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shenme",
+    "expected": "什么",
+    "candidates": [
+      "什么",
+      "神么",
+      "深么",
+      "甚么",
+      "申么"
+    ]
+  },
+  {
+    "id": "hf_026",
+    "category": "highfreq_nonreg",
+    "before": "下班以后一起",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chifan",
+    "expected": "吃饭",
+    "candidates": [
+      "吃饭",
+      "迟返",
+      "痴烦",
+      "持繁",
+      "尺范"
+    ]
+  },
+  {
+    "id": "hf_027",
+    "category": "highfreq_nonreg",
+    "before": "我先回家",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiuxi",
+    "expected": "休息",
+    "candidates": [
+      "休息",
+      "修习",
+      "秀戏",
+      "休洗",
+      "羞喜"
+    ]
+  },
+  {
+    "id": "hf_028",
+    "category": "highfreq_nonreg",
+    "before": "今天实在太",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "leile",
+    "expected": "累了",
+    "candidates": [
+      "累了",
+      "雷了",
+      "类了",
+      "泪了",
+      "垒了"
+    ]
+  },
+  {
+    "id": "hf_029",
+    "category": "highfreq_nonreg",
+    "before": "帮我看一下这个",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "wenti",
+    "expected": "问题",
+    "candidates": [
+      "问题",
+      "文题",
+      "温体",
+      "稳提",
+      "闻啼"
+    ]
+  },
+  {
+    "id": "hf_030",
+    "category": "highfreq_nonreg",
+    "before": "大家先想个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "banfa",
+    "expected": "办法",
+    "candidates": [
+      "办法",
+      "颁发",
+      "班发",
+      "半发",
+      "板法"
+    ]
+  },
+  {
+    "id": "hf_031",
+    "category": "highfreq_nonreg",
+    "before": "我刚发现一个",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cuowu",
+    "expected": "错误",
+    "candidates": [
+      "错误",
+      "措辞",
+      "错物",
+      "挫物",
+      "搓误"
+    ]
+  },
+  {
+    "id": "hf_032",
+    "category": "highfreq_nonreg",
+    "before": "先把代码",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "tijiao",
+    "expected": "提交",
+    "candidates": [
+      "提交",
+      "体检",
+      "提价",
+      "体健",
+      "踢脚"
+    ]
+  },
+  {
+    "id": "hf_033",
+    "category": "highfreq_nonreg",
+    "before": "这个方案我觉得",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "keyi",
+    "expected": "可以",
+    "candidates": [
+      "可以",
+      "刻意",
+      "可疑",
+      "客意",
+      "科仪"
+    ]
+  },
+  {
+    "id": "hf_034",
+    "category": "highfreq_nonreg",
+    "before": "等我把手头的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gongzuo",
+    "expected": "工作",
+    "candidates": [
+      "工作",
+      "公作",
+      "共做",
+      "攻作",
+      "工座"
+    ]
+  },
+  {
+    "id": "hf_035",
+    "category": "highfreq_nonreg",
+    "before": "麻烦你把文件",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fageiwo",
+    "expected": "发给我",
+    "candidates": [
+      "发给我",
+      "罚给我",
+      "法给我",
+      "发给握",
+      "伐给我"
+    ]
+  },
+  {
+    "id": "hf_036",
+    "category": "highfreq_nonreg",
+    "before": "刚才开会讨论了",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jindu",
+    "expected": "进度",
+    "candidates": [
+      "进度",
+      "进驻",
+      "金度",
+      "近度",
+      "禁毒"
+    ]
+  },
+  {
+    "id": "hf_037",
+    "category": "highfreq_nonreg",
+    "before": "你什么时候",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huilai",
+    "expected": "回来",
+    "candidates": [
+      "回来",
+      "灰来",
+      "会来",
+      "惠来",
+      "悔来"
+    ]
+  },
+  {
+    "id": "hf_038",
+    "category": "highfreq_nonreg",
+    "before": "外面好像开始",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiayu",
+    "expected": "下雨",
+    "candidates": [
+      "下雨",
+      "下鱼",
+      "夏雨",
+      "狭域",
+      "下狱"
+    ]
+  },
+  {
+    "id": "hf_039",
+    "category": "highfreq_nonreg",
+    "before": "出门记得带把",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yusan",
+    "expected": "雨伞",
+    "candidates": [
+      "雨伞",
+      "预算",
+      "玉山",
+      "宇三",
+      "余三"
+    ]
+  },
+  {
+    "id": "hf_040",
+    "category": "highfreq_nonreg",
+    "before": "这件衣服穿起来很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shufu",
+    "expected": "舒服",
+    "candidates": [
+      "舒服",
+      "束缚",
+      "书府",
+      "叔父",
+      "输服"
+    ]
+  },
+  {
+    "id": "hf_041",
+    "category": "highfreq_nonreg",
+    "before": "太晚了早点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shuijiao",
+    "expected": "睡觉",
+    "candidates": [
+      "睡觉",
+      "水饺",
+      "税缴",
+      "睡着",
+      "谁叫"
+    ]
+  },
+  {
+    "id": "hf_042",
+    "category": "highfreq_nonreg",
+    "before": "明天上午十点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kaihui",
+    "expected": "开会",
+    "candidates": [
+      "开会",
+      "开回",
+      "凯汇",
+      "开毁",
+      "开慧"
+    ]
+  },
+  {
+    "id": "hf_043",
+    "category": "highfreq_nonreg",
+    "before": "这段代码需要",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "chonggou",
+    "expected": "重构",
+    "candidates": [
+      "重构",
+      "重购",
+      "虫沟",
+      "充够",
+      "崇构"
+    ]
+  },
+  {
+    "id": "hf_044",
+    "category": "highfreq_nonreg",
+    "before": "查一下服务器",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "rizhi",
+    "expected": "日志",
+    "candidates": [
+      "日志",
+      "日值",
+      "日制",
+      "日智",
+      "日纸"
+    ]
+  },
+  {
+    "id": "hf_045",
+    "category": "highfreq_nonreg",
+    "before": "重启一下测试",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "huanjing",
+    "expected": "环境",
+    "candidates": [
+      "环境",
+      "幻境",
+      "换镜",
+      "欢敬",
+      "缓进"
+    ]
+  },
+  {
+    "id": "hf_046",
+    "category": "highfreq_nonreg",
+    "before": "这个接口返回",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "baocuo",
+    "expected": "报错",
+    "candidates": [
+      "报错",
+      "包错",
+      "保错",
+      "报酬",
+      "宝错"
+    ]
+  },
+  {
+    "id": "hf_047",
+    "category": "highfreq_nonreg",
+    "before": "数据库连接",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "chaoshi",
+    "expected": "超时",
+    "candidates": [
+      "超时",
+      "超市",
+      "潮湿",
+      "朝市",
+      "抄诗"
+    ]
+  },
+  {
+    "id": "hf_048",
+    "category": "highfreq_nonreg",
+    "before": "把配置文件",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "baocun",
+    "expected": "保存",
+    "candidates": [
+      "保存",
+      "包村",
+      "报存",
+      "保寸",
+      "抱存"
+    ]
+  },
+  {
+    "id": "hf_049",
+    "category": "highfreq_nonreg",
+    "before": "记得拉取最新",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "fenzhi",
+    "expected": "分支",
+    "candidates": [
+      "分支",
+      "分值",
+      "粉质",
+      "分治",
+      "分址"
+    ]
+  },
+  {
+    "id": "hf_050",
+    "category": "highfreq_nonreg",
+    "before": "这一步的逻辑很",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "jiandan",
+    "expected": "简单",
+    "candidates": [
+      "简单",
+      "煎蛋",
+      "剪单",
+      "检单",
+      "间断"
+    ]
+  },
+  {
+    "id": "hf_051",
+    "category": "highfreq_nonreg",
+    "before": "我刚收到你的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiaoxi",
+    "expected": "消息",
+    "candidates": [
+      "消息",
+      "消西",
+      "小溪",
+      "销息",
+      "笑嘻"
+    ]
+  },
+  {
+    "id": "hf_052",
+    "category": "highfreq_nonreg",
+    "before": "有空的时候",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "lianxi",
+    "expected": "联系",
+    "candidates": [
+      "联系",
+      "练习",
+      "连系",
+      "联席",
+      "怜惜"
+    ]
+  },
+  {
+    "id": "hf_053",
+    "category": "highfreq_nonreg",
+    "before": "非常感谢你的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "bangzhu",
+    "expected": "帮助",
+    "candidates": [
+      "帮助",
+      "帮主",
+      "绑住",
+      "榜主",
+      "棒柱"
+    ]
+  },
+  {
+    "id": "hf_054",
+    "category": "highfreq_nonreg",
+    "before": "不好意思让你",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiudeng",
+    "expected": "久等",
+    "candidates": [
+      "久等",
+      "就等",
+      "旧灯",
+      "酒登",
+      "九等"
+    ]
+  },
+  {
+    "id": "hf_055",
+    "category": "highfreq_nonreg",
+    "before": "咱们周末去看",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dianying",
+    "expected": "电影",
+    "candidates": [
+      "电影",
+      "电盈",
+      "点映",
+      "典影",
+      "垫影"
+    ]
+  },
+  {
+    "id": "hf_056",
+    "category": "highfreq_nonreg",
+    "before": "这首歌真的很好",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ting",
+    "expected": "听",
+    "candidates": [
+      "听",
+      "停",
+      "挺",
+      "庭",
+      "厅"
+    ]
+  },
+  {
+    "id": "hf_057",
+    "category": "highfreq_nonreg",
+    "before": "刚才路过那家",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kafeidian",
+    "expected": "咖啡店",
+    "candidates": [
+      "咖啡店",
+      "咖啡点",
+      "卡费店",
+      "咖菲店",
+      "咖啡垫"
+    ]
+  },
+  {
+    "id": "hf_058",
+    "category": "highfreq_nonreg",
+    "before": "我先去楼下买杯",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "naicha",
+    "expected": "奶茶",
+    "candidates": [
+      "奶茶",
+      "耐查",
+      "乃差",
+      "奶插",
+      "耐插"
+    ]
+  },
+  {
+    "id": "hf_059",
+    "category": "highfreq_nonreg",
+    "before": "这个价格确实有点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "guile",
+    "expected": "贵了",
+    "candidates": [
+      "贵了",
+      "归了",
+      "鬼了",
+      "跪了",
+      "轨了"
+    ]
+  },
+  {
+    "id": "hf_060",
+    "category": "highfreq_nonreg",
+    "before": "快递显示今天下午",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "songda",
+    "expected": "送达",
+    "candidates": [
+      "送达",
+      "松大",
+      "宋大",
+      "颂大",
+      "耸大"
+    ]
+  },
+  {
+    "id": "hf_061",
+    "category": "highfreq_nonreg",
+    "before": "请核对一下收货",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dizhi",
+    "expected": "地址",
+    "candidates": [
+      "地址",
+      "抵制",
+      "地质",
+      "底质",
+      "帝制"
+    ]
+  },
+  {
+    "id": "hf_062",
+    "category": "highfreq_nonreg",
+    "before": "把发票信息填",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qinchu",
+    "expected": "清楚",
+    "candidates": [
+      "清楚",
+      "青楚",
+      "情楚",
+      "轻触",
+      "清处"
+    ]
+  },
+  {
+    "id": "hf_063",
+    "category": "highfreq_nonreg",
+    "before": "会议纪要我已经",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhengli",
+    "expected": "整理",
+    "candidates": [
+      "整理",
+      "正理",
+      "政理",
+      "争理",
+      "整粒"
+    ]
+  },
+  {
+    "id": "hf_064",
+    "category": "highfreq_nonreg",
+    "before": "这份合同的条款很",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "mingque",
+    "expected": "明确",
+    "candidates": [
+      "明确",
+      "名鹊",
+      "明缺",
+      "铭确",
+      "命确"
+    ]
+  },
+  {
+    "id": "hf_065",
+    "category": "highfreq_nonreg",
+    "before": "我们需要尽快",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "queren",
+    "expected": "确认",
+    "candidates": [
+      "确认",
+      "缺人",
+      "劝人",
+      "确任",
+      "权人"
+    ]
+  },
+  {
+    "id": "hf_066",
+    "category": "highfreq_nonreg",
+    "before": "客户对这个版本很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "manyi",
+    "expected": "满意",
+    "candidates": [
+      "满意",
+      "慢移",
+      "漫溢",
+      "满艺",
+      "蛮夷"
+    ]
+  },
+  {
+    "id": "hf_067",
+    "category": "highfreq_nonreg",
+    "before": "下周一早上按时",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shangban",
+    "expected": "上班",
+    "candidates": [
+      "上班",
+      "上板",
+      "商办",
+      "伤疤",
+      "上版"
+    ]
+  },
+  {
+    "id": "hf_068",
+    "category": "highfreq_nonreg",
+    "before": "今天堵车差点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chidao",
+    "expected": "迟到",
+    "candidates": [
+      "迟到",
+      "吃道",
+      "持刀",
+      "赤道",
+      "齿道"
+    ]
+  },
+  {
+    "id": "hf_069",
+    "category": "highfreq_nonreg",
+    "before": "地铁站离公司很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jin",
+    "expected": "近",
+    "candidates": [
+      "近",
+      "进",
+      "金",
+      "今",
+      "紧"
+    ]
+  },
+  {
+    "id": "hf_070",
+    "category": "highfreq_nonreg",
+    "before": "记得把空调温度调",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gaoyidian",
+    "expected": "高一点",
+    "candidates": [
+      "高一点",
+      "搞一点",
+      "告一点",
+      "糕一点",
+      "稿一点"
+    ]
+  },
+  {
+    "id": "hf_071",
+    "category": "highfreq_nonreg",
+    "before": "这个按钮点下去没",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "fanying",
+    "expected": "反应",
+    "candidates": [
+      "反应",
+      "反映",
+      "放映",
+      "帆影",
+      "翻印"
+    ]
+  },
+  {
+    "id": "hf_072",
+    "category": "highfreq_nonreg",
+    "before": "页面加载速度有点",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "man",
+    "expected": "慢",
+    "candidates": [
+      "慢",
+      "满",
+      "漫",
+      "蛮",
+      "曼"
+    ]
+  },
+  {
+    "id": "hf_073",
+    "category": "highfreq_nonreg",
+    "before": "帮我复现一下这个",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianxiang",
+    "expected": "现象",
+    "candidates": [
+      "现象",
+      "现向",
+      "线象",
+      "县乡",
+      "仙乡"
+    ]
+  },
+  {
+    "id": "hf_074",
+    "category": "highfreq_nonreg",
+    "before": "内存占用突然",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "biaosheng",
+    "expected": "飙升",
+    "candidates": [
+      "飙升",
+      "标升",
+      "表生",
+      "表声",
+      "标生"
+    ]
+  },
+  {
+    "id": "hf_075",
+    "category": "highfreq_nonreg",
+    "before": "先跑一遍单元",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ceshi",
+    "expected": "测试",
+    "candidates": [
+      "测试",
+      "侧室",
+      "册史",
+      "厕室",
+      "策士"
+    ]
+  },
+  {
+    "id": "hf_076",
+    "category": "highfreq_nonreg",
+    "before": "训练损失一直在",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xiajiang",
+    "expected": "下降",
+    "candidates": [
+      "下降",
+      "下将",
+      "夏江",
+      "狭江",
+      "下讲"
+    ]
+  },
+  {
+    "id": "hf_077",
+    "category": "highfreq_nonreg",
+    "before": "显存不够就调小",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "piliang",
+    "expected": "批量",
+    "candidates": [
+      "批量",
+      "皮凉",
+      "批亮",
+      "匹量",
+      "僻凉"
+    ]
+  },
+  {
+    "id": "hf_078",
+    "category": "highfreq_nonreg",
+    "before": "把权重文件上传到",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cangku",
+    "expected": "仓库",
+    "candidates": [
+      "仓库",
+      "窗口",
+      "藏库",
+      "创库",
+      "苍酷"
+    ]
+  },
+  {
+    "id": "hf_079",
+    "category": "highfreq_nonreg",
+    "before": "你先别着急",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "manmanlai",
+    "expected": "慢慢来",
+    "candidates": [
+      "慢慢来",
+      "满满来",
+      "漫漫来",
+      "蛮蛮来",
+      "曼曼来"
+    ]
+  },
+  {
+    "id": "hf_080",
+    "category": "highfreq_nonreg",
+    "before": "这个问题我们明天再",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "taolun",
+    "expected": "讨论",
+    "candidates": [
+      "讨论",
+      "套论",
+      "逃论",
+      "陶论",
+      "淘论"
+    ]
+  },
+  {
+    "id": "ls_001",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wozenmeganjuezhemoxingxiaoguohenchane",
+    "expected": "我怎么感觉这模型效果很差呢",
+    "candidates": [
+      "我怎么感觉这模型效果很差呢",
+      "我怎么敢觉着模型效果很差呢",
+      "我怎么感觉着模型效果很差呢",
+      "我怎么干觉这模型效果很差呢"
+    ]
+  },
+  {
+    "id": "ls_002",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianzailianmoxingtongyiyongminglinglai",
+    "expected": "现在练模型统一用命令来",
+    "candidates": [
+      "现在练模型统一用命令来",
+      "现在连模型同意用命令来",
+      "现在连模型统一用命令来",
+      "现在练模型同意用命令来"
+    ]
+  },
+  {
+    "id": "ls_003",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "moxingyedandukaigecangkutijiao",
+    "expected": "模型也单独开个仓库提交",
+    "candidates": [
+      "模型也单独开个仓库提交",
+      "模型也单独开个窗口提交",
+      "魔星也单独开个仓库提交",
+      "模型也单读开个仓库提交"
+    ]
+  },
+  {
+    "id": "ls_004",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jintiantianqizhenhaochuquzouzuoba",
+    "expected": "今天天气真好出去走走吧",
+    "candidates": [
+      "今天天气真好出去走走吧",
+      "今天天气正好出去走走吧",
+      "今天天起真好出去走走吧",
+      "今天天气真好出去做做吧"
+    ]
+  },
+  {
+    "id": "ls_005",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "mingtianzaoshangjiudianbanzaigongsilouxiajian",
+    "expected": "明天早上九点半在公司楼下见",
+    "candidates": [
+      "明天早上九点半在公司楼下见",
+      "明天早上就点班在公司楼下见",
+      "明天早上九点半在公示楼下见",
+      "明天早上九点半在公司楼下建"
+    ]
+  },
+  {
+    "id": "ls_006",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhegezhoumowomenyiqiqukanchangdianyingba",
+    "expected": "这个周末我们一起去看场电影吧",
+    "candidates": [
+      "这个周末我们一起去看场电影吧",
+      "这个周末我们一起去看常电影吧",
+      "这个周莫我们一起去看场电影吧",
+      "这个周末我们已起去看场电影吧"
+    ]
+  },
+  {
+    "id": "ls_007",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wogangcaidaodianhuageinitingjianlemeiyou",
+    "expected": "我刚才打电话给你听见了没有",
+    "candidates": [
+      "我刚才打电话给你听见了没有",
+      "我刚才大电话给你听见了没有",
+      "我刚材打电话给你听见了没有",
+      "我刚才打电话给你听建了没有"
+    ]
+  },
+  {
+    "id": "ls_008",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "nibiekuadaqicilianwentidoumeizhaoqi",
+    "expected": "你别夸大其词连问题都没找齐",
+    "candidates": [
+      "你别夸大其词连问题都没找齐",
+      "你别夸大其次连问题都没找齐",
+      "你别跨大其词连问题都没朝气",
+      "你别夸大其词连文题都没找起"
+    ]
+  },
+  {
+    "id": "ls_009",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianzaimeibiangeyigejiandouyaoshishigeichu",
+    "expected": "现在每变化一个键都要实时给出",
+    "candidates": [
+      "现在每变化一个键都要实时给出",
+      "现在每变化一个件都要事实给出",
+      "现在每变化一个键都要实施给出",
+      "现在美变化一个键都要实时给出"
+    ]
+  },
+  {
+    "id": "ls_010",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhegebanbendeyanchibizhiqiangaohenduo",
+    "expected": "这个版本的延迟比之前高很多",
+    "candidates": [
+      "这个版本的延迟比之前高很多",
+      "这个版本的言辞比之前高很多",
+      "这个半本的延迟比之前高很多",
+      "这个版本的延迟比支前高很多"
+    ]
+  },
+  {
+    "id": "ls_011",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zuijintianqibiandehaolengchumenjideduochuanyidian",
+    "expected": "最近天气变得好冷出门记得多穿一点",
+    "candidates": [
+      "最近天气变得好冷出门记得多穿一点",
+      "最近天气变的好冷出门记得多传一点",
+      "最进天气变得好冷出门记得多穿一点",
+      "最近天气变得好冷出们记得多穿一点"
+    ]
+  },
+  {
+    "id": "ls_012",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "nishangcituijiandenajiacaiguanzhenbucuo",
+    "expected": "你上次推荐的那家菜馆真不错",
+    "candidates": [
+      "你上次推荐的那家菜馆真不错",
+      "你上次推进的那家菜馆真不错",
+      "你上词推荐的那家菜馆真不错",
+      "你上次推荐的那家才馆真不错"
+    ]
+  },
+  {
+    "id": "ls_013",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qinggeweitongshizaixiawuwudianqiantijiaozhoubao",
+    "expected": "请各位同事在下午五点前提交周报",
+    "candidates": [
+      "请各位同事在下午五点前提交周报",
+      "请各位同时在下午五点前提交周报",
+      "请各位同事在下午五点前体检周报",
+      "请各位同事在下午无点前提交周报"
+    ]
+  },
+  {
+    "id": "ls_014",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "bencihuiyizhuyaotaolunxiajidudexiangmuyusuan",
+    "expected": "本次会议主要讨论下季度的项目预算",
+    "candidates": [
+      "本次会议主要讨论下季度的项目预算",
+      "本次回忆主要讨论下季度的项目预算",
+      "本次会议主要讨论下季度的项目雨伞",
+      "本次会议主要套论下季度的项目预算"
+    ]
+  },
+  {
+    "id": "ls_015",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "womashangdaoditiezhanguoshifenzhongjiunengdaojia",
+    "expected": "我马上到地铁站过十分钟就能到家",
+    "candidates": [
+      "我马上到地铁站过十分钟就能到家",
+      "我马上道地铁站过十分钟就能到家",
+      "我马上到地铁站过十分中就能到家",
+      "我马上到地铁战过十分钟就能到家"
+    ]
+  },
+  {
+    "id": "ls_016",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhejianshiqingwomentaoqianguohaoduocile",
+    "expected": "这件事情我们讨论过好多次了",
+    "candidates": [
+      "这件事情我们讨论过好多次了",
+      "这件事情我们套论过好多次了",
+      "这件诗情我们讨论过好多次了",
+      "这件事情我们讨论过好多词了"
+    ]
+  },
+  {
+    "id": "ls_017",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "niyoushijiandehuaibangwokanyixiazhefendongxi",
+    "expected": "你有时间的话帮我看一下这份东西",
+    "candidates": [
+      "你有时间的话帮我看一下这份东西",
+      "你有世间的话帮我看一下这份东西",
+      "你有时间的话帮我看一下这分东西",
+      "你有实践的话帮我看一下这份东西"
+    ]
+  },
+  {
+    "id": "ls_018",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianbashujukupeizhigaohaoranhouchongqifuwu",
+    "expected": "先把数据库配置好然后重启服务",
+    "candidates": [
+      "先把数据库配置好然后重启服务",
+      "先把数据库配制好然后重启服务",
+      "先吧数据库配置好然后重启服务",
+      "先把数据库配置好然后从起服务"
+    ]
+  },
+  {
+    "id": "ls_019",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhegehanshuzaijieduanbianjieshihouhuibao错",
+    "expected": "这个函数在极端边界时候会报错",
+    "candidates": [
+      "这个函数在极端边界时候会报错",
+      "这个函数在阶段边界时候会报错",
+      "这个函数在极端边界时候会包错",
+      "这个函数在极端便界时候会报错"
+    ]
+  },
+  {
+    "id": "ls_020",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiabanhoushuluquchaoshimaidianxinxianshuiguo",
+    "expected": "下班后顺路去超市买点新鲜水果",
+    "candidates": [
+      "下班后顺路去超市买点新鲜水果",
+      "下班后顺路去超时买点新鲜水果",
+      "下班后顺路去超市买点新先水果",
+      "下班后顺录去超市买点新鲜水果"
+    ]
+  },
+  {
+    "id": "ls_021",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wozuotianwanshangaoyekanshuqilaideyouxiewan",
+    "expected": "我昨天晚上熬夜看书起来的有些晚",
+    "candidates": [
+      "我昨天晚上熬夜看书起来的有些晚",
+      "我昨天晚上傲夜看书起来的有些晚",
+      "我昨天晚上熬夜看输起来的有些晚",
+      "我昨天晚上熬夜看书起来的有些完"
+    ]
+  },
+  {
+    "id": "ls_022",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "najiadiandemianbaozhenxiangmeiciluguodouyaomai",
+    "expected": "那家店的面包真香每次路过都要买",
+    "candidates": [
+      "那家店的面包真香每次路过都要买",
+      "那家店的面包真想每次路过都要买",
+      "那家店的面包真香每词路过都要买",
+      "那家点的面包真香每次路过都要买"
+    ]
+  },
+  {
+    "id": "ls_023",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shuangfangjingguochongfengoutongzhongyudachenggongshi",
+    "expected": "双方经过充分沟通终于达成共识",
+    "candidates": [
+      "双方经过充分沟通终于达成共识",
+      "双方经过充分沟通终于达成公式",
+      "双方经过充分沟通终于达成公示",
+      "双方经过充分沟通终于达成公事"
+    ]
+  },
+  {
+    "id": "ls_024",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xiaoquwuyeduinishouqudefeiyongjinxinglegongshi",
+    "expected": "小区物业对拟收取的费用进行了公示",
+    "candidates": [
+      "小区物业对拟收取的费用进行了公示",
+      "小区物业对拟收取的费用进行了公式",
+      "小区物业对拟收取的费用进行了共识",
+      "小区物业对拟收取的费用进行了工时"
+    ]
+  },
+  {
+    "id": "ls_025",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "duibuqiwogangcaizaikaihuimeikanjiannixiaoxi",
+    "expected": "对不起我刚才在开会没看见你消息",
+    "candidates": [
+      "对不起我刚才在开会没看见你消息",
+      "对不起我刚才在开回没看见你消息",
+      "对不起我刚才在开会没看见你小溪",
+      "对不起我刚材在开会没看见你消息"
+    ]
+  },
+  {
+    "id": "ls_026",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhegewenjiantaidalechuanbudaoqunli",
+    "expected": "这个文件太大了传不到群里",
+    "candidates": [
+      "这个文件太大了传不到群里",
+      "这个文件太大了穿不到群里",
+      "这个文建太大了传不到群里",
+      "这个文件太大了船不到群里"
+    ]
+  },
+  {
+    "id": "ls_027",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "nishibushibamimagenggailezenmedengbushang",
+    "expected": "你是不是把密码更改了怎么登不上",
+    "candidates": [
+      "你是不是把密码更改了怎么登不上",
+      "你是不是把密吗更改了怎么登不上",
+      "你是不是把密码更改了怎么等不上",
+      "你是不是吧密码更改了怎么登不上"
+    ]
+  },
+  {
+    "id": "ls_028",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhetiaochaxunyujuzhixingtaimanxuyaojiasuoyin",
+    "expected": "这条查询语句执行太慢需要加索引",
+    "candidates": [
+      "这条查询语句执行太慢需要加索引",
+      "这条查询语句之行太慢需要加索引",
+      "这条查询语句执行太满需要加索引",
+      "这条查询雨具执行太慢需要加索引"
+    ]
+  },
+  {
+    "id": "ls_029",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xunlianwanchenghoujidebamoxingdaochubingceshi",
+    "expected": "训练完成后记得把模型导出并测试",
+    "candidates": [
+      "训练完成后记得把模型导出并测试",
+      "训练完成后记得把魔星导出并测试",
+      "训练完成后记得把模型倒出并测试",
+      "训练完成后记得把模型导出并侧室"
+    ]
+  },
+  {
+    "id": "ls_030",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wohaoxiangbayaoshilazaibangongshizhuoshangle",
+    "expected": "我好像把钥匙落在办公室桌上了",
+    "candidates": [
+      "我好像把钥匙落在办公室桌上了",
+      "我好想把钥匙落在办公室桌上了",
+      "我好像把要是落在办公室桌上了",
+      "我好像把钥匙拉在办公室桌上了"
+    ]
+  },
+  {
+    "id": "ls_031",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jinniandeguoqingjiaqinidasuanqunalilvyou",
+    "expected": "今年的国庆假期你打算去哪里旅游",
+    "candidates": [
+      "今年的国庆假期你打算去哪里旅游",
+      "今年的国情假期你打算去哪里旅游",
+      "今年的国庆加期你打算去哪里旅游",
+      "今年的国庆假期你打蒜去哪里旅游"
+    ]
+  },
+  {
+    "id": "ls_032",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gongminyifaxiangyouhefadegezhongquanli",
+    "expected": "公民依法享有合法的各种权利",
+    "candidates": [
+      "公民依法享有合法的各种权利",
+      "公民依法享有合法的各种权力",
+      "公民依法享有合法的各种全力",
+      "公民已法享有合法的各种权利"
+    ]
+  },
+  {
+    "id": "ls_033",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "renherendoubunenglanyongshouzhongdequanli",
+    "expected": "任何人都不能滥用手中的权力",
+    "candidates": [
+      "任何人都不能滥用手中的权力",
+      "任何人都不能滥用手中的权利",
+      "任何人都不能滥用手中的全力",
+      "任何人都不能烂用手中的权力"
+    ]
+  },
+  {
+    "id": "ls_034",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "weilezhegexiangmuwoyidinghuijiejinquanli",
+    "expected": "为了这个项目我一定会竭尽全力",
+    "candidates": [
+      "为了这个项目我一定会竭尽全力",
+      "为了这个项目我一定会竭尽权力",
+      "为了这个项目我一定会竭尽权利",
+      "为了这个想目我一定会竭尽全力"
+    ]
+  },
+  {
+    "id": "ls_035",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qunzhongxiangyouguanbumenfanyinglezhegewenti",
+    "expected": "群众向有关部门反映了这个问题",
+    "candidates": [
+      "群众向有关部门反映了这个问题",
+      "群众向有关部门反应了这个问题",
+      "群众向有关部门放映了这个问题",
+      "群众想有关部门反映了这个问题"
+    ]
+  },
+  {
+    "id": "ls_036",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "tingdaozhegexiaoxihoutayidianfanyingdoumeiyou",
+    "expected": "听到这个消息后他一点反应都没有",
+    "candidates": [
+      "听到这个消息后他一点反应都没有",
+      "听到这个消息后他一点反映都没有",
+      "听到这个消息后他一点放映都没有",
+      "听到这个消息后他一点帆影都没有"
+    ]
+  },
+  {
+    "id": "ls_037",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "tazaixiaoqumenkoutieleyizhangxunwuqishi",
+    "expected": "他在小区门口贴了一张寻物启事",
+    "candidates": [
+      "他在小区门口贴了一张寻物启事",
+      "他在小区门口贴了一张寻物启示",
+      "他在小区门口贴了一张寻物其实",
+      "他在小区门口贴了一张迅速启事"
+    ]
+  },
+  {
+    "id": "ls_038",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zheduanjingligeilewofeichangshengkedeqishi",
+    "expected": "这段经历给了我非常深刻的启示",
+    "candidates": [
+      "这段经历给了我非常深刻的启示",
+      "这段经历给了我非常深刻的启事",
+      "这段经历给了我非常深刻的其实",
+      "这段经历给了我非常深刻的七十"
+    ]
+  },
+  {
+    "id": "ls_039",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "jiezhiwanshangshidiangongjiwanchengleshiwugerenwu",
+    "expected": "截至晚上十点共计完成了十五个任务",
+    "candidates": [
+      "截至晚上十点共计完成了十五个任务",
+      "截止晚上十点共计完成了十五个任务",
+      "戒指晚上十点共计完成了十五个任务",
+      "截至晚上十点公计完成了十五个任务"
+    ]
+  },
+  {
+    "id": "ls_040",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xiangmutijiaodejiezhiriqishibenzhouwu",
+    "expected": "项目提交的截止日期是本周五",
+    "candidates": [
+      "项目提交的截止日期是本周五",
+      "项目提交的截至日期是本周五",
+      "项目提交的戒指日期是本周五",
+      "项目体检的截止日期是本周五"
+    ]
+  },
+  {
+    "id": "ls_041",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "guangbiaotingzairenheweizhidouyaonenglianxiang",
+    "expected": "光标停在任何位置都要能联想",
+    "candidates": [
+      "光标停在任何位置都要能联想",
+      "光标听在任何位置都要能联想",
+      "光标停在任何未知都要能联想",
+      "光表停在任何位置都要能联想"
+    ]
+  },
+  {
+    "id": "ls_042",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhijiedahenchangyijuhuahaiyouzhongyingwenhunshu",
+    "expected": "直接打很长一句话还有中英文混输",
+    "candidates": [
+      "直接打很长一句话还有中英文混输",
+      "直接大很长一句话还有中英文混输",
+      "直接打很长一句话还有中英文昏书",
+      "直接打很长一句话还有中英文混数"
+    ]
+  },
+  {
+    "id": "ls_043",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wogangmaileyitaixinbijibendiannaoxingnenghenqiang",
+    "expected": "我刚买了一台新笔记本电脑性能很强",
+    "candidates": [
+      "我刚买了一台新笔记本电脑性能很强",
+      "我刚卖了一台新笔记本电脑性能很强",
+      "我刚买了一台新笔记本电恼性能很强",
+      "我刚买了一台新笔记本电脑信能很强"
+    ]
+  },
+  {
+    "id": "ls_044",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhegeappdejiemianshejidefeichangjianjiehaoyong",
+    "expected": "这个界面的设计非常简洁好用",
+    "candidates": [
+      "这个界面的设计非常简洁好用",
+      "这个界面的设计非常剪接好用",
+      "这个界面的射击非常简洁好用",
+      "这个借面的设计非常简洁好用"
+    ]
+  },
+  {
+    "id": "ls_045",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xinzhengcejiangyuxiageyueyihaizhengshishishi",
+    "expected": "新政策将于下个月一号正式实施",
+    "candidates": [
+      "新政策将于下个月一号正式实施",
+      "新政策将于下个月一号正式事实",
+      "新政策将于下个月一号正式实时",
+      "新政策将于下个月一号正式时事"
+    ]
+  },
+  {
+    "id": "ls_046",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "dapingjiankongzhichigexiangzhibiaoshishigengxin",
+    "expected": "大屏监控支持各项指标实时更新",
+    "candidates": [
+      "大屏监控支持各项指标实时更新",
+      "大屏监控支持各项指标事实更新",
+      "大屏监控支持各项指标实施更新",
+      "大屏监控支持各项指标时事更新"
+    ]
+  },
+  {
+    "id": "ls_047",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yishengjianyitapingxinduozhuyixiuxishaocheye",
+    "expected": "医生建议他平时多注意休息少熬夜",
+    "candidates": [
+      "医生建议他平时多注意休息少熬夜",
+      "医生建议他平时多注意修习少熬夜",
+      "医生建议他平时多注意休息少傲夜",
+      "医生建意他平时多注意休息少熬夜"
+    ]
+  },
+  {
+    "id": "ls_048",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gaotiepiaozaizhongwushierdianzhunshikaishou",
+    "expected": "高铁票在中午十二点准时开售",
+    "candidates": [
+      "高铁票在中午十二点准时开售",
+      "高铁票在中午十二点准时开手",
+      "高贴票在中午十二点准时开售",
+      "高铁票在中午十而点准时开售"
+    ]
+  },
+  {
+    "id": "ls_049",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "nizaizhuyiyixiashenbianyimeiyouluoxiadongxi",
+    "expected": "你再注意一下身边有没有落下东西",
+    "candidates": [
+      "你再注意一下身边有没有落下东西",
+      "你再主义一下身边有没有落下东西",
+      "你再注意一下身边有没有落夏东西",
+      "你在注意一下身边有没有落下东西"
+    ]
+  },
+  {
+    "id": "ls_050",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhefenbaogaodeshujulaiyuanbixuzhenshikexin",
+    "expected": "这份报告的数据来源必须真实可信",
+    "candidates": [
+      "这份报告的数据来源必须真实可信",
+      "这份报告的数据来源必需真实可信",
+      "这份报告的数据来源必须真是可信",
+      "这份报告的书据来源必须真实可信"
+    ]
+  },
+  {
+    "id": "ls_051",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "kongqiheshuishirenleishengcundebixupin",
+    "expected": "空气和水是人类生存的必需品",
+    "candidates": [
+      "空气和水是人类生存的必需品",
+      "空气和水是人类生存的必须品",
+      "空气和水是人类生存的必续品",
+      "空气和谁是人类生存的必需品"
+    ]
+  },
+  {
+    "id": "ls_052",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "qingquebaozhongduanlideshufachuangkuangzhengchangxianshi",
+    "expected": "请确保终端里的输入法候选框正常显示",
+    "candidates": [
+      "请确保终端里的输入法候选框正常显示",
+      "请确保终端里的输入法候选框正常现实",
+      "请确保中端里的输入法候选框正常显示",
+      "请确保终端里的输入法候选狂正常显示"
+    ]
+  },
+  {
+    "id": "ls_053",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianshichuxianwentihenkenengshichuangkoucengjibeizhedang",
+    "expected": "显示出现问题很可能是窗口层级被遮挡",
+    "candidates": [
+      "显示出现问题很可能是窗口层级被遮挡",
+      "显示出现问题很可能是仓库层级被遮挡",
+      "现实出现问题很可能是窗口层级被遮挡",
+      "显示出现问题很可能是窗口曾级被遮挡"
+    ]
+  },
+  {
+    "id": "ls_054",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "womenjihuaxiageyuediquyunnanzijiayou",
+    "expected": "我们计划下个月底去云南自驾游",
+    "candidates": [
+      "我们计划下个月底去云南自驾游",
+      "我们计划下个月底去云南自家游",
+      "我们既划下个月底去云南自驾游",
+      "我们计划下个月地去云南自驾游"
+    ]
+  },
+  {
+    "id": "ls_055",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jintianzhongwuwaimaidepeisongshijianbipingchangjiu",
+    "expected": "今天中午外卖的配送时间比平常久",
+    "candidates": [
+      "今天中午外卖的配送时间比平常久",
+      "今天中午外卖的配送世间比平常久",
+      "今天中午外卖的配松时间比平常久",
+      "今天中午外卖的配送时间比平常就"
+    ]
+  },
+  {
+    "id": "ls_056",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhecihezuoweishuangfangdailailejudadeyingli",
+    "expected": "这次合作为双方带来了巨大的盈利",
+    "candidates": [
+      "这次合作为双方带来了巨大的盈利",
+      "这次合作为双方带来了巨大的营利",
+      "这次合作为双方带来了巨大的英里",
+      "这次合作为双方带来了巨大的影力"
+    ]
+  },
+  {
+    "id": "ls_057",
+    "category": "long_sentence",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "taipingheqilaishihougenbenkanbuchulaishengguoqile",
+    "expected": "他平和起来时候根本看不出来生过气了",
+    "candidates": [
+      "他平和起来时候根本看不出来生过气了",
+      "他平和起来时候根本看不出来升过气了",
+      "他评和起来时候根本看不出来生过气了",
+      "他平和起来时候跟本看不出来生过气了"
+    ]
+  },
+  {
+    "id": "ls_058",
+    "category": "long_sentence",
+    "before": "刚才你说的那个问题，",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wohuiquzaizixiyanjiuyixiaranhougeinidafu",
+    "expected": "我回去再仔细研究一下然后给你答复",
+    "candidates": [
+      "我回去再仔细研究一下然后给你答复",
+      "我回去再仔细研究一下然后给你大夫",
+      "我回去在仔细研究一下然后给你答复",
+      "我回去再紫细研究一下然后给你答复"
+    ]
+  },
+  {
+    "id": "ls_059",
+    "category": "long_sentence",
+    "before": "这套方案整体不错，",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "danshichengbenhaixuyaojinyibuyasuokongzhi",
+    "expected": "但是成本还需要进一步压缩控制",
+    "candidates": [
+      "但是成本还需要进一步压缩控制",
+      "但是成本还需要进一步压岁控制",
+      "但是成奔还需要进一步压缩控制",
+      "但是成本还需要进一部压缩控制"
+    ]
+  },
+  {
+    "id": "ls_060",
+    "category": "long_sentence",
+    "before": "如果明天下雨的话，",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "womenjiubahuodonggaichengshineijuxingba",
+    "expected": "我们就把活动改成室内举行吧",
+    "candidates": [
+      "我们就把活动改成室内举行吧",
+      "我们就把活动改成市内举行吧",
+      "我们就把活动改成室内具行吧",
+      "我们就吧活动改成室内举行吧"
+    ]
+  },
+  {
+    "id": "mp_001",
+    "category": "mixed_pinyin",
+    "before": "我在测试中文",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "pin'y",
+    "expected": "拼音",
+    "candidates": [
+      "拼音",
+      "评议",
+      "品尝",
+      "频移",
+      "贫油"
+    ]
+  },
+  {
+    "id": "mp_002",
+    "category": "mixed_pinyin",
+    "before": "这套输入法支持全拼和",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "pin'yin",
+    "expected": "拼音",
+    "candidates": [
+      "拼音",
+      "品音",
+      "贫银",
+      "频音",
+      "聘银"
+    ]
+  },
+  {
+    "id": "mp_003",
+    "category": "mixed_pinyin",
+    "before": "我们暑假打算去",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xi'an",
+    "expected": "西安",
+    "candidates": [
+      "西安",
+      "先",
+      "喜安",
+      "稀安",
+      "系安"
+    ]
+  },
+  {
+    "id": "mp_004",
+    "category": "mixed_pinyin",
+    "before": "你先别急着出",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "fang'an",
+    "expected": "方案",
+    "candidates": [
+      "方案",
+      "反感",
+      "放安",
+      "访安",
+      "防安"
+    ]
+  },
+  {
+    "id": "mp_005",
+    "category": "mixed_pinyin",
+    "before": "这条河的对面叫",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "hai'ou",
+    "expected": "海鸥",
+    "candidates": [
+      "海鸥",
+      "害偶",
+      "海偶",
+      "孩偶",
+      "氦偶"
+    ]
+  },
+  {
+    "id": "mp_006",
+    "category": "mixed_pinyin",
+    "before": "把电脑的音量调成",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jing'y",
+    "expected": "静音",
+    "candidates": [
+      "静音",
+      "景域",
+      "精研",
+      "经营",
+      "敬意"
+    ]
+  },
+  {
+    "id": "mp_007",
+    "category": "mixed_pinyin",
+    "before": "这件事其实很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jian'd",
+    "expected": "简单",
+    "candidates": [
+      "简单",
+      "坚定",
+      "间断",
+      "监督",
+      "检定"
+    ]
+  },
+  {
+    "id": "mp_008",
+    "category": "mixed_pinyin",
+    "before": "我们需要一套新的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shu'r'f",
+    "expected": "输入法",
+    "candidates": [
+      "输入法",
+      "熟人发",
+      "树人房",
+      "数人份",
+      "书人翻"
+    ]
+  },
+  {
+    "id": "mp_009",
+    "category": "mixed_pinyin",
+    "before": "这个模型的推理",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "su'd",
+    "expected": "速度",
+    "candidates": [
+      "速度",
+      "苏打",
+      "素描",
+      "宿敌",
+      "俗的"
+    ]
+  },
+  {
+    "id": "mp_010",
+    "category": "mixed_pinyin",
+    "before": "帮我查一下明天的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "tian'q",
+    "expected": "天气",
+    "candidates": [
+      "天气",
+      "田径",
+      "甜品",
+      "天桥",
+      "填表"
+    ]
+  },
+  {
+    "id": "mp_011",
+    "category": "mixed_pinyin",
+    "before": "你先给我发个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wei'x",
+    "expected": "微信",
+    "candidates": [
+      "微信",
+      "危险",
+      "微笑",
+      "维修",
+      "卫星"
+    ]
+  },
+  {
+    "id": "mp_012",
+    "category": "mixed_pinyin",
+    "before": "我们晚上去吃",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huo'g",
+    "expected": "火锅",
+    "candidates": [
+      "火锅",
+      "货柜",
+      "活该",
+      "获官",
+      "火光"
+    ]
+  },
+  {
+    "id": "mp_013",
+    "category": "mixed_pinyin",
+    "before": "今天的工作任务",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wan'ch",
+    "expected": "完成",
+    "candidates": [
+      "完成",
+      "玩畅",
+      "晚场",
+      "万重",
+      "碗橱"
+    ]
+  },
+  {
+    "id": "mp_014",
+    "category": "mixed_pinyin",
+    "before": "请把最新版的合同",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "da'y",
+    "expected": "打印",
+    "candidates": [
+      "打印",
+      "答应",
+      "大意",
+      "大爷",
+      "打压"
+    ]
+  },
+  {
+    "id": "mp_015",
+    "category": "mixed_pinyin",
+    "before": "这个问题的根本",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yuan'y",
+    "expected": "原因",
+    "candidates": [
+      "原因",
+      "愿意",
+      "原野",
+      "圆月",
+      "远洋"
+    ]
+  },
+  {
+    "id": "mp_016",
+    "category": "mixed_pinyin",
+    "before": "他是我大学时的好",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "peng'y",
+    "expected": "朋友",
+    "candidates": [
+      "朋友",
+      "烹鱼",
+      "捧月",
+      "蓬云",
+      "碰运"
+    ]
+  },
+  {
+    "id": "mp_017",
+    "category": "mixed_pinyin",
+    "before": "我已经把代码推到",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cang'k",
+    "expected": "仓库",
+    "candidates": [
+      "仓库",
+      "藏客",
+      "苍穹",
+      "仓促",
+      "沧口"
+    ]
+  },
+  {
+    "id": "mp_018",
+    "category": "mixed_pinyin",
+    "before": "帮我把那个弹出",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chuang'k",
+    "expected": "窗口",
+    "candidates": [
+      "窗口",
+      "创客",
+      "床宽",
+      "创刊",
+      "疮口"
+    ]
+  },
+  {
+    "id": "mp_019",
+    "category": "mixed_pinyin",
+    "before": "这个月统计一下加班",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gong'sh",
+    "expected": "工时",
+    "candidates": [
+      "工时",
+      "公式",
+      "共识",
+      "公示",
+      "公事"
+    ]
+  },
+  {
+    "id": "mp_020",
+    "category": "mixed_pinyin",
+    "before": "双方终于达成了基本",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gong'sh",
+    "expected": "共识",
+    "candidates": [
+      "共识",
+      "公式",
+      "公示",
+      "工时",
+      "公事"
+    ]
+  },
+  {
+    "id": "mp_021",
+    "category": "mixed_pinyin",
+    "before": "物业费收支要按规定",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gong'sh",
+    "expected": "公示",
+    "candidates": [
+      "公示",
+      "公式",
+      "共识",
+      "工时",
+      "公事"
+    ]
+  },
+  {
+    "id": "mp_022",
+    "category": "mixed_pinyin",
+    "before": "推导出这个微积分",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gong'sh",
+    "expected": "公式",
+    "candidates": [
+      "公式",
+      "共识",
+      "公示",
+      "工时",
+      "公事"
+    ]
+  },
+  {
+    "id": "mp_023",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wo'z'm'gan'jue",
+    "expected": "我怎么感觉",
+    "candidates": [
+      "我怎么感觉",
+      "我专门干绝",
+      "我证明敢觉",
+      "我在买干爵"
+    ]
+  },
+  {
+    "id": "mp_024",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wzmganjuezhe",
+    "expected": "我怎么感觉这",
+    "candidates": [
+      "我怎么感觉这",
+      "我怎么敢觉着",
+      "我专门干觉这",
+      "我证明感觉这"
+    ]
+  },
+  {
+    "id": "mp_025",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhegemoxingxghencha",
+    "expected": "这个模型效果很差",
+    "candidates": [
+      "这个模型效果很差",
+      "这个模型性格很差",
+      "这个模型相关很差",
+      "这个魔星效果很差"
+    ]
+  },
+  {
+    "id": "mp_026",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jttqzhenhao",
+    "expected": "今天天气真好",
+    "candidates": [
+      "今天天气真好",
+      "交通同期真好",
+      "集体提前真好",
+      "今天提起真好"
+    ]
+  },
+  {
+    "id": "mp_027",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "mtsxshidiankh",
+    "expected": "明天上午十点开会",
+    "candidates": [
+      "明天上午十点开会",
+      "每天上午十点开会",
+      "明天上午十点开回",
+      "明天上午试点开会"
+    ]
+  },
+  {
+    "id": "mp_028",
+    "category": "mixed_pinyin",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shurufhouxuankuang",
+    "expected": "输入法候选框",
+    "candidates": [
+      "输入法候选框",
+      "输入法后续框",
+      "熟人发候选框",
+      "输入法后选狂"
+    ]
+  },
+  {
+    "id": "mp_029",
+    "category": "mixed_pinyin",
+    "before": "麻烦你把",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wen'j",
+    "expected": "文件",
+    "candidates": [
+      "文件",
+      "问卷",
+      "文具",
+      "稳健",
+      "温酒"
+    ]
+  },
+  {
+    "id": "mp_030",
+    "category": "mixed_pinyin",
+    "before": "我们需要优化",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xing'n",
+    "expected": "性能",
+    "candidates": [
+      "性能",
+      "行囊",
+      "兴农",
+      "醒脑",
+      "姓氏"
+    ]
+  },
+  {
+    "id": "mp_031",
+    "category": "mixed_pinyin",
+    "before": "请确认一下用户的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "quan'x",
+    "expected": "权限",
+    "candidates": [
+      "权限",
+      "全选",
+      "全新",
+      "全心",
+      "劝学"
+    ]
+  },
+  {
+    "id": "mp_032",
+    "category": "mixed_pinyin",
+    "before": "这款手机的屏幕",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fen'b'l",
+    "expected": "分辨率",
+    "candidates": [
+      "分辨率",
+      "分不了",
+      "奋步来",
+      "粉笔蓝",
+      "分部里"
+    ]
+  },
+  {
+    "id": "mp_033",
+    "category": "mixed_pinyin",
+    "before": "把这段文字重新",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "pai'b",
+    "expected": "排版",
+    "candidates": [
+      "排版",
+      "排班",
+      "拍板",
+      "牌匾",
+      "排比"
+    ]
+  },
+  {
+    "id": "mp_034",
+    "category": "mixed_pinyin",
+    "before": "我们准备在本地",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bu'sh",
+    "expected": "部署",
+    "candidates": [
+      "部署",
+      "不是",
+      "补数",
+      "不熟",
+      "步数"
+    ]
+  },
+  {
+    "id": "mp_035",
+    "category": "mixed_pinyin",
+    "before": "门口贴了一张寻物",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qi'sh",
+    "expected": "启事",
+    "candidates": [
+      "启事",
+      "启示",
+      "其实",
+      "歧视",
+      "强势"
+    ]
+  },
+  {
+    "id": "mp_036",
+    "category": "mixed_pinyin",
+    "before": "这段话给了我很大",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qi'sh",
+    "expected": "启示",
+    "candidates": [
+      "启示",
+      "启事",
+      "其实",
+      "歧视",
+      "七十"
+    ]
+  },
+  {
+    "id": "mp_037",
+    "category": "mixed_pinyin",
+    "before": "先给这个接口加上",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "huan'c",
+    "expected": "缓存",
+    "candidates": [
+      "缓存",
+      "换车",
+      "欢畅",
+      "环城",
+      "患处"
+    ]
+  },
+  {
+    "id": "mp_038",
+    "category": "mixed_pinyin",
+    "before": "查一下日志里的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yi'ch",
+    "expected": "异常",
+    "candidates": [
+      "异常",
+      "遗产",
+      "一场",
+      "益处",
+      "移出"
+    ]
+  },
+  {
+    "id": "mp_039",
+    "category": "mixed_pinyin",
+    "before": "现在内存使用率很",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "wen'd",
+    "expected": "稳定",
+    "candidates": [
+      "稳定",
+      "温度",
+      "文档",
+      "文段",
+      "问道"
+    ]
+  },
+  {
+    "id": "mp_040",
+    "category": "mixed_pinyin",
+    "before": "记得把项目依赖",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "an'zh",
+    "expected": "安装",
+    "candidates": [
+      "安装",
+      "按照",
+      "暗中",
+      "安置",
+      "岸址"
+    ]
+  },
+  {
+    "id": "mp_041",
+    "category": "mixed_pinyin",
+    "before": "你先看下最新的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "bao'g",
+    "expected": "报告",
+    "candidates": [
+      "报告",
+      "包工",
+      "保管",
+      "抱箍",
+      "报关"
+    ]
+  },
+  {
+    "id": "mp_042",
+    "category": "mixed_pinyin",
+    "before": "这个想法非常",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "you'y's",
+    "expected": "有意思",
+    "candidates": [
+      "有意思",
+      "有意识",
+      "有一丝",
+      "由于是",
+      "有优势"
+    ]
+  },
+  {
+    "id": "mp_043",
+    "category": "mixed_pinyin",
+    "before": "大家对这个提议",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "mei'y'j",
+    "expected": "没意见",
+    "candidates": [
+      "没意见",
+      "没一家",
+      "每一家",
+      "没硬件",
+      "每一件"
+    ]
+  },
+  {
+    "id": "mp_044",
+    "category": "mixed_pinyin",
+    "before": "下周我们要去北京",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chu'ch",
+    "expected": "出差",
+    "candidates": [
+      "出差",
+      "出处",
+      "橱窗",
+      "除草",
+      "初春"
+    ]
+  },
+  {
+    "id": "mp_045",
+    "category": "mixed_pinyin",
+    "before": "记得提前订好往返",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ji'p",
+    "expected": "机票",
+    "candidates": [
+      "机票",
+      "急迫",
+      "解剖",
+      "击破",
+      "极品"
+    ]
+  },
+  {
+    "id": "mp_046",
+    "category": "mixed_pinyin",
+    "before": "酒店就在高铁站",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fu'j",
+    "expected": "附近",
+    "candidates": [
+      "附近",
+      "附件",
+      "父级",
+      "复检",
+      "富集"
+    ]
+  },
+  {
+    "id": "mp_047",
+    "category": "mixed_pinyin",
+    "before": "把你的银行卡号发",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "guo'l",
+    "expected": "过来",
+    "candidates": [
+      "过来",
+      "过滤",
+      "锅炉",
+      "国力",
+      "果粒"
+    ]
+  },
+  {
+    "id": "mp_048",
+    "category": "mixed_pinyin",
+    "before": "这条新闻在微博上",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "re's",
+    "expected": "热搜",
+    "candidates": [
+      "热搜",
+      "热死",
+      "人少",
+      "日食",
+      "染色"
+    ]
+  },
+  {
+    "id": "mp_049",
+    "category": "mixed_pinyin",
+    "before": "他说话总是很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "you'm",
+    "expected": "幽默",
+    "candidates": [
+      "幽默",
+      "有名",
+      "优美",
+      "油墨",
+      "有门"
+    ]
+  },
+  {
+    "id": "mp_050",
+    "category": "mixed_pinyin",
+    "before": "这本书的内容很",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "feng'f",
+    "expected": "丰富",
+    "candidates": [
+      "丰富",
+      "风帆",
+      "封发",
+      "奉复",
+      "疯发"
+    ]
+  },
+  {
+    "id": "mp_051",
+    "category": "mixed_pinyin",
+    "before": "我们需要做好数据",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bei'f",
+    "expected": "备份",
+    "candidates": [
+      "备份",
+      "北方",
+      "辈分",
+      "悲愤",
+      "被罚"
+    ]
+  },
+  {
+    "id": "mp_052",
+    "category": "mixed_pinyin",
+    "before": "请不要随意修改",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "mo'r'p'zh",
+    "expected": "默认配置",
+    "candidates": [
+      "默认配置",
+      "末日骗局",
+      "没人拍照",
+      "默然批准"
+    ]
+  },
+  {
+    "id": "mp_053",
+    "category": "mixed_pinyin",
+    "before": "输入法的响应速度",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yan'ch",
+    "expected": "延迟",
+    "candidates": [
+      "延迟",
+      "延长",
+      "演出",
+      "严惩",
+      "言辞"
+    ]
+  },
+  {
+    "id": "mp_054",
+    "category": "mixed_pinyin",
+    "before": "这个算法的时间",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "fu'z'd",
+    "expected": "复杂度",
+    "candidates": [
+      "复杂度",
+      "负责的",
+      "辅助的",
+      "服装店",
+      "附着度"
+    ]
+  },
+  {
+    "id": "mp_055",
+    "category": "mixed_pinyin",
+    "before": "我们要用开源模型",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zheng'l",
+    "expected": "蒸馏",
+    "candidates": [
+      "蒸馏",
+      "整理",
+      "争论",
+      "正理",
+      "整粒"
+    ]
+  },
+  {
+    "id": "mp_056",
+    "category": "mixed_pinyin",
+    "before": "训练过程中要防止",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "guo'n'h",
+    "expected": "过拟合",
+    "candidates": [
+      "过拟合",
+      "过年好",
+      "国内化",
+      "果农会",
+      "国难后"
+    ]
+  },
+  {
+    "id": "mp_057",
+    "category": "mixed_pinyin",
+    "before": "请确保所有测试",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "tong'g",
+    "expected": "通过",
+    "candidates": [
+      "通过",
+      "通告",
+      "同感",
+      "同工",
+      "铜管"
+    ]
+  },
+  {
+    "id": "mp_058",
+    "category": "mixed_pinyin",
+    "before": "把更改后的代码",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "he'b",
+    "expected": "合并",
+    "candidates": [
+      "合并",
+      "何必",
+      "河边",
+      "核爆",
+      "黑板"
+    ]
+  },
+  {
+    "id": "mp_059",
+    "category": "mixed_pinyin",
+    "before": "用户每敲一个按键",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shi'sh",
+    "expected": "实时",
+    "candidates": [
+      "实时",
+      "事实",
+      "实施",
+      "时事",
+      "失实"
+    ]
+  },
+  {
+    "id": "mp_060",
+    "category": "mixed_pinyin",
+    "before": "我们需要对模型做",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "liang'h",
+    "expected": "量化",
+    "candidates": [
+      "量化",
+      "良好",
+      "两行",
+      "亮化",
+      "粮荒"
+    ]
+  },
+  {
+    "id": "ce_001",
+    "category": "mixed_cn_en_keystroke",
+    "before": "我在做",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "pin'ydebug",
+    "expected": "拼音debug",
+    "candidates": [
+      "拼音debug",
+      "拼音的不g",
+      "拼音的部g",
+      "品音debug"
+    ],
+    "keystroke_steps": [
+      [
+        "pin'y",
+        "拼音"
+      ],
+      [
+        "pin'yde",
+        "拼音的"
+      ],
+      [
+        "pin'ydebu",
+        "拼音的不"
+      ],
+      [
+        "pin'ydebug",
+        "拼音debug"
+      ]
+    ]
+  },
+  {
+    "id": "ce_002",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bangworeviewyixiazhegepr",
+    "expected": "帮我review一下这个PR",
+    "candidates": [
+      "帮我review一下这个PR",
+      "帮我热微一下这个朋友",
+      "帮我review一下这个便宜",
+      "帮我热委一下这个PR"
+    ],
+    "keystroke_steps": [
+      [
+        "bangwo",
+        "帮我"
+      ],
+      [
+        "bangworev",
+        "帮我review"
+      ],
+      [
+        "bangworeview",
+        "帮我review"
+      ],
+      [
+        "bangworeviewyixiazhegepr",
+        "帮我review一下这个PR"
+      ]
+    ]
+  },
+  {
+    "id": "ce_003",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "woyongpythonxiegejiaoben",
+    "expected": "我用Python写个脚本",
+    "candidates": [
+      "我用Python写个脚本",
+      "我用朋友写个脚本",
+      "我用Python写个教本",
+      "我用拼团写个脚本"
+    ],
+    "keystroke_steps": [
+      [
+        "woyong",
+        "我用"
+      ],
+      [
+        "woyongpyth",
+        "我用Python"
+      ],
+      [
+        "woyongpython",
+        "我用Python"
+      ],
+      [
+        "woyongpythonxiegejiaoben",
+        "我用Python写个脚本"
+      ]
+    ]
+  },
+  {
+    "id": "ce_004",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhegedaimayougebug",
+    "expected": "这个代码有个bug",
+    "candidates": [
+      "这个代码有个bug",
+      "这个代码有个不过",
+      "这个代码有个不该",
+      "这个代码有个表格"
+    ],
+    "keystroke_steps": [
+      [
+        "zhegedaimayouge",
+        "这个代码有个"
+      ],
+      [
+        "zhegedaimayougebu",
+        "这个代码有个不"
+      ],
+      [
+        "zhegedaimayougebug",
+        "这个代码有个bug"
+      ]
+    ]
+  },
+  {
+    "id": "ce_005",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yongrsshlianshangfuwuqi",
+    "expected": "用rssh连上服务器",
+    "candidates": [
+      "用rssh连上服务器",
+      "用人事审核连上服务器",
+      "用rssh练上服务器",
+      "用日顺深化连上服务器"
+    ],
+    "keystroke_steps": [
+      [
+        "yong",
+        "用"
+      ],
+      [
+        "yongrssh",
+        "用rssh"
+      ],
+      [
+        "yongrsshlianshangfuwuqi",
+        "用rssh连上服务器"
+      ]
+    ]
+  },
+  {
+    "id": "ce_006",
+    "category": "mixed_cn_en_keystroke",
+    "before": "排查一下线上的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bug",
+    "expected": "bug",
+    "candidates": [
+      "bug",
+      "不过",
+      "不该",
+      "表格",
+      "不够"
+    ]
+  },
+  {
+    "id": "ce_007",
+    "category": "mixed_cn_en_keystroke",
+    "before": "我准备用",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "python",
+    "expected": "Python",
+    "candidates": [
+      "Python",
+      "朋友",
+      "拼音",
+      "评价",
+      "拼团"
+    ]
+  },
+  {
+    "id": "ce_008",
+    "category": "mixed_cn_en_keystroke",
+    "before": "调用后端的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "api",
+    "expected": "API",
+    "candidates": [
+      "API",
+      "阿婆",
+      "安排",
+      "安全",
+      "爱拍"
+    ]
+  },
+  {
+    "id": "ce_009",
+    "category": "mixed_cn_en_keystroke",
+    "before": "帮我审一下这个",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "pr",
+    "expected": "PR",
+    "candidates": [
+      "PR",
+      "朋友",
+      "便宜",
+      "配乐",
+      "排入"
+    ]
+  },
+  {
+    "id": "ce_010",
+    "category": "mixed_cn_en_keystroke",
+    "before": "优化一下这条慢查询",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "sql",
+    "expected": "SQL",
+    "candidates": [
+      "SQL",
+      "算了",
+      "申请",
+      "社区",
+      "送去"
+    ]
+  },
+  {
+    "id": "ce_011",
+    "category": "mixed_cn_en_keystroke",
+    "before": "明天汇报要用的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ppt",
+    "expected": "PPT",
+    "candidates": [
+      "PPT",
+      "乒乓",
+      "品牌",
+      "批评",
+      "配图"
+    ]
+  },
+  {
+    "id": "ce_012",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把这份合同转成",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "pdf",
+    "expected": "PDF",
+    "candidates": [
+      "PDF",
+      "排队",
+      "判断",
+      "片段",
+      "配电"
+    ]
+  },
+  {
+    "id": "ce_013",
+    "category": "mixed_cn_en_keystroke",
+    "before": "这季度的业绩",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kpi",
+    "expected": "KPI",
+    "candidates": [
+      "KPI",
+      "卡片",
+      "开篇",
+      "靠谱",
+      "快跑"
+    ]
+  },
+  {
+    "id": "ce_014",
+    "category": "mixed_cn_en_keystroke",
+    "before": "刚把简历发给",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "hr",
+    "expected": "HR",
+    "candidates": [
+      "HR",
+      "好人",
+      "忽然",
+      "华人",
+      "后日"
+    ]
+  },
+  {
+    "id": "ce_015",
+    "category": "mixed_cn_en_keystroke",
+    "before": "重启一下服务器上的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "docker",
+    "expected": "Docker",
+    "candidates": [
+      "Docker",
+      "多看",
+      "打卡",
+      "端口",
+      "多克"
+    ]
+  },
+  {
+    "id": "ce_016",
+    "category": "mixed_cn_en_keystroke",
+    "before": "用命令行查看一下",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "gitlog",
+    "expected": "git log",
+    "candidates": [
+      "git log",
+      "给它落个",
+      "给它log",
+      "改它log"
+    ]
+  },
+  {
+    "id": "ce_017",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把数据导出成",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "json",
+    "expected": "JSON",
+    "candidates": [
+      "JSON",
+      "接受",
+      "计算",
+      "加速",
+      "结束"
+    ]
+  },
+  {
+    "id": "ce_018",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把表格保存为",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "excel",
+    "expected": "Excel",
+    "candidates": [
+      "Excel",
+      "而且",
+      "二册",
+      "儿媳",
+      "恶行"
+    ]
+  },
+  {
+    "id": "ce_019",
+    "category": "mixed_cn_en_keystroke",
+    "before": "在群里同步一下",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "roadmap",
+    "expected": "roadmap",
+    "candidates": [
+      "roadmap",
+      "肉的地图",
+      "若大马匹",
+      "入单慢跑"
+    ]
+  },
+  {
+    "id": "ce_020",
+    "category": "mixed_cn_en_keystroke",
+    "before": "发个邮件确认下",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "deadline",
+    "expected": "deadline",
+    "candidates": [
+      "deadline",
+      "德安来呢",
+      "的大理呢",
+      "跌倒来呢"
+    ]
+  },
+  {
+    "id": "ce_021",
+    "category": "mixed_cn_en_keystroke",
+    "before": "刚拿到两个大厂",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "offer",
+    "expected": "offer",
+    "candidates": [
+      "offer",
+      "偶尔",
+      "欧菲",
+      "哦分",
+      "偶发"
+    ]
+  },
+  {
+    "id": "ce_022",
+    "category": "mixed_cn_en_keystroke",
+    "before": "手机换了最新的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "iphone",
+    "expected": "iPhone",
+    "candidates": [
+      "iPhone",
+      "爱疯",
+      "安放",
+      "哀叹",
+      "艾菲"
+    ]
+  },
+  {
+    "id": "ce_023",
+    "category": "mixed_cn_en_keystroke",
+    "before": "连一下公司的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wifi",
+    "expected": "WiFi",
+    "candidates": [
+      "WiFi",
+      "外发",
+      "微风",
+      "未付",
+      "违法"
+    ]
+  },
+  {
+    "id": "ce_024",
+    "category": "mixed_cn_en_keystroke",
+    "before": "这个游戏在",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "steam",
+    "expected": "Steam",
+    "candidates": [
+      "Steam",
+      "四天",
+      "试题",
+      "实体",
+      "试图"
+    ]
+  },
+  {
+    "id": "ce_025",
+    "category": "mixed_cn_en_keystroke",
+    "before": "视频背景音乐的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "bgm",
+    "expected": "BGM",
+    "candidates": [
+      "BGM",
+      "不给买",
+      "保管员",
+      "办公门",
+      "别干嘛"
+    ]
+  },
+  {
+    "id": "ce_026",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把设计稿链接发到",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "figma",
+    "expected": "Figma",
+    "candidates": [
+      "Figma",
+      "发给吗",
+      "分格码",
+      "费干嘛",
+      "覆盖码"
+    ]
+  },
+  {
+    "id": "ce_027",
+    "category": "mixed_cn_en_keystroke",
+    "before": "笔记我整理好放在",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "notion",
+    "expected": "Notion",
+    "candidates": [
+      "Notion",
+      "闹心",
+      "脑残",
+      "挪去",
+      "怒气"
+    ]
+  },
+  {
+    "id": "ce_028",
+    "category": "mixed_cn_en_keystroke",
+    "before": "顺路去买杯冰",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "latte",
+    "expected": "latte",
+    "candidates": [
+      "latte",
+      "拉特",
+      "辣条",
+      "拉铁",
+      "蜡台"
+    ]
+  },
+  {
+    "id": "ce_029",
+    "category": "mixed_cn_en_keystroke",
+    "before": "用开源大模型",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "qwen",
+    "expected": "Qwen",
+    "candidates": [
+      "Qwen",
+      "请问",
+      "全文",
+      "气温",
+      "缺文"
+    ]
+  },
+  {
+    "id": "ce_030",
+    "category": "mixed_cn_en_keystroke",
+    "before": "也可以试试蒸馏",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "deepseek",
+    "expected": "DeepSeek",
+    "candidates": [
+      "DeepSeek",
+      "的色块",
+      "得瑟卡",
+      "底色课",
+      "低速看"
+    ]
+  },
+  {
+    "id": "ce_031",
+    "category": "mixed_cn_en_keystroke",
+    "before": "显卡驱动升级到最新",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cuda",
+    "expected": "CUDA",
+    "candidates": [
+      "CUDA",
+      "粗大",
+      "促达",
+      "出大",
+      "存单"
+    ]
+  },
+  {
+    "id": "ce_032",
+    "category": "mixed_cn_en_keystroke",
+    "before": "在浏览器里跑",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "wasm",
+    "expected": "WASM",
+    "candidates": [
+      "WASM",
+      "我爱什么",
+      "外安上门",
+      "晚安睡眠",
+      "文案说明"
+    ]
+  },
+  {
+    "id": "ce_033",
+    "category": "mixed_cn_en_keystroke",
+    "before": "前端页面用的是",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "react",
+    "expected": "React",
+    "candidates": [
+      "React",
+      "热啊冲突",
+      "日俄冲突",
+      "人而传统",
+      "若安传统"
+    ]
+  },
+  {
+    "id": "ce_034",
+    "category": "mixed_cn_en_keystroke",
+    "before": "后端缓存接的是",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "redis",
+    "expected": "Redis",
+    "candidates": [
+      "Redis",
+      "热的事",
+      "人的事",
+      "日的事",
+      "认证书"
+    ]
+  },
+  {
+    "id": "ce_035",
+    "category": "mixed_cn_en_keystroke",
+    "before": "数据库表建在",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "mysql",
+    "expected": "MySQL",
+    "candidates": [
+      "MySQL",
+      "买酸奶",
+      "卖啥了",
+      "美少女",
+      "买算了"
+    ]
+  },
+  {
+    "id": "ce_036",
+    "category": "mixed_cn_en_keystroke",
+    "before": "反向代理配在",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "nginx",
+    "expected": "Nginx",
+    "candidates": [
+      "Nginx",
+      "那个行",
+      "能进行",
+      "你给行",
+      "难进行"
+    ]
+  },
+  {
+    "id": "ce_037",
+    "category": "mixed_cn_en_keystroke",
+    "before": "编辑器我一直用",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "vscode",
+    "expected": "VSCode",
+    "candidates": [
+      "VSCode",
+      "微商从的",
+      "为什么的",
+      "完善程度",
+      "微算从的"
+    ]
+  },
+  {
+    "id": "ce_038",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把代码托管到",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "github",
+    "expected": "GitHub",
+    "candidates": [
+      "GitHub",
+      "给它画吧",
+      "改它滑板",
+      "给它花瓣",
+      "高台花布"
+    ]
+  },
+  {
+    "id": "ce_039",
+    "category": "mixed_cn_en_keystroke",
+    "before": "显存报了",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "oom",
+    "expected": "OOM",
+    "candidates": [
+      "OOM",
+      "哦哦吗",
+      "偶偶买",
+      "噢噢没",
+      "欧洲吗"
+    ]
+  },
+  {
+    "id": "ce_040",
+    "category": "mixed_cn_en_keystroke",
+    "before": "把测试机上的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ssh",
+    "expected": "SSH",
+    "candidates": [
+      "SSH",
+      "试试看",
+      "顺手换",
+      "随时回",
+      "算啥话"
+    ]
+  },
+  {
+    "id": "ce_041",
+    "category": "mixed_cn_en_keystroke",
+    "before": "模型导出成",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "onnx",
+    "expected": "ONNX",
+    "candidates": [
+      "ONNX",
+      "哦那行",
+      "偶能写",
+      "噢拿去",
+      "欧能行"
+    ]
+  },
+  {
+    "id": "ce_042",
+    "category": "mixed_cn_en_keystroke",
+    "before": "接口返回了",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "http500",
+    "expected": "HTTP 500",
+    "candidates": [
+      "HTTP 500",
+      "合同图片500",
+      "后台调配500",
+      "黑体突破500"
+    ]
+  },
+  {
+    "id": "ce_043",
+    "category": "mixed_cn_en_keystroke",
+    "before": "用",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cmake",
+    "expected": "CMake",
+    "candidates": [
+      "CMake",
+      "测马卡",
+      "从马科",
+      "参谋科",
+      "采买课"
+    ]
+  },
+  {
+    "id": "ce_044",
+    "category": "mixed_cn_en_keystroke",
+    "before": "我们正在开发",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "pime",
+    "expected": "PIME",
+    "candidates": [
+      "PIME",
+      "皮买",
+      "批梅",
+      "匹美",
+      "疲昧"
+    ]
+  },
+  {
+    "id": "ce_045",
+    "category": "mixed_cn_en_keystroke",
+    "before": "这个协议走的是",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "cbor",
+    "expected": "CBOR",
+    "candidates": [
+      "CBOR",
+      "测报人",
+      "财报日",
+      "错把人",
+      "草本儿"
+    ]
+  },
+  {
+    "id": "ce_046",
+    "category": "mixed_cn_en_keystroke",
+    "before": "在笔记本上装了",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "linux",
+    "expected": "Linux",
+    "candidates": [
+      "Linux",
+      "里努力行",
+      "李女学习",
+      "理念实行",
+      "利农优先"
+    ]
+  },
+  {
+    "id": "ce_047",
+    "category": "mixed_cn_en_keystroke",
+    "before": "移动端需要适配",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "android",
+    "expected": "Android",
+    "candidates": [
+      "Android",
+      "安的肉的",
+      "按的若的",
+      "案的弱的",
+      "暗的入的"
+    ]
+  },
+  {
+    "id": "ce_048",
+    "category": "mixed_cn_en_keystroke",
+    "before": "苹果端内存限制很严的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ios",
+    "expected": "iOS",
+    "candidates": [
+      "iOS",
+      "爱哦是",
+      "艾欧斯",
+      "安欧式",
+      "挨饿死"
+    ]
+  },
+  {
+    "id": "ce_049",
+    "category": "mixed_cn_en_keystroke",
+    "before": "开启混合精度",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bf16",
+    "expected": "BF16",
+    "candidates": [
+      "BF16",
+      "部分16",
+      "北方16",
+      "播放16",
+      "备份16"
+    ]
+  },
+  {
+    "id": "ce_050",
+    "category": "mixed_cn_en_keystroke",
+    "before": "这条命令跑一下",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "benchmark",
+    "expected": "benchmark",
+    "candidates": [
+      "benchmark",
+      "本车马卡",
+      "笨测马科",
+      "奔城买课",
+      "本场卖卡"
+    ]
+  },
+  {
+    "id": "ce_051",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "geiwofayifenppt",
+    "expected": "给我发一份PPT",
+    "candidates": [
+      "给我发一份PPT",
+      "给我发一份乒乓",
+      "给我发一份品牌",
+      "给我罚一份PPT"
+    ]
+  },
+  {
+    "id": "ce_052",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "xianzaiyongrsshkanxiagpu",
+    "expected": "现在用rssh看下GPU",
+    "candidates": [
+      "现在用rssh看下GPU",
+      "现在用人事审核看下高普",
+      "现在用rssh看下高普",
+      "现在用日顺看下GPU"
+    ]
+  },
+  {
+    "id": "ce_053",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ba'zhe'gebugxiu'le",
+    "expected": "把这个bug修了",
+    "candidates": [
+      "把这个bug修了",
+      "把这个不过修了",
+      "把这个不该修了",
+      "把这个表格修了"
+    ]
+  },
+  {
+    "id": "ce_054",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "wo'zai'yongpytorchxun'l'm'x",
+    "expected": "我在用PyTorch训练模型",
+    "candidates": [
+      "我在用PyTorch训练模型",
+      "我在用朋友训练模型",
+      "我在用PyTorch训练魔星",
+      "我在用拼音训练模型"
+    ]
+  },
+  {
+    "id": "ce_055",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "chong'qiyixiadocker'rong'q",
+    "expected": "重启一下Docker容器",
+    "candidates": [
+      "重启一下Docker容器",
+      "重启一下打卡容器",
+      "重启一下Docker容易",
+      "从起一下Docker容器"
+    ]
+  },
+  {
+    "id": "ce_056",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhegeapi'fanhui'lejson",
+    "expected": "这个API返回了JSON",
+    "candidates": [
+      "这个API返回了JSON",
+      "这个阿婆返回了接受",
+      "这个API返回了接受",
+      "这个安排返回了JSON"
+    ]
+  },
+  {
+    "id": "ce_057",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xia'banqustarbucksmaikafei",
+    "expected": "下班去Starbucks买咖啡",
+    "candidates": [
+      "下班去Starbucks买咖啡",
+      "下班去四塔巴克买咖啡",
+      "下班去Starbucks卖咖啡",
+      "下班取Starbucks买咖啡"
+    ]
+  },
+  {
+    "id": "ce_058",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "tijiaoyigecommit'dao'main",
+    "expected": "提交一个commit到main",
+    "candidates": [
+      "提交一个commit到main",
+      "体检一个commit到main",
+      "提交一个从买到main",
+      "提交一个commit到买呢"
+    ]
+  },
+  {
+    "id": "ce_059",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yongkvcachejiasutui'l",
+    "expected": "用KV-Cache加速推理",
+    "candidates": [
+      "用KV-Cache加速推理",
+      "用看微卡车加速推理",
+      "用KV-Cache家数推理",
+      "用KV-Cache加速推力"
+    ]
+  },
+  {
+    "id": "ce_060",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhichiavx2heneon'jia's",
+    "expected": "支持AVX2和NEON加速",
+    "candidates": [
+      "支持AVX2和NEON加速",
+      "支持爱微行2和那恩加速",
+      "支持AVX2和NEON家数",
+      "只吃AVX2和NEON加速"
+    ]
+  },
+  {
+    "id": "ce_061",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ba'jian'lifa'gei'hr",
+    "expected": "把简历发给HR",
+    "candidates": [
+      "把简历发给HR",
+      "把简历发给好人",
+      "把简历发给忽然",
+      "把建立发给HR"
+    ]
+  },
+  {
+    "id": "ce_062",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhe'zhou'de'kpi'wan'ch'le",
+    "expected": "这周的KPI完成了",
+    "candidates": [
+      "这周的KPI完成了",
+      "这周的卡片完成了",
+      "这周的靠谱完成了",
+      "这周的KPI晚场了"
+    ]
+  },
+  {
+    "id": "ce_063",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "she'zhi'hf_endpoint'wei'jing'x",
+    "expected": "设置HF_ENDPOINT为镜像",
+    "candidates": [
+      "设置HF_ENDPOINT为镜像",
+      "设置回复端点为镜像",
+      "设置HF_ENDPOINT为净象",
+      "设置HF_ENDPOINT为景象"
+    ]
+  },
+  {
+    "id": "ce_064",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shiyong'q4'liang'h'daochu'imebin",
+    "expected": "使用Q4量化导出imebin",
+    "candidates": [
+      "使用Q4量化导出imebin",
+      "使用去4良好导出imebin",
+      "使用Q4量化倒出imebin",
+      "实用Q4量化导出imebin"
+    ]
+  },
+  {
+    "id": "ce_065",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "you'h'zhe'tiao'sql'cha'x",
+    "expected": "优化这条SQL查询",
+    "candidates": [
+      "优化这条SQL查询",
+      "优化这条算了查询",
+      "优化这条申请查询",
+      "油画这条SQL查询"
+    ]
+  },
+  {
+    "id": "ce_066",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ba'wen'd'zhuan'ch'pdf",
+    "expected": "把文档转成PDF",
+    "candidates": [
+      "把文档转成PDF",
+      "把文档转成排队",
+      "把文档转成判断",
+      "把温度转成PDF"
+    ]
+  },
+  {
+    "id": "ce_067",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "p'y'z'd'jie'm'zhichi'fim",
+    "expected": "拼音自动解码支持FIM",
+    "candidates": [
+      "拼音自动解码支持FIM",
+      "拼音自动解码支持非一吗",
+      "朋友自动解码支持FIM",
+      "拼音自动解码支持发一买"
+    ]
+  },
+  {
+    "id": "ce_068",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhege'moe'moxing'jihuocan'sh'shao",
+    "expected": "这个MoE模型激活参数少",
+    "candidates": [
+      "这个MoE模型激活参数少",
+      "这个没哦模型激活参数少",
+      "这个MoE魔星激活参数少",
+      "这个MoE模型计划参数少"
+    ]
+  },
+  {
+    "id": "ce_069",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wo'yong'chatgpt'run's'le'you'j",
+    "expected": "我用ChatGPT润色了邮件",
+    "candidates": [
+      "我用ChatGPT润色了邮件",
+      "我用查特给屏润色了邮件",
+      "我用ChatGPT润色了油价",
+      "我用ChatGPT润色了游记"
+    ]
+  },
+  {
+    "id": "ce_070",
+    "category": "mixed_cn_en_keystroke",
+    "before": "",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ji'ch'dao'windows'tsf'kuang'j",
+    "expected": "集成到Windows TSF框架",
+    "candidates": [
+      "集成到Windows TSF框架",
+      "继承到Windows TSF框架",
+      "集成到文的思天顺风框架",
+      "集成到Windows TSF矿机"
+    ]
+  },
+  {
+    "id": "hh_001",
+    "category": "hard_homophone",
+    "before": "加班统计这个月的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "工时",
+    "candidates": [
+      "工时",
+      "公式",
+      "共识",
+      "公示",
+      "公事",
+      "攻势"
+    ]
+  },
+  {
+    "id": "hh_002",
+    "category": "hard_homophone",
+    "before": "用数学推导这个",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gongshi",
+    "expected": "公式",
+    "candidates": [
+      "公式",
+      "共识",
+      "公示",
+      "工时",
+      "公事",
+      "攻势"
+    ]
+  },
+  {
+    "id": "hh_003",
+    "category": "hard_homophone",
+    "before": "双方终于达成了",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gongshi",
+    "expected": "共识",
+    "candidates": [
+      "共识",
+      "公式",
+      "公示",
+      "工时",
+      "公事",
+      "攻势"
+    ]
+  },
+  {
+    "id": "hh_004",
+    "category": "hard_homophone",
+    "before": "拟录用名单正在网站上",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "gongshi",
+    "expected": "公示",
+    "candidates": [
+      "公示",
+      "公式",
+      "共识",
+      "工时",
+      "公事",
+      "攻势"
+    ]
+  },
+  {
+    "id": "hh_005",
+    "category": "hard_homophone",
+    "before": "今天去外地办点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "公事",
+    "candidates": [
+      "公事",
+      "公式",
+      "共识",
+      "公示",
+      "工时",
+      "攻势"
+    ]
+  },
+  {
+    "id": "hh_006",
+    "category": "hard_homophone",
+    "before": "下半场球队发起了猛烈",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "攻势",
+    "candidates": [
+      "攻势",
+      "公式",
+      "共识",
+      "公示",
+      "工时",
+      "公事"
+    ]
+  },
+  {
+    "id": "hh_007",
+    "category": "hard_homophone",
+    "before": "坚决杜绝滥用手中的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "quanli",
+    "expected": "权力",
+    "candidates": [
+      "权力",
+      "权利",
+      "全力",
+      "圈里",
+      "拳理"
+    ]
+  },
+  {
+    "id": "hh_008",
+    "category": "hard_homophone",
+    "before": "消费者依法享有知情等合法",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "quanli",
+    "expected": "权利",
+    "candidates": [
+      "权利",
+      "权力",
+      "全力",
+      "圈里",
+      "拳理"
+    ]
+  },
+  {
+    "id": "hh_009",
+    "category": "hard_homophone",
+    "before": "大家为了冲刺目标竭尽",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "quanli",
+    "expected": "全力",
+    "candidates": [
+      "全力",
+      "权利",
+      "权力",
+      "圈里",
+      "拳理"
+    ]
+  },
+  {
+    "id": "hh_010",
+    "category": "hard_homophone",
+    "before": "向有关部门如实",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "fanying",
+    "expected": "反映",
+    "candidates": [
+      "反映",
+      "反应",
+      "放映",
+      "帆影"
+    ]
+  },
+  {
+    "id": "hh_011",
+    "category": "hard_homophone",
+    "before": "酸和碱混合会发生剧烈化学",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "fanying",
+    "expected": "反应",
+    "candidates": [
+      "反应",
+      "反映",
+      "放映",
+      "帆影"
+    ]
+  },
+  {
+    "id": "hh_012",
+    "category": "hard_homophone",
+    "before": "电影院今晚七点准时",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fanying",
+    "expected": "放映",
+    "candidates": [
+      "放映",
+      "反应",
+      "反映",
+      "帆影"
+    ]
+  },
+  {
+    "id": "hh_013",
+    "category": "hard_homophone",
+    "before": "在公告栏发一则招领",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "启事",
+    "candidates": [
+      "启事",
+      "启示",
+      "其实",
+      "歧视",
+      "七十",
+      "起始"
+    ]
+  },
+  {
+    "id": "hh_014",
+    "category": "hard_homophone",
+    "before": "这段失败给了我很大的人生",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qishi",
+    "expected": "启示",
+    "candidates": [
+      "启示",
+      "启事",
+      "其实",
+      "歧视",
+      "七十",
+      "起始"
+    ]
+  },
+  {
+    "id": "hh_015",
+    "category": "hard_homophone",
+    "before": "我们坚决反对任何职场",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qishi",
+    "expected": "歧视",
+    "candidates": [
+      "歧视",
+      "启事",
+      "启示",
+      "其实",
+      "七十",
+      "起始"
+    ]
+  },
+  {
+    "id": "hh_016",
+    "category": "hard_homophone",
+    "before": "说句实在话我",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "其实",
+    "candidates": [
+      "其实",
+      "启事",
+      "启示",
+      "歧视",
+      "七十",
+      "起始"
+    ]
+  },
+  {
+    "id": "hh_017",
+    "category": "hard_homophone",
+    "before": "比赛的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qishi",
+    "expected": "起始",
+    "candidates": [
+      "起始",
+      "其实",
+      "启事",
+      "启示",
+      "歧视",
+      "七十"
+    ]
+  },
+  {
+    "id": "hh_018",
+    "category": "hard_homophone",
+    "before": "妖怪在照妖镜下现出了",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yuanxing",
+    "expected": "原形",
+    "candidates": [
+      "原形",
+      "原型",
+      "圆形",
+      "远行"
+    ]
+  },
+  {
+    "id": "hh_019",
+    "category": "hard_homophone",
+    "before": "产品经理画完了新版交互",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yuanxing",
+    "expected": "原型",
+    "candidates": [
+      "原型",
+      "原形",
+      "圆形",
+      "远行"
+    ]
+  },
+  {
+    "id": "hh_020",
+    "category": "hard_homophone",
+    "before": "广场中央建了一个巨大的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yuanxing",
+    "expected": "圆形",
+    "candidates": [
+      "圆形",
+      "原型",
+      "原形",
+      "远行"
+    ]
+  },
+  {
+    "id": "hh_021",
+    "category": "hard_homophone",
+    "before": "你连基础训练",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yuliao",
+    "expected": "语料",
+    "candidates": [
+      "语料",
+      "预料",
+      "鱼料",
+      "玉料"
+    ]
+  },
+  {
+    "id": "hh_022",
+    "category": "hard_homophone",
+    "before": "事情的发展完全出乎大家",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yuliao",
+    "expected": "预料",
+    "candidates": [
+      "预料",
+      "语料",
+      "鱼料",
+      "玉料"
+    ]
+  },
+  {
+    "id": "hh_023",
+    "category": "hard_homophone",
+    "before": "因为突发暴雨比赛临时",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhongzhi",
+    "expected": "中止",
+    "candidates": [
+      "中止",
+      "终止",
+      "中指",
+      "种植"
+    ]
+  },
+  {
+    "id": "hh_024",
+    "category": "hard_homophone",
+    "before": "合同到期双方决定正式",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhongzhi",
+    "expected": "终止",
+    "candidates": [
+      "终止",
+      "中止",
+      "中指",
+      "种植"
+    ]
+  },
+  {
+    "id": "hh_025",
+    "category": "hard_homophone",
+    "before": "农民在山坡上大面积",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhongzhi",
+    "expected": "种植",
+    "candidates": [
+      "种植",
+      "中止",
+      "终止",
+      "中指"
+    ]
+  },
+  {
+    "id": "hh_026",
+    "category": "hard_homophone",
+    "before": "报名时间到明天下午五点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiezhi",
+    "expected": "截止",
+    "candidates": [
+      "截止",
+      "截至",
+      "戒指",
+      "介质"
+    ]
+  },
+  {
+    "id": "hh_027",
+    "category": "hard_homophone",
+    "before": "据统计",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jiezhi",
+    "expected": "截至",
+    "candidates": [
+      "截至",
+      "截止",
+      "戒指",
+      "介质"
+    ]
+  },
+  {
+    "id": "hh_028",
+    "category": "hard_homophone",
+    "before": "求婚那天他准备了一枚钻",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiezhi",
+    "expected": "戒指",
+    "candidates": [
+      "戒指",
+      "截止",
+      "截至",
+      "介质"
+    ]
+  },
+  {
+    "id": "hh_029",
+    "category": "hard_homophone",
+    "before": "光在不同透明",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jiezhi",
+    "expected": "介质",
+    "candidates": [
+      "介质",
+      "截止",
+      "截至",
+      "戒指"
+    ]
+  },
+  {
+    "id": "hh_030",
+    "category": "hard_homophone",
+    "before": "水是生命存活的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "bixu",
+    "expected": "必需",
+    "candidates": [
+      "必需",
+      "必须",
+      "毕须"
+    ]
+  },
+  {
+    "id": "hh_031",
+    "category": "hard_homophone",
+    "before": "这件事今晚之前我们",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "bixu",
+    "expected": "必须",
+    "candidates": [
+      "必须",
+      "必需",
+      "毕须"
+    ]
+  },
+  {
+    "id": "hh_032",
+    "category": "hard_homophone",
+    "before": "专家组共同研究并",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhiding",
+    "expected": "制定",
+    "candidates": [
+      "制定",
+      "指定",
+      "置顶"
+    ]
+  },
+  {
+    "id": "hh_033",
+    "category": "hard_homophone",
+    "before": "请大家按要求前往",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhiding",
+    "expected": "指定",
+    "candidates": [
+      "指定",
+      "制定",
+      "置顶"
+    ]
+  },
+  {
+    "id": "hh_034",
+    "category": "hard_homophone",
+    "before": "群主把这条重要通知设为",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhiding",
+    "expected": "置顶",
+    "candidates": [
+      "置顶",
+      "制定",
+      "指定"
+    ]
+  },
+  {
+    "id": "hh_035",
+    "category": "hard_homophone",
+    "before": "明天上午九点准时参加",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huiyi",
+    "expected": "会议",
+    "candidates": [
+      "会议",
+      "回忆",
+      "会意"
+    ]
+  },
+  {
+    "id": "hh_036",
+    "category": "hard_homophone",
+    "before": "翻开老照片勾起童年美好",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huiyi",
+    "expected": "回忆",
+    "candidates": [
+      "回忆",
+      "会议",
+      "会意"
+    ]
+  },
+  {
+    "id": "hh_037",
+    "category": "hard_homophone",
+    "before": "两人相视一笑彼此心领神会地",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "huiyi",
+    "expected": "会意",
+    "candidates": [
+      "会意",
+      "会议",
+      "回忆"
+    ]
+  },
+  {
+    "id": "hh_038",
+    "category": "hard_homophone",
+    "before": "经过协商双方意见高度",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "一致",
+    "candidates": [
+      "一致",
+      "一直",
+      "意志",
+      "遗址",
+      "移植"
+    ]
+  },
+  {
+    "id": "hh_039",
+    "category": "hard_homophone",
+    "before": "他凭借顽强的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "意志",
+    "candidates": [
+      "意志",
+      "一直",
+      "一致",
+      "遗址",
+      "移植"
+    ]
+  },
+  {
+    "id": "hh_040",
+    "category": "hard_homophone",
+    "before": "考古人员发掘出一处商代",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "遗址",
+    "candidates": [
+      "遗址",
+      "一直",
+      "一致",
+      "意志",
+      "移植"
+    ]
+  },
+  {
+    "id": "hh_041",
+    "category": "hard_homophone",
+    "before": "医生成功实施了肝脏",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "移植",
+    "candidates": [
+      "移植",
+      "一直",
+      "一致",
+      "意志",
+      "遗址"
+    ]
+  },
+  {
+    "id": "hh_042",
+    "category": "hard_homophone",
+    "before": "从早上到现在雨",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yizhi",
+    "expected": "一直",
+    "candidates": [
+      "一直",
+      "一致",
+      "意志",
+      "遗址",
+      "移植"
+    ]
+  },
+  {
+    "id": "hh_043",
+    "category": "hard_homophone",
+    "before": "一切结论都要尊重客观",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shishi",
+    "expected": "事实",
+    "candidates": [
+      "事实",
+      "实施",
+      "实时",
+      "时事"
+    ]
+  },
+  {
+    "id": "hh_044",
+    "category": "hard_homophone",
+    "before": "这套管理条例下月起正式",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shishi",
+    "expected": "实施",
+    "candidates": [
+      "实施",
+      "事实",
+      "实时",
+      "时事"
+    ]
+  },
+  {
+    "id": "hh_045",
+    "category": "hard_homophone",
+    "before": "系统支持行情数据",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shishi",
+    "expected": "实时",
+    "candidates": [
+      "实时",
+      "事实",
+      "实施",
+      "时事"
+    ]
+  },
+  {
+    "id": "hh_046",
+    "category": "hard_homophone",
+    "before": "爷爷每天晚上都看新闻了解国际",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shishi",
+    "expected": "时事",
+    "candidates": [
+      "时事",
+      "事实",
+      "实施",
+      "实时"
+    ]
+  },
+  {
+    "id": "hh_047",
+    "category": "hard_homophone",
+    "before": "公司安排员工下周去医院",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "tijian",
+    "expected": "体检",
+    "candidates": [
+      "体检",
+      "提交",
+      "提价",
+      "体健"
+    ]
+  },
+  {
+    "id": "hh_048",
+    "category": "hard_homophone",
+    "before": "改完代码记得及时",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "tijian",
+    "expected": "提交",
+    "candidates": [
+      "提交",
+      "体检",
+      "提价",
+      "体健"
+    ]
+  },
+  {
+    "id": "hh_049",
+    "category": "hard_homophone",
+    "before": "临走前妈妈反复",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiaodai",
+    "expected": "交代",
+    "candidates": [
+      "交代",
+      "胶带",
+      "角带",
+      "教带"
+    ]
+  },
+  {
+    "id": "hh_050",
+    "category": "hard_homophone",
+    "before": "打包纸箱需要一卷宽透明",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiaodai",
+    "expected": "胶带",
+    "candidates": [
+      "胶带",
+      "交代",
+      "角带",
+      "教带"
+    ]
+  },
+  {
+    "id": "hh_051",
+    "category": "hard_homophone",
+    "before": "这件艺术品非常有",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "pinwei",
+    "expected": "品位",
+    "candidates": [
+      "品位",
+      "品味",
+      "贫微"
+    ]
+  },
+  {
+    "id": "hh_052",
+    "category": "hard_homophone",
+    "before": "泡上一壶好茶慢慢",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "pinwei",
+    "expected": "品味",
+    "candidates": [
+      "品味",
+      "品位",
+      "贫微"
+    ]
+  },
+  {
+    "id": "hh_053",
+    "category": "hard_homophone",
+    "before": "新机场将于国庆前正式",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qiyong",
+    "expected": "启用",
+    "candidates": [
+      "启用",
+      "起用",
+      "弃用"
+    ]
+  },
+  {
+    "id": "hh_054",
+    "category": "hard_homophone",
+    "before": "公司决定破格",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "qiyong",
+    "expected": "起用",
+    "candidates": [
+      "起用",
+      "启用",
+      "弃用"
+    ]
+  },
+  {
+    "id": "hh_055",
+    "category": "hard_homophone",
+    "before": "专家组赴一线实地",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "kaocha",
+    "expected": "考察",
+    "candidates": [
+      "考察",
+      "考查",
+      "烤茶"
+    ]
+  },
+  {
+    "id": "hh_056",
+    "category": "hard_homophone",
+    "before": "这道题主要",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "kaocha",
+    "expected": "考查",
+    "candidates": [
+      "考查",
+      "考察",
+      "烤茶"
+    ]
+  },
+  {
+    "id": "hh_057",
+    "category": "hard_homophone",
+    "before": "周末邀请老朋友来家里",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zuoke",
+    "expected": "做客",
+    "candidates": [
+      "做客",
+      "作客",
+      "坐客"
+    ]
+  },
+  {
+    "id": "hh_058",
+    "category": "hard_homophone",
+    "before": "他常年漂泊在外",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zuoke",
+    "expected": "作客",
+    "candidates": [
+      "作客",
+      "做客",
+      "坐客"
+    ]
+  },
+  {
+    "id": "hh_059",
+    "category": "hard_homophone",
+    "before": "祝愿大家平安快乐地",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "duguo",
+    "expected": "度过",
+    "candidates": [
+      "度过",
+      "渡过",
+      "独过"
+    ]
+  },
+  {
+    "id": "hh_060",
+    "category": "hard_homophone",
+    "before": "齐心协力共同",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "duguo",
+    "expected": "渡过",
+    "candidates": [
+      "渡过",
+      "度过",
+      "独过"
+    ]
+  },
+  {
+    "id": "hh_061",
+    "category": "hard_homophone",
+    "before": "由于操作失误",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "以致",
+    "candidates": [
+      "以致",
+      "以至",
+      "一致",
+      "一直"
+    ]
+  },
+  {
+    "id": "hh_062",
+    "category": "hard_homophone",
+    "before": "从春到秋",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yizhi",
+    "expected": "以至",
+    "candidates": [
+      "以至",
+      "以致",
+      "一致",
+      "一直"
+    ]
+  },
+  {
+    "id": "hh_063",
+    "category": "hard_homophone",
+    "before": "今年公司季度财报实现大幅",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yingli",
+    "expected": "盈利",
+    "candidates": [
+      "盈利",
+      "营利",
+      "英里"
+    ]
+  },
+  {
+    "id": "hh_064",
+    "category": "hard_homophone",
+    "before": "这是一家非",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yingli",
+    "expected": "营利",
+    "candidates": [
+      "营利",
+      "盈利",
+      "英里"
+    ]
+  },
+  {
+    "id": "hh_065",
+    "category": "hard_homophone",
+    "before": "春天来了山上的积雪渐渐",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "ronghua",
+    "expected": "融化",
+    "candidates": [
+      "融化",
+      "溶化",
+      "熔化"
+    ]
+  },
+  {
+    "id": "hh_066",
+    "category": "hard_homophone",
+    "before": "把一勺白糖放进温水里很快",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ronghua",
+    "expected": "溶化",
+    "candidates": [
+      "溶化",
+      "融化",
+      "熔化"
+    ]
+  },
+  {
+    "id": "hh_067",
+    "category": "hard_homophone",
+    "before": "高温炉把铁矿石彻底",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "ronghua",
+    "expected": "熔化",
+    "candidates": [
+      "熔化",
+      "融化",
+      "溶化"
+    ]
+  },
+  {
+    "id": "hh_068",
+    "category": "hard_homophone",
+    "before": "他平时待人非常",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kailang",
+    "expected": "开朗",
+    "candidates": [
+      "开朗",
+      "开浪",
+      "开廊",
+      "凯朗"
+    ]
+  },
+  {
+    "id": "hh_069",
+    "category": "hard_homophone",
+    "before": "咱们能在这里遇见纯属",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qiaohe",
+    "expected": "巧合",
+    "candidates": [
+      "巧合",
+      "桥和",
+      "敲合",
+      "乔河"
+    ]
+  },
+  {
+    "id": "hh_070",
+    "category": "hard_homophone",
+    "before": "爬山渴了买了一瓶",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kuangquanshui",
+    "expected": "矿泉水",
+    "candidates": [
+      "矿泉水",
+      "况且说",
+      "宽全说"
+    ]
+  },
+  {
+    "id": "hh_071",
+    "category": "hard_homophone",
+    "before": "他因为工作表现出色获得了",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "biaozhang",
+    "expected": "表彰",
+    "candidates": [
+      "表彰",
+      "表章",
+      "标张"
+    ]
+  },
+  {
+    "id": "hh_072",
+    "category": "hard_homophone",
+    "before": "这篇文章的观点非常",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xili",
+    "expected": "犀利",
+    "candidates": [
+      "犀利",
+      "洗礼",
+      "细粒",
+      "西里"
+    ]
+  },
+  {
+    "id": "hh_073",
+    "category": "hard_homophone",
+    "before": "经历了战火的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xili",
+    "expected": "洗礼",
+    "candidates": [
+      "洗礼",
+      "犀利",
+      "细粒",
+      "西里"
+    ]
+  },
+  {
+    "id": "hh_074",
+    "category": "hard_homophone",
+    "before": "把合同原件扫描后存档",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "beicha",
+    "expected": "备查",
+    "candidates": [
+      "备查",
+      "北茶",
+      "倍差",
+      "背插"
+    ]
+  },
+  {
+    "id": "hh_075",
+    "category": "hard_homophone",
+    "before": "这个词在语境中有特殊",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "hanyin",
+    "expected": "含义",
+    "candidates": [
+      "含义",
+      "寒意",
+      "汉译",
+      "韩艺"
+    ]
+  },
+  {
+    "id": "hh_076",
+    "category": "hard_homophone",
+    "before": "秋风吹过让人感到一丝",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "hanyi",
+    "expected": "寒意",
+    "candidates": [
+      "寒意",
+      "含义",
+      "汉译",
+      "韩艺"
+    ]
+  },
+  {
+    "id": "hh_077",
+    "category": "hard_homophone",
+    "before": "这两项指标之间存在明显",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "chaju",
+    "expected": "差距",
+    "candidates": [
+      "差距",
+      "查具",
+      "茶具",
+      "插句"
+    ]
+  },
+  {
+    "id": "hh_078",
+    "category": "hard_homophone",
+    "before": "这套青瓷",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "chaju",
+    "expected": "茶具",
+    "candidates": [
+      "茶具",
+      "差距",
+      "查具",
+      "插句"
+    ]
+  },
+  {
+    "id": "hh_079",
+    "category": "hard_homophone",
+    "before": "请大家保持会场",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhixu",
+    "expected": "秩序",
+    "candidates": [
+      "秩序",
+      "直叙",
+      "支序",
+      "治绪"
+    ]
+  },
+  {
+    "id": "hh_080",
+    "category": "hard_homophone",
+    "before": "这场演出赢得了全场热烈",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhangsheng",
+    "expected": "掌声",
+    "candidates": [
+      "掌声",
+      "长生",
+      "涨升",
+      "张生"
+    ]
+  },
+  {
+    "id": "fim_001",
+    "category": "cursor_fim",
+    "before": "这个",
+    "after": "安排在明天下午三点召开",
+    "domain": "im",
+    "raw_keys": "huiyi",
+    "expected": "会议",
+    "candidates": [
+      "会议",
+      "回忆",
+      "会意"
+    ]
+  },
+  {
+    "id": "fim_002",
+    "category": "cursor_fim",
+    "before": "那段",
+    "after": "让我至今依然深深怀念",
+    "domain": "im",
+    "raw_keys": "huiyi",
+    "expected": "回忆",
+    "candidates": [
+      "回忆",
+      "会议",
+      "会意"
+    ]
+  },
+  {
+    "id": "fim_003",
+    "category": "cursor_fim",
+    "before": "这个",
+    "after": "我推算了半天也没算对",
+    "domain": "doc",
+    "raw_keys": "gongshi",
+    "expected": "公式",
+    "candidates": [
+      "公式",
+      "共识",
+      "公示",
+      "工时"
+    ]
+  },
+  {
+    "id": "fim_004",
+    "category": "cursor_fim",
+    "before": "小区贴出了",
+    "after": "期为七个工作日",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "公示",
+    "candidates": [
+      "公示",
+      "公式",
+      "共识",
+      "工时"
+    ]
+  },
+  {
+    "id": "fim_005",
+    "category": "cursor_fim",
+    "before": "这个月加班",
+    "after": "已经全部核算完毕",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "工时",
+    "candidates": [
+      "工时",
+      "公式",
+      "共识",
+      "公示"
+    ]
+  },
+  {
+    "id": "fim_006",
+    "category": "cursor_fim",
+    "before": "双方就合作",
+    "after": "签署了正式备忘录",
+    "domain": "doc",
+    "raw_keys": "gongshi",
+    "expected": "共识",
+    "candidates": [
+      "共识",
+      "公式",
+      "公示",
+      "工时"
+    ]
+  },
+  {
+    "id": "fim_007",
+    "category": "cursor_fim",
+    "before": "这个项目的",
+    "after": "不能超过五十万元",
+    "domain": "im",
+    "raw_keys": "yusuan",
+    "expected": "预算",
+    "candidates": [
+      "预算",
+      "雨伞",
+      "玉山"
+    ]
+  },
+  {
+    "id": "fim_008",
+    "category": "cursor_fim",
+    "before": "出门带把",
+    "after": "，外面天阴得快下雨了",
+    "domain": "im",
+    "raw_keys": "yusuan",
+    "expected": "雨伞",
+    "candidates": [
+      "雨伞",
+      "预算",
+      "玉山"
+    ]
+  },
+  {
+    "id": "fim_009",
+    "category": "cursor_fim",
+    "before": "活动报名",
+    "after": "日期定在本周五晚八点",
+    "domain": "im",
+    "raw_keys": "jiezhi",
+    "expected": "截止",
+    "candidates": [
+      "截止",
+      "截至",
+      "戒指"
+    ]
+  },
+  {
+    "id": "fim_010",
+    "category": "cursor_fim",
+    "before": "统计数据",
+    "after": "昨晚十二点共收到三千份",
+    "domain": "doc",
+    "raw_keys": "jiezhi",
+    "expected": "截至",
+    "candidates": [
+      "截至",
+      "截止",
+      "戒指"
+    ]
+  },
+  {
+    "id": "fim_011",
+    "category": "cursor_fim",
+    "before": "他买了一枚",
+    "after": "准备周末向女友求婚",
+    "domain": "im",
+    "raw_keys": "jiezhi",
+    "expected": "戒指",
+    "candidates": [
+      "戒指",
+      "截止",
+      "截至"
+    ]
+  },
+  {
+    "id": "fim_012",
+    "category": "cursor_fim",
+    "before": "门口贴了张",
+    "after": "，说捡到一串钥匙",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "启事",
+    "candidates": [
+      "启事",
+      "启示",
+      "其实",
+      "歧视"
+    ]
+  },
+  {
+    "id": "fim_013",
+    "category": "cursor_fim",
+    "before": "这段经历带来",
+    "after": "，让我彻底改变了想法",
+    "domain": "doc",
+    "raw_keys": "qishi",
+    "expected": "启示",
+    "candidates": [
+      "启示",
+      "启事",
+      "其实",
+      "歧视"
+    ]
+  },
+  {
+    "id": "fim_014",
+    "category": "cursor_fim",
+    "before": "他表面平静",
+    "after": "心里早就急得不行了",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "其实",
+    "candidates": [
+      "其实",
+      "启事",
+      "启示",
+      "歧视"
+    ]
+  },
+  {
+    "id": "fim_015",
+    "category": "cursor_fim",
+    "before": "我们绝不容忍",
+    "after": "女性求职者的不公行为",
+    "domain": "doc",
+    "raw_keys": "qishi",
+    "expected": "歧视",
+    "candidates": [
+      "歧视",
+      "启事",
+      "启示",
+      "其实"
+    ]
+  },
+  {
+    "id": "fim_016",
+    "category": "cursor_fim",
+    "before": "把那个",
+    "after": "最小化免得挡住桌面",
+    "domain": "code",
+    "raw_keys": "chuangkou",
+    "expected": "窗口",
+    "candidates": [
+      "窗口",
+      "仓库",
+      "藏口"
+    ]
+  },
+  {
+    "id": "fim_017",
+    "category": "cursor_fim",
+    "before": "把代码推到",
+    "after": "里触发自动构建流水线",
+    "domain": "code",
+    "raw_keys": "cangku",
+    "expected": "仓库",
+    "candidates": [
+      "仓库",
+      "窗口",
+      "藏库"
+    ]
+  },
+  {
+    "id": "fim_018",
+    "category": "cursor_fim",
+    "before": "他手握审批",
+    "after": "却始终坚持秉公办事",
+    "domain": "doc",
+    "raw_keys": "quanli",
+    "expected": "权力",
+    "candidates": [
+      "权力",
+      "权利",
+      "全力"
+    ]
+  },
+  {
+    "id": "fim_019",
+    "category": "cursor_fim",
+    "before": "每个公民都有",
+    "after": "对公共事务提出建议",
+    "domain": "doc",
+    "raw_keys": "quanli",
+    "expected": "权利",
+    "candidates": [
+      "权利",
+      "权力",
+      "全力"
+    ]
+  },
+  {
+    "id": "fim_020",
+    "category": "cursor_fim",
+    "before": "团队拼尽",
+    "after": "终于按时完成了交付",
+    "domain": "im",
+    "raw_keys": "quanli",
+    "expected": "全力",
+    "candidates": [
+      "全力",
+      "权利",
+      "权力"
+    ]
+  },
+  {
+    "id": "fim_021",
+    "category": "cursor_fim",
+    "before": "请如实",
+    "after": "基层遇到的实际困难",
+    "domain": "doc",
+    "raw_keys": "fanying",
+    "expected": "反映",
+    "candidates": [
+      "反映",
+      "反应",
+      "放映"
+    ]
+  },
+  {
+    "id": "fim_022",
+    "category": "cursor_fim",
+    "before": "这种药物临床",
+    "after": "非常温和几乎没有副作用",
+    "domain": "doc",
+    "raw_keys": "fanying",
+    "expected": "反应",
+    "candidates": [
+      "反应",
+      "反映",
+      "放映"
+    ]
+  },
+  {
+    "id": "fim_023",
+    "category": "cursor_fim",
+    "before": "影厅正在",
+    "after": "今年最热门的科幻大片",
+    "domain": "im",
+    "raw_keys": "fanying",
+    "expected": "放映",
+    "candidates": [
+      "放映",
+      "反应",
+      "反映"
+    ]
+  },
+  {
+    "id": "fim_024",
+    "category": "cursor_fim",
+    "before": "他终于露出了",
+    "after": "，原来一直是在骗人",
+    "domain": "im",
+    "raw_keys": "yuanxing",
+    "expected": "原形",
+    "candidates": [
+      "原形",
+      "原型",
+      "圆形"
+    ]
+  },
+  {
+    "id": "fim_025",
+    "category": "cursor_fim",
+    "before": "先做出交互",
+    "after": "给客户评审确认后再开发",
+    "domain": "code",
+    "raw_keys": "yuanxing",
+    "expected": "原型",
+    "candidates": [
+      "原型",
+      "原形",
+      "圆形"
+    ]
+  },
+  {
+    "id": "fim_026",
+    "category": "cursor_fim",
+    "before": "桌子做成",
+    "after": "方便一大家子人围坐吃饭",
+    "domain": "im",
+    "raw_keys": "yuanxing",
+    "expected": "圆形",
+    "candidates": [
+      "圆形",
+      "原型",
+      "原形"
+    ]
+  },
+  {
+    "id": "fim_027",
+    "category": "cursor_fim",
+    "before": "因为天气突变",
+    "after": "了原定的户外演练计划",
+    "domain": "doc",
+    "raw_keys": "zhongzhi",
+    "expected": "中止",
+    "candidates": [
+      "中止",
+      "终止",
+      "种植"
+    ]
+  },
+  {
+    "id": "fim_028",
+    "category": "cursor_fim",
+    "before": "双方协商一致",
+    "after": "了这份持续五年的合约",
+    "domain": "doc",
+    "raw_keys": "zhongzhi",
+    "expected": "终止",
+    "candidates": [
+      "终止",
+      "中止",
+      "种植"
+    ]
+  },
+  {
+    "id": "fim_029",
+    "category": "cursor_fim",
+    "before": "我们收集了",
+    "after": "用于训练中文输入法模型",
+    "domain": "code",
+    "raw_keys": "yuliao",
+    "expected": "语料",
+    "candidates": [
+      "语料",
+      "预料",
+      "鱼料"
+    ]
+  },
+  {
+    "id": "fim_030",
+    "category": "cursor_fim",
+    "before": "结果完全超出",
+    "after": "，比大家想象的还要好",
+    "domain": "im",
+    "raw_keys": "yuliao",
+    "expected": "预料",
+    "candidates": [
+      "预料",
+      "语料",
+      "鱼料"
+    ]
+  },
+  {
+    "id": "fim_031",
+    "category": "cursor_fim",
+    "before": "我们",
+    "after": "今天下班前把这个问题修完",
+    "domain": "im",
+    "raw_keys": "bixu",
+    "expected": "必须",
+    "candidates": [
+      "必须",
+      "必需",
+      "毕须"
+    ]
+  },
+  {
+    "id": "fim_032",
+    "category": "cursor_fim",
+    "before": "维生素是人体",
+    "after": "的重要营养元素之一",
+    "domain": "doc",
+    "raw_keys": "bixu",
+    "expected": "必需",
+    "candidates": [
+      "必需",
+      "必须",
+      "毕须"
+    ]
+  },
+  {
+    "id": "fim_033",
+    "category": "cursor_fim",
+    "before": "我们需要",
+    "after": "一套清晰的接口规范文档",
+    "domain": "code",
+    "raw_keys": "zhiding",
+    "expected": "制定",
+    "candidates": [
+      "制定",
+      "指定",
+      "置顶"
+    ]
+  },
+  {
+    "id": "fim_034",
+    "category": "cursor_fim",
+    "before": "把文件发送到",
+    "after": "的邮箱地址即可完成报名",
+    "domain": "im",
+    "raw_keys": "zhiding",
+    "expected": "指定",
+    "candidates": [
+      "指定",
+      "制定",
+      "置顶"
+    ]
+  },
+  {
+    "id": "fim_035",
+    "category": "cursor_fim",
+    "before": "把群公告",
+    "after": "方便新进群的同学第一时间看到",
+    "domain": "im",
+    "raw_keys": "zhiding",
+    "expected": "置顶",
+    "candidates": [
+      "置顶",
+      "制定",
+      "指定"
+    ]
+  },
+  {
+    "id": "fim_036",
+    "category": "cursor_fim",
+    "before": "系统支持",
+    "after": "监控每秒请求延迟与错误率",
+    "domain": "code",
+    "raw_keys": "shishi",
+    "expected": "实时",
+    "candidates": [
+      "实时",
+      "事实",
+      "实施",
+      "时事"
+    ]
+  },
+  {
+    "id": "fim_037",
+    "category": "cursor_fim",
+    "before": "新规将于下月",
+    "after": "，相关企业需提前做好准备",
+    "domain": "doc",
+    "raw_keys": "shishi",
+    "expected": "实施",
+    "candidates": [
+      "实施",
+      "事实",
+      "实时",
+      "时事"
+    ]
+  },
+  {
+    "id": "fim_038",
+    "category": "cursor_fim",
+    "before": "摆在眼前的",
+    "after": "容不得任何人随意狡辩",
+    "domain": "doc",
+    "raw_keys": "shishi",
+    "expected": "事实",
+    "candidates": [
+      "事实",
+      "实施",
+      "实时",
+      "时事"
+    ]
+  },
+  {
+    "id": "fim_039",
+    "category": "cursor_fim",
+    "before": "他帮我修了",
+    "after": "以后程序再也没崩溃过",
+    "domain": "code",
+    "raw_keys": "bug",
+    "expected": "bug",
+    "candidates": [
+      "bug",
+      "不过",
+      "不该",
+      "表格"
+    ]
+  },
+  {
+    "id": "fim_040",
+    "category": "cursor_fim",
+    "before": "我用",
+    "after": "写了个自动化数据清洗脚本",
+    "domain": "code",
+    "raw_keys": "python",
+    "expected": "Python",
+    "candidates": [
+      "Python",
+      "朋友",
+      "拼音",
+      "评价"
+    ]
+  },
+  {
+    "id": "fim_041",
+    "category": "cursor_fim",
+    "before": "麻烦帮我看下",
+    "after": "里的代码改动有没有隐患",
+    "domain": "code",
+    "raw_keys": "pr",
+    "expected": "PR",
+    "candidates": [
+      "PR",
+      "朋友",
+      "便宜",
+      "配乐"
+    ]
+  },
+  {
+    "id": "fim_042",
+    "category": "cursor_fim",
+    "before": "后端调用这个",
+    "after": "时一定要带上鉴权请求头",
+    "domain": "code",
+    "raw_keys": "api",
+    "expected": "API",
+    "candidates": [
+      "API",
+      "阿婆",
+      "安排",
+      "安全"
+    ]
+  },
+  {
+    "id": "fim_043",
+    "category": "cursor_fim",
+    "before": "把那条慢",
+    "after": "加上联合索引后快了十倍",
+    "domain": "code",
+    "raw_keys": "sql",
+    "expected": "SQL",
+    "candidates": [
+      "SQL",
+      "算了",
+      "申请",
+      "社区"
+    ]
+  },
+  {
+    "id": "fim_044",
+    "category": "cursor_fim",
+    "before": "把这份合同转",
+    "after": "发给法务同事审阅盖章",
+    "domain": "im",
+    "raw_keys": "pdf",
+    "expected": "PDF",
+    "candidates": [
+      "PDF",
+      "排队",
+      "判断",
+      "片段"
+    ]
+  },
+  {
+    "id": "fim_045",
+    "category": "cursor_fim",
+    "before": "我刚把",
+    "after": "容器重启了一遍日志正常了",
+    "domain": "code",
+    "raw_keys": "docker",
+    "expected": "Docker",
+    "candidates": [
+      "Docker",
+      "多看",
+      "打卡",
+      "端口"
+    ]
+  },
+  {
+    "id": "assoc_001",
+    "category": "cursor_fim",
+    "before": "今天天气真",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "好",
+    "candidates": [
+      "好",
+      "不错",
+      "热",
+      "冷",
+      "公式",
+      "仓库",
+      "桌子"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "好",
+      "不错",
+      "热",
+      "冷"
+    ]
+  },
+  {
+    "id": "assoc_002",
+    "category": "cursor_fim",
+    "before": "晚上一起去",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "吃饭",
+    "candidates": [
+      "吃饭",
+      "看电影",
+      "逛街",
+      "散步",
+      "公式",
+      "显卡",
+      "编译器"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "吃饭",
+      "看电影",
+      "逛街",
+      "散步"
+    ]
+  },
+  {
+    "id": "assoc_003",
+    "category": "cursor_fim",
+    "before": "不好意思让你",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "久等",
+    "candidates": [
+      "久等",
+      "等久了",
+      "费心",
+      "破费",
+      "仓库",
+      "显卡",
+      "公式"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "久等",
+      "等久了",
+      "费心",
+      "破费"
+    ]
+  },
+  {
+    "id": "assoc_004",
+    "category": "cursor_fim",
+    "before": "排查一下线上的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "bug",
+    "candidates": [
+      "bug",
+      "问题",
+      "日志",
+      "报错",
+      "火锅",
+      "雨伞",
+      "饺子"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "bug",
+      "问题",
+      "日志",
+      "报错"
+    ]
+  },
+  {
+    "id": "assoc_005",
+    "category": "cursor_fim",
+    "before": "麻烦帮我",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "看一下",
+    "candidates": [
+      "看一下",
+      "查一下",
+      "发一下",
+      "改一下",
+      "积雪",
+      "矿石",
+      "商代"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "看一下",
+      "查一下",
+      "发一下",
+      "改一下"
+    ]
+  },
+  {
+    "id": "assoc_006",
+    "category": "cursor_fim",
+    "before": "早点休息",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "晚安",
+    "candidates": [
+      "晚安",
+      "吧",
+      "别熬夜",
+      "哦",
+      "索引",
+      "矩阵",
+      "编译器"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "晚安",
+      "吧",
+      "别熬夜",
+      "哦"
+    ]
+  },
+  {
+    "id": "assoc_007",
+    "category": "cursor_fim",
+    "before": "这个方案我觉得",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "",
+    "expected": "可以",
+    "candidates": [
+      "可以",
+      "可行",
+      "不错",
+      "很好",
+      "下雨",
+      "火锅",
+      "饺子"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "可以",
+      "可行",
+      "不错",
+      "很好"
+    ]
+  },
+  {
+    "id": "assoc_008",
+    "category": "cursor_fim",
+    "before": "双方经过沟通达成",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "",
+    "expected": "共识",
+    "candidates": [
+      "共识",
+      "一致",
+      "协议",
+      "合作",
+      "雨伞",
+      "火锅",
+      "咖啡"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "共识",
+      "一致",
+      "协议",
+      "合作"
+    ]
+  },
+  {
+    "id": "assoc_009",
+    "category": "cursor_fim",
+    "before": "先把代码提交到",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "仓库",
+    "candidates": [
+      "仓库",
+      "分支",
+      "线上",
+      "GitHub",
+      "超市",
+      "电影院",
+      "食堂"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "仓库",
+      "分支",
+      "线上",
+      "GitHub"
+    ]
+  },
+  {
+    "id": "assoc_010",
+    "category": "cursor_fim",
+    "before": "外面好像开始",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "下雨",
+    "candidates": [
+      "下雨",
+      "降温",
+      "刮风",
+      "天黑",
+      "编译",
+      "量化",
+      "蒸馏"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "下雨",
+      "降温",
+      "刮风",
+      "天黑"
+    ]
+  },
+  {
+    "id": "assoc_011",
+    "category": "cursor_fim",
+    "before": "记得把文件保存",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "好",
+    "candidates": [
+      "好",
+      "一下",
+      "下来",
+      "到本地",
+      "火锅",
+      "雨伞",
+      "晚安"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "好",
+      "一下",
+      "下来",
+      "到本地"
+    ]
+  },
+  {
+    "id": "assoc_012",
+    "category": "cursor_fim",
+    "before": "祝你生日",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "快乐",
+    "candidates": [
+      "快乐",
+      "开心",
+      "幸福",
+      "顺心",
+      "公式",
+      "索引",
+      "日志"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "快乐",
+      "开心",
+      "幸福",
+      "顺心"
+    ]
+  },
+  {
+    "id": "assoc_013",
+    "category": "cursor_fim",
+    "before": "训练损失一直在",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "下降",
+    "candidates": [
+      "下降",
+      "波动",
+      "收敛",
+      "上升",
+      "吃饭",
+      "逛街",
+      "电影"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "下降",
+      "波动",
+      "收敛",
+      "上升"
+    ]
+  },
+  {
+    "id": "assoc_014",
+    "category": "cursor_fim",
+    "before": "这个功能还没",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "做完",
+    "candidates": [
+      "做完",
+      "上线",
+      "开发完",
+      "测试",
+      "下雨",
+      "吃饱",
+      "睡觉"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "做完",
+      "上线",
+      "开发完",
+      "测试"
+    ]
+  },
+  {
+    "id": "assoc_015",
+    "category": "cursor_fim",
+    "before": "感谢您的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "",
+    "expected": "支持",
+    "candidates": [
+      "支持",
+      "理解",
+      "配合",
+      "帮助",
+      "火锅",
+      "雨伞",
+      "显卡"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "支持",
+      "理解",
+      "配合",
+      "帮助"
+    ]
+  },
+  {
+    "id": "assoc_016",
+    "category": "cursor_fim",
+    "before": "明天上午十点在",
+    "after": "开会讨论方案",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "会议室",
+    "candidates": [
+      "会议室",
+      "公司",
+      "线上",
+      "三楼",
+      "火锅",
+      "雨伞",
+      "显卡"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "会议室",
+      "公司",
+      "线上",
+      "三楼"
+    ]
+  },
+  {
+    "id": "assoc_017",
+    "category": "cursor_fim",
+    "before": "请大家",
+    "after": "提交本周工作周报",
+    "domain": "doc",
+    "raw_keys": "",
+    "expected": "按时",
+    "candidates": [
+      "按时",
+      "尽快",
+      "及时",
+      "提前",
+      "下雨",
+      "好看",
+      "好吃"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "按时",
+      "尽快",
+      "及时",
+      "提前"
+    ]
+  },
+  {
+    "id": "assoc_018",
+    "category": "cursor_fim",
+    "before": "出门记得带",
+    "after": "，外面要下雨了",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "雨伞",
+    "candidates": [
+      "雨伞",
+      "伞",
+      "外套",
+      "雨衣",
+      "公式",
+      "预算",
+      "代码"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "雨伞",
+      "伞",
+      "外套",
+      "雨衣"
+    ]
+  },
+  {
+    "id": "assoc_019",
+    "category": "cursor_fim",
+    "before": "用",
+    "after": "写了个数据分析脚本",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "Python",
+    "candidates": [
+      "Python",
+      "脚本",
+      "代码",
+      "工具",
+      "火锅",
+      "雨伞",
+      "电影"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "Python",
+      "脚本",
+      "代码",
+      "工具"
+    ]
+  },
+  {
+    "id": "assoc_020",
+    "category": "cursor_fim",
+    "before": "把这份文档转成",
+    "after": "格式发给客户",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "PDF",
+    "candidates": [
+      "PDF",
+      "Word",
+      "图片",
+      "电子",
+      "火锅",
+      "雨伞",
+      "晚安"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "PDF",
+      "Word",
+      "图片",
+      "电子"
+    ]
+  },
+  {
+    "id": "assoc_021",
+    "category": "cursor_fim",
+    "before": "这道数学题的",
+    "after": "我忘记怎么推导了",
+    "domain": "doc",
+    "raw_keys": "",
+    "expected": "公式",
+    "candidates": [
+      "公式",
+      "解法",
+      "步骤",
+      "思路",
+      "共识",
+      "公事",
+      "雨伞"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "公式",
+      "解法",
+      "步骤",
+      "思路"
+    ]
+  },
+  {
+    "id": "assoc_022",
+    "category": "cursor_fim",
+    "before": "我刚收到快递",
+    "after": "说包裹已经放驿站了",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "通知",
+    "candidates": [
+      "通知",
+      "短信",
+      "电话",
+      "消息",
+      "编译",
+      "矩阵",
+      "量化"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "通知",
+      "短信",
+      "电话",
+      "消息"
+    ]
+  },
+  {
+    "id": "assoc_023",
+    "category": "cursor_fim",
+    "before": "这段代码有个",
+    "after": "导致程序直接崩溃了",
+    "domain": "code",
+    "raw_keys": "",
+    "expected": "bug",
+    "candidates": [
+      "bug",
+      "问题",
+      "错误",
+      "漏洞",
+      "火锅",
+      "咖啡",
+      "雨伞"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "bug",
+      "问题",
+      "错误",
+      "漏洞"
+    ]
+  },
+  {
+    "id": "assoc_024",
+    "category": "cursor_fim",
+    "before": "在小区门口贴了一张",
+    "after": "启事寻找丢失的小猫",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "寻物",
+    "candidates": [
+      "寻物",
+      "寻猫",
+      "失物",
+      "招领",
+      "编译",
+      "矩阵",
+      "会议"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "寻物",
+      "寻猫",
+      "失物",
+      "招领"
+    ]
+  },
+  {
+    "id": "assoc_025",
+    "category": "cursor_fim",
+    "before": "周末打算和朋友去",
+    "after": "看一部刚上映的新片",
+    "domain": "im",
+    "raw_keys": "",
+    "expected": "电影院",
+    "candidates": [
+      "电影院",
+      "影院",
+      "万达",
+      "市区",
+      "编译器",
+      "数据库",
+      "公式"
+    ],
+    "subtask": "association",
+    "accepted_set": [
+      "电影院",
+      "影院",
+      "万达",
+      "市区"
+    ]
+  },
+  {
+    "id": "tb_001",
+    "category": "typo_and_boundary",
+    "before": "你想吃点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shemne",
+    "expected": "什么",
+    "candidates": [
+      "什么",
+      "舍么哪",
+      "神么",
+      "深么"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_002",
+    "category": "typo_and_boundary",
+    "before": "我爱伟大的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhonggou",
+    "expected": "中国",
+    "candidates": [
+      "中国",
+      "中购",
+      "众够",
+      "忠狗"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_003",
+    "category": "typo_and_boundary",
+    "before": "他是我最好的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "pengyuo",
+    "expected": "朋友",
+    "candidates": [
+      "朋友",
+      "烹油",
+      "捧有",
+      "蓬约"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_004",
+    "category": "typo_and_boundary",
+    "before": "下周出差去",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "biejing",
+    "expected": "北京",
+    "candidates": [
+      "北京",
+      "别境",
+      "别京",
+      "憋劲"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_005",
+    "category": "typo_and_boundary",
+    "before": "这是一款新的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "shuruga",
+    "expected": "输入法",
+    "candidates": [
+      "输入法",
+      "熟人嘎",
+      "输入嘎",
+      "树人嘎"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_006",
+    "category": "typo_and_boundary",
+    "before": "正在训练神经",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "moxgin",
+    "expected": "模型",
+    "candidates": [
+      "模型",
+      "莫行",
+      "末兴",
+      "磨心"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_007",
+    "category": "typo_and_boundary",
+    "before": "今天天气真",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "hkao",
+    "expected": "好",
+    "candidates": [
+      "好",
+      "号",
+      "耗",
+      "靠"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_008",
+    "category": "typo_and_boundary",
+    "before": "大家早上",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "niaho",
+    "expected": "你好",
+    "candidates": [
+      "你好",
+      "尼亚后",
+      "你啊好",
+      "妮好"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_009",
+    "category": "typo_and_boundary",
+    "before": "请检查一下",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "daimaa",
+    "expected": "代码",
+    "candidates": [
+      "代码",
+      "带吗",
+      "待码",
+      "代马"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_010",
+    "category": "typo_and_boundary",
+    "before": "明天上午开",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huiiy",
+    "expected": "会议",
+    "candidates": [
+      "会议",
+      "回意",
+      "灰衣",
+      "汇义"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_011",
+    "category": "typo_and_boundary",
+    "before": "这个问题很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jiandna",
+    "expected": "简单",
+    "candidates": [
+      "简单",
+      "间断",
+      "煎蛋",
+      "剪单"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_012",
+    "category": "typo_and_boundary",
+    "before": "先把文件",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "baocnu",
+    "expected": "保存",
+    "candidates": [
+      "保存",
+      "包存",
+      "保寸",
+      "报村"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_013",
+    "category": "typo_and_boundary",
+    "before": "服务器需要",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "chongiq",
+    "expected": "重启",
+    "candidates": [
+      "重启",
+      "充气",
+      "虫起",
+      "崇启"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_014",
+    "category": "typo_and_boundary",
+    "before": "非常感谢你的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiexie",
+    "expected": "谢谢",
+    "candidates": [
+      "谢谢",
+      "写写",
+      "斜斜",
+      "泄泄"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_015",
+    "category": "typo_and_boundary",
+    "before": "帮我排查一下",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "wenit",
+    "expected": "问题",
+    "candidates": [
+      "问题",
+      "文题",
+      "温体",
+      "闻啼"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_016",
+    "category": "typo_and_boundary",
+    "before": "周末去公园",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "sanub",
+    "expected": "散步",
+    "candidates": [
+      "散步",
+      "三部",
+      "伞布",
+      "散不"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_017",
+    "category": "typo_and_boundary",
+    "before": "刚收到你的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiaoxii",
+    "expected": "消息",
+    "candidates": [
+      "消息",
+      "小溪",
+      "消西",
+      "销息"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_018",
+    "category": "typo_and_boundary",
+    "before": "请核对收货",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dizih",
+    "expected": "地址",
+    "candidates": [
+      "地址",
+      "抵制",
+      "地质",
+      "底质"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_019",
+    "category": "typo_and_boundary",
+    "before": "这份方案非常",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "kexign",
+    "expected": "可行",
+    "candidates": [
+      "可行",
+      "科兴",
+      "客行",
+      "刻形"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_020",
+    "category": "typo_and_boundary",
+    "before": "手机快要没",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dianel",
+    "expected": "电了",
+    "candidates": [
+      "电了",
+      "点了",
+      "店了",
+      "垫了"
+    ],
+    "subtask": "typo_fix"
+  },
+  {
+    "id": "tb_021",
+    "category": "typo_and_boundary",
+    "before": "准备把服务",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "bushu",
+    "expected": "部署",
+    "candidates": [
+      "部署",
+      "不是",
+      "不适",
+      "不说",
+      "步数"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_022",
+    "category": "typo_and_boundary",
+    "before": "贴了一张",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xunwu",
+    "expected": "寻物",
+    "candidates": [
+      "寻物",
+      "迅速",
+      "寻乌",
+      "训无"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_023",
+    "category": "typo_and_boundary",
+    "before": "需要花费大量",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shijian",
+    "expected": "时间",
+    "candidates": [
+      "时间",
+      "14:43",
+      "00:00",
+      "世间",
+      "实践"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_024",
+    "category": "typo_and_boundary",
+    "before": "我打算",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "jintian",
+    "expected": "今天",
+    "candidates": [
+      "今天",
+      "2026年12月27日",
+      "1970-01-01",
+      "金田",
+      "津贴"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_025",
+    "category": "typo_and_boundary",
+    "before": "我们",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xianzai",
+    "expected": "现在",
+    "candidates": [
+      "现在",
+      "14:43",
+      "00:00",
+      "县宰",
+      "闲在"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_026",
+    "category": "typo_and_boundary",
+    "before": "小区门口贴的寻物",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "启事",
+    "candidates": [
+      "启事",
+      "强势",
+      "前十",
+      "秦时",
+      "其实"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_027",
+    "category": "typo_and_boundary",
+    "before": "把这套流程全部",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "chongxin",
+    "expected": "重新",
+    "candidates": [
+      "重新",
+      "中心",
+      "忠心",
+      "衷心"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_028",
+    "category": "typo_and_boundary",
+    "before": "去楼下那家",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "yinhang",
+    "expected": "银行",
+    "candidates": [
+      "银行",
+      "印行",
+      "引航",
+      "阴行"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_029",
+    "category": "typo_and_boundary",
+    "before": "这个新兴",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "hangye",
+    "expected": "行业",
+    "candidates": [
+      "行业",
+      "航叶",
+      "行夜",
+      "杭野"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_030",
+    "category": "typo_and_boundary",
+    "before": "夜间在山路上",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xingzou",
+    "expected": "行走",
+    "candidates": [
+      "行走",
+      "行奏",
+      "星洲",
+      "形轴"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_031",
+    "category": "typo_and_boundary",
+    "before": "请大家把表格",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "hedui",
+    "expected": "核对",
+    "candidates": [
+      "核对",
+      "和对",
+      "河对",
+      "黑对"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_032",
+    "category": "typo_and_boundary",
+    "before": "这件事的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zhongliang",
+    "expected": "重量",
+    "candidates": [
+      "重量",
+      "中梁",
+      "忠良",
+      "终量"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_033",
+    "category": "typo_and_boundary",
+    "before": "我把代码",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "chongxie",
+    "expected": "重写",
+    "candidates": [
+      "重写",
+      "虫蟹",
+      "冲泻",
+      "崇协"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_034",
+    "category": "typo_and_boundary",
+    "before": "他是个很出色的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "yinyuejia",
+    "expected": "音乐家",
+    "candidates": [
+      "音乐家",
+      "因月加",
+      "银月家",
+      "阴雨家"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_035",
+    "category": "typo_and_boundary",
+    "before": "祝你每天都",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kuaile",
+    "expected": "快乐",
+    "candidates": [
+      "快乐",
+      "快了",
+      "块了",
+      "筷了"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_036",
+    "category": "typo_and_boundary",
+    "before": "把电脑的",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "neicun",
+    "expected": "内存",
+    "candidates": [
+      "内存",
+      "内寸",
+      "内村",
+      "奈存"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_037",
+    "category": "typo_and_boundary",
+    "before": "这个项目需要",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xietiao",
+    "expected": "协调",
+    "candidates": [
+      "协调",
+      "斜条",
+      "鞋条",
+      "写条"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_038",
+    "category": "typo_and_boundary",
+    "before": "请尽快",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "chuli",
+    "expected": "处理",
+    "candidates": [
+      "处理",
+      "出理",
+      "初立",
+      "矗立"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_039",
+    "category": "typo_and_boundary",
+    "before": "双方签订了",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xieyi",
+    "expected": "协议",
+    "candidates": [
+      "协议",
+      "斜议",
+      "写意",
+      "泄意"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "tb_040",
+    "category": "typo_and_boundary",
+    "before": "系统日志显示",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "zhengchang",
+    "expected": "正常",
+    "candidates": [
+      "正常",
+      "争长",
+      "政场",
+      "征场"
+    ],
+    "subtask": "boundary_guard"
+  },
+  {
+    "id": "cal_001",
+    "category": "calibration_probe",
+    "before": "中华人民共和国",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "chengli",
+    "expected": "成立",
+    "candidates": [
+      "成立",
+      "城里",
+      "诚力",
+      "承力"
+    ]
+  },
+  {
+    "id": "cal_002",
+    "category": "calibration_probe",
+    "before": "床前明月光，疑是地上",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shuang",
+    "expected": "霜",
+    "candidates": [
+      "霜",
+      "双",
+      "爽",
+      "孀"
+    ]
+  },
+  {
+    "id": "cal_003",
+    "category": "calibration_probe",
+    "before": "一年有春夏秋冬四个",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jijie",
+    "expected": "季节",
+    "candidates": [
+      "季节",
+      "集结",
+      "急切",
+      "技节"
+    ]
+  },
+  {
+    "id": "cal_004",
+    "category": "calibration_probe",
+    "before": "太阳每天从东边",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "shengqi",
+    "expected": "升起",
+    "candidates": [
+      "升起",
+      "生气",
+      "胜棋",
+      "圣器"
+    ]
+  },
+  {
+    "id": "cal_005",
+    "category": "calibration_probe",
+    "before": "鱼儿离不开",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shui",
+    "expected": "水",
+    "candidates": [
+      "水",
+      "谁",
+      "睡",
+      "税"
+    ]
+  },
+  {
+    "id": "cal_006",
+    "category": "calibration_probe",
+    "before": "请出示您的身份",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "zheng",
+    "expected": "证",
+    "candidates": [
+      "证",
+      "正",
+      "政",
+      "整"
+    ]
+  },
+  {
+    "id": "cal_007",
+    "category": "calibration_probe",
+    "before": "过马路要看红绿",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "deng",
+    "expected": "灯",
+    "candidates": [
+      "灯",
+      "等",
+      "登",
+      "邓"
+    ]
+  },
+  {
+    "id": "cal_008",
+    "category": "calibration_probe",
+    "before": "手机没电了需要充",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "dian",
+    "expected": "电",
+    "candidates": [
+      "电",
+      "点",
+      "店",
+      "垫"
+    ]
+  },
+  {
+    "id": "cal_009",
+    "category": "calibration_probe",
+    "before": "写完代码记得保存并",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "yunxing",
+    "expected": "运行",
+    "candidates": [
+      "运行",
+      "允行",
+      "云星",
+      "运兴"
+    ]
+  },
+  {
+    "id": "cal_010",
+    "category": "calibration_probe",
+    "before": "打开浏览器输入网",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zhi",
+    "expected": "址",
+    "candidates": [
+      "址",
+      "只",
+      "之",
+      "纸"
+    ]
+  },
+  {
+    "id": "cal_011",
+    "category": "calibration_probe",
+    "before": "祝您新年",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kuaile",
+    "expected": "快乐",
+    "candidates": [
+      "快乐",
+      "快了",
+      "块了",
+      "筷了"
+    ]
+  },
+  {
+    "id": "cal_012",
+    "category": "calibration_probe",
+    "before": "冬天天气寒冷注意",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "baonuan",
+    "expected": "保暖",
+    "candidates": [
+      "保暖",
+      "报暖",
+      "包暖",
+      "保乱"
+    ]
+  },
+  {
+    "id": "cal_013",
+    "category": "calibration_probe",
+    "before": "在医院看病先去挂",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "hao",
+    "expected": "号",
+    "candidates": [
+      "号",
+      "好",
+      "耗",
+      "毫"
+    ]
+  },
+  {
+    "id": "cal_014",
+    "category": "calibration_probe",
+    "before": "去火车站乘车带好车",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "piao",
+    "expected": "票",
+    "candidates": [
+      "票",
+      "飘",
+      "漂",
+      "瓢"
+    ]
+  },
+  {
+    "id": "cal_015",
+    "category": "calibration_probe",
+    "before": "电脑死机了只能强制重",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qi",
+    "expected": "启",
+    "candidates": [
+      "启",
+      "起",
+      "期",
+      "气"
+    ]
+  },
+  {
+    "id": "cal_016",
+    "category": "calibration_probe",
+    "before": "用微波炉把剩饭加",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "re",
+    "expected": "热",
+    "candidates": [
+      "热",
+      "惹",
+      "热了",
+      "若"
+    ]
+  },
+  {
+    "id": "cal_017",
+    "category": "calibration_probe",
+    "before": "下雨天路面很",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "hua",
+    "expected": "滑",
+    "candidates": [
+      "滑",
+      "花",
+      "话",
+      "画"
+    ]
+  },
+  {
+    "id": "cal_018",
+    "category": "calibration_probe",
+    "before": "这份表格的合计金",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "e",
+    "expected": "额",
+    "candidates": [
+      "额",
+      "饿",
+      "恶",
+      "鹅"
+    ]
+  },
+  {
+    "id": "cal_019",
+    "category": "calibration_probe",
+    "before": "点击右上角的关闭按",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "niu",
+    "expected": "钮",
+    "candidates": [
+      "钮",
+      "牛",
+      "扭",
+      "纽"
+    ]
+  },
+  {
+    "id": "cal_020",
+    "category": "calibration_probe",
+    "before": "输入正确的登录密",
+    "after": "",
+    "domain": "code",
+    "raw_keys": "ma",
+    "expected": "码",
+    "candidates": [
+      "码",
+      "马",
+      "吗",
+      "妈"
+    ]
+  },
+  {
+    "id": "cal_021",
+    "category": "calibration_probe",
+    "before": "我看了一下他的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fangan",
+    "expected": "方案",
+    "candidates": [
+      "方案",
+      "反感",
+      "房案",
+      "访案"
+    ]
+  },
+  {
+    "id": "cal_022",
+    "category": "calibration_probe",
+    "before": "今天下午去买点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shuiguo",
+    "expected": "水果",
+    "candidates": [
+      "水果",
+      "水锅",
+      "税国",
+      "睡过"
+    ]
+  },
+  {
+    "id": "cal_023",
+    "category": "calibration_probe",
+    "before": "我刚刚看到一个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "xiaoxi",
+    "expected": "消息",
+    "candidates": [
+      "消息",
+      "小溪",
+      "笑嘻",
+      "消西"
+    ]
+  },
+  {
+    "id": "cal_024",
+    "category": "calibration_probe",
+    "before": "这个地方的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "huanjing",
+    "expected": "环境",
+    "candidates": [
+      "环境",
+      "幻境",
+      "缓进",
+      "换镜"
+    ]
+  },
+  {
+    "id": "cal_025",
+    "category": "calibration_probe",
+    "before": "他拿出来一个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "moxing",
+    "expected": "模型",
+    "candidates": [
+      "模型",
+      "魔星",
+      "魔性",
+      "墨刑"
+    ]
+  },
+  {
+    "id": "cal_026",
+    "category": "calibration_probe",
+    "before": "桌子上放着一本书和一张",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qishi",
+    "expected": "启事",
+    "candidates": [
+      "启事",
+      "启示",
+      "其实",
+      "棋势"
+    ]
+  },
+  {
+    "id": "cal_027",
+    "category": "calibration_probe",
+    "before": "我们刚才聊到了",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "gongshi",
+    "expected": "共识",
+    "candidates": [
+      "共识",
+      "公式",
+      "公示",
+      "工时",
+      "公事"
+    ]
+  },
+  {
+    "id": "cal_028",
+    "category": "calibration_probe",
+    "before": "他一直在思考那个",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "wenti",
+    "expected": "问题",
+    "candidates": [
+      "问题",
+      "文题",
+      "温体",
+      "稳提"
+    ]
+  },
+  {
+    "id": "cal_029",
+    "category": "calibration_probe",
+    "before": "你可以试着换一种",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "fangfa",
+    "expected": "方法",
+    "candidates": [
+      "方法",
+      "防发",
+      "放发",
+      "纺发"
+    ]
+  },
+  {
+    "id": "cal_030",
+    "category": "calibration_probe",
+    "before": "这件事情还有待进一步",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "kaocha",
+    "expected": "考察",
+    "candidates": [
+      "考察",
+      "考查",
+      "烤茶",
+      "靠差"
+    ]
+  },
+  {
+    "id": "cal_031",
+    "category": "calibration_probe",
+    "before": "大家对这件事的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "kanfa",
+    "expected": "看法",
+    "candidates": [
+      "看法",
+      "砍伐",
+      "刊发",
+      "堪发"
+    ]
+  },
+  {
+    "id": "cal_032",
+    "category": "calibration_probe",
+    "before": "我想了解一下最新的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "qingkuang",
+    "expected": "情况",
+    "candidates": [
+      "情况",
+      "轻狂",
+      "清况",
+      "请框"
+    ]
+  },
+  {
+    "id": "cal_033",
+    "category": "calibration_probe",
+    "before": "明天记得把那个",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "wenjian",
+    "expected": "文件",
+    "candidates": [
+      "文件",
+      "问卷",
+      "稳健",
+      "文具"
+    ]
+  },
+  {
+    "id": "cal_034",
+    "category": "calibration_probe",
+    "before": "帮我找一个合适的",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "shijian",
+    "expected": "时间",
+    "candidates": [
+      "时间",
+      "事件",
+      "实践",
+      "世间"
+    ]
+  },
+  {
+    "id": "cal_035",
+    "category": "calibration_probe",
+    "before": "他提到过一次相关的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jilu",
+    "expected": "记录",
+    "candidates": [
+      "记录",
+      "纪律",
+      "机率",
+      "季禄"
+    ]
+  },
+  {
+    "id": "cal_036",
+    "category": "calibration_probe",
+    "before": "你觉得这样安排",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "heshi",
+    "expected": "合适",
+    "candidates": [
+      "合适",
+      "核实",
+      "何时",
+      "和氏"
+    ]
+  },
+  {
+    "id": "cal_037",
+    "category": "calibration_probe",
+    "before": "这个项目目前还缺一点",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "zijin",
+    "expected": "资金",
+    "candidates": [
+      "资金",
+      "紫禁",
+      "自尽",
+      "子金"
+    ]
+  },
+  {
+    "id": "cal_038",
+    "category": "calibration_probe",
+    "before": "他们正在讨论下一个",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "jieduan",
+    "expected": "阶段",
+    "candidates": [
+      "阶段",
+      "截断",
+      "借端",
+      "戒断"
+    ]
+  },
+  {
+    "id": "cal_039",
+    "category": "calibration_probe",
+    "before": "我准备周末在家整理",
+    "after": "",
+    "domain": "im",
+    "raw_keys": "ziliao",
+    "expected": "资料",
+    "candidates": [
+      "资料",
+      "自疗",
+      "子料",
+      "紫料"
+    ]
+  },
+  {
+    "id": "cal_040",
+    "category": "calibration_probe",
+    "before": "这里有一个需要注意的",
+    "after": "",
+    "domain": "doc",
+    "raw_keys": "xijie",
+    "expected": "细节",
+    "candidates": [
+      "细节",
+      "西街",
+      "洗洁",
+      "喜结"
+    ]
+  }
+]

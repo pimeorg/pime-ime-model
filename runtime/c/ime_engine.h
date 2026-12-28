@@ -102,12 +102,13 @@ IME_API void ime_ctx_free(ime_ctx_t *ctx);
 IME_API void ime_ctx_reset(ime_ctx_t *ctx);
 IME_API int ime_ctx_len(const ime_ctx_t *ctx);
 
-/* Incremental context ingestion & 0ms Backspace rollback */
+/* Incremental context ingestion, exact-LCP prefix/FIM sync & 0ms Backspace rollback */
 IME_API int ime_ctx_feed_tokens(ime_ctx_t *ctx, const uint16_t *ids, int n_ids);
 IME_API int ime_ctx_feed_text(ime_ctx_t *ctx, const char *utf8_text, int domain_tok_id);
+IME_API int ime_ctx_sync_prefix(ime_ctx_t *ctx, const char *utf8_text, int domain_tok_id);
 IME_API int ime_ctx_rollback(ime_ctx_t *ctx, int n_tokens);
 
-/* Cursor Fill-in-the-Middle (FIM): resets context to <BOS> [<APP>] <PRE> left <SUF> right <MID> */
+/* Cursor Fill-in-the-Middle (FIM): syncs context to <BOS> [<APP>] <PRE> left <SUF> right <MID> */
 IME_API int ime_ctx_set_fim(ime_ctx_t *ctx, const char *left_utf8, const char *right_utf8, int domain_tok_id);
 
 /* Next-token prediction & personalized fusion (Neural + User Bigram + Episodic kNN-LM + Lexicon) */

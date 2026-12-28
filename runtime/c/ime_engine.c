@@ -1038,10 +1038,60 @@ IME_API int ime_ctx_rollback(ime_ctx_t *c, int n_tokens) {
     return c->cur_len;
 }
 
+static int sync_context_tokens(ime_ctx_t *c, const uint16_t *target, int n) {
+    if (n <= 0) { ime_ctx_reset(c); return 0; }
+    int max_keep = (int)c->m->hdr.max_seq_len - 40;
+    if (max_keep < 32) max_keep = 32;
+    if (n > max_keep) {
+        /* Preserve BOS (+ optional domain token) + recent tail */
+        int head = (n >= 2 && target[0] == IME_TOK_BOS &&
+                    target[1] >= IME_TOK_APP_IM && target[1] <= IME_TOK_APP_SEARCH) ? 2 : 1;
+        int tail = max_keep - head;
+        uint16_t trimmed[512];
+        for (int i = 0; i < head; i++) trimmed[i] = target[i];
+        memcpy(trimmed + head, target + (n - tail), (size_t)tail * sizeof(uint16_t));
+        ime_ctx_reset(c);
+        return ime_ctx_feed_tokens(c, trimmed, max_keep);
+    }
+    int lcp = 0;
+    int lim = c->cur_len < n ? c->cur_len : n;
+    while (lcp < lim && c->history[lcp] == target[lcp]) lcp++;
+    if (lcp == n && c->cur_len == n) {
+        ensure_last_logits(c);
+        return c->cur_len;
+    }
+    if (lcp == 0) {
+        ime_ctx_reset(c);
+        return ime_ctx_feed_tokens(c, target, n);
+    }
+    /* Reuse exact KV-cache for [0 .. lcp-1] without re-prefilling unchanged prefix! */
+    c->cur_len = lcp;
+    c->has_logits = 0;
+    if (n > lcp) {
+        return ime_ctx_feed_tokens(c, target + lcp, n - lcp);
+    }
+    forward_step_into_cache(c, c->history[lcp - 1], lcp - 1, 1);
+    return c->cur_len;
+}
+
+IME_API int ime_ctx_sync_prefix(ime_ctx_t *c, const char *utf8_text, int domain_tok_id) {
+    if (!c) return 0;
+    c->cur_domain = domain_tok_id;
+    c->fim_suffix_head[0] = '\0';
+    uint16_t ids[512];
+    int n = 0;
+    ids[n++] = IME_TOK_BOS;
+    if (domain_tok_id >= IME_TOK_APP_IM && domain_tok_id <= IME_TOK_APP_SEARCH)
+        ids[n++] = (uint16_t)domain_tok_id;
+    if (utf8_text && utf8_text[0])
+        n += ime_tokenize(c->m, utf8_text, ids + n, 512 - n);
+    return sync_context_tokens(c, ids, n);
+}
+
 IME_API int ime_ctx_set_fim(ime_ctx_t *c, const char *left_utf8, const char *right_utf8, int domain_tok_id) {
     if (!c) return 0;
-    ime_ctx_reset(c);
     c->cur_domain = domain_tok_id;
+    c->fim_suffix_head[0] = '\0';
     uint16_t ids[512];
     int n = 0;
     ids[n++] = IME_TOK_BOS;
@@ -1058,7 +1108,7 @@ IME_API int ime_ctx_set_fim(ime_ctx_t *c, const char *left_utf8, const char *rig
         n += ime_tokenize(c->m, right_utf8, ids + n, 220 - n);
     }
     ids[n++] = IME_TOK_MID;
-    return ime_ctx_feed_tokens(c, ids, n);
+    return sync_context_tokens(c, ids, n);
 }
 
 IME_API const float *ime_ctx_last_logits(const ime_ctx_t *c) {
