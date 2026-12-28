@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "path": "artifacts/v4_mid36m/mid_36m_v4_q4.imebin",
+    "format": "IMEB0002",
+    "quant_mode": "Q4_G32",
+    "tokenizer_kb": 73.8,
+    "aux_kb": 48.0,
+    "weights_mb": 23.601,
+    "total_mb": 23.72
+  },
+  "fp": {
+    "top1_pct": 92.6,
+    "top3_pct": 99.2,
+    "ece_raw": 0.0448,
+    "best_T": 1.35,
+    "ece_cal": 0.0315,
+    "by_cat": {
+      "highfreq_nonreg": 97.5,
+      "long_sentence": 90.0,
+      "mixed_pinyin": 93.3,
+      "mixed_cn_en_keystroke": 87.1,
+      "hard_homophone": 88.8,
+      "cursor_fim": 94.3,
+      "typo_and_boundary": 95.0,
+      "calibration_probe": 97.5
+    },
+    "sample_fails": [
+      {
+        "cat": "highfreq_nonreg",
+        "before": "我",
+        "after": "",
+        "expected": "好像",
+        "got": "好想"
+      },
+      {
+        "cat": "highfreq_nonreg",
+        "before": "不好意思让你",
+        "after": "",
+        "expected": "久等",
+        "got": "就等"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "现在练模型统一用命令来",
+        "got": "现在连模型统一用命令来"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天天气真好出去走走吧",
+        "got": "今天天气正好出去走走吧"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "他在小区门口贴了一张寻物启事",
+        "got": "他在小区门口贴了一张迅速启事"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "直接打很长一句话还有中英文混输",
+        "got": "直接打很长一句话还有中英文混数"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "显示出现问题很可能是窗口层级被遮挡",
+        "got": "现实出现问题很可能是窗口层级被遮挡"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天中午外卖的配送时间比平常久",
+        "got": "今天中午外卖的配送时间比平常就"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "",
+        "after": "",
+        "expected": "明天上午十点开会",
+        "got": "每天上午十点开会"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "门口贴了一张寻物",
+        "after": "",
+        "expected": "启事",
+        "got": "启示"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "我们要用开源模型",
+        "after": "",
+        "expected": "蒸馏",
+        "got": "整理"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "我们需要对模型做",
+        "after": "",
+        "expected": "量化",
+        "got": "良好"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "笔记我整理好放在",
+        "after": "",
+        "expected": "Notion",
+        "got": "脑残"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "顺路去买杯冰",
+        "after": "",
+        "expected": "latte",
+        "got": "辣条"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "用开源大模型",
+        "after": "",
+        "expected": "Qwen",
+        "got": "全文"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "也可以试试蒸馏",
+        "after": "",
+        "expected": "DeepSeek",
+        "got": "的色块"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "编辑器我一直用",
+        "after": "",
+        "expected": "VSCode",
+        "got": "为什么的"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "开启混合精度",
+        "after": "",
+        "expected": "BF16",
+        "got": "部分16"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "现在用rssh看下GPU",
+        "got": "现在用日顺看下GPU"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "设置HF_ENDPOINT为镜像",
+        "got": "设置回复端点为镜像"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "拼音自动解码支持FIM",
+        "got": "朋友自动解码支持FIM"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "在公告栏发一则招领",
+        "after": "",
+        "expected": "启事",
+        "got": "启示"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "群主把这条重要通知设为",
+        "after": "",
+        "expected": "置顶",
+        "got": "指定"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "两人相视一笑彼此心领神会地",
+        "after": "",
+        "expected": "会意",
+        "got": "回忆"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "公司决定破格",
+        "after": "",
+        "expected": "起用",
+        "got": "启用"
+      }
+    ]
+  },
+  "q4": {
+    "top1_pct": 91.6,
+    "top3_pct": 99.4,
+    "ece_raw": 0.0336,
+    "best_T": 1.25,
+    "ece_cal": 0.0239,
+    "by_cat": {
+      "highfreq_nonreg": 96.2,
+      "long_sentence": 90.0,
+      "mixed_pinyin": 95.0,
+      "mixed_cn_en_keystroke": 84.3,
+      "hard_homophone": 87.5,
+      "cursor_fim": 91.4,
+      "typo_and_boundary": 95.0,
+      "calibration_probe": 97.5
+    },
+    "sample_fails": [
+      {
+        "cat": "highfreq_nonreg",
+        "before": "我",
+        "after": "",
+        "expected": "好像",
+        "got": "好想"
+      },
+      {
+        "cat": "highfreq_nonreg",
+        "before": "有空的时候",
+        "after": "",
+        "expected": "联系",
+        "got": "练习"
+      },
+      {
+        "cat": "highfreq_nonreg",
+        "before": "不好意思让你",
+        "after": "",
+        "expected": "久等",
+        "got": "就等"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "现在练模型统一用命令来",
+        "got": "现在连模型统一用命令来"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天天气真好出去走走吧",
+        "got": "今天天气正好出去走走吧"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "你别夸大其词连问题都没找齐",
+        "got": "你别夸大其次连问题都没找齐"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "他在小区门口贴了一张寻物启事",
+        "got": "他在小区门口贴了一张迅速启事"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "直接打很长一句话还有中英文混输",
+        "got": "直接打很长一句话还有中英文混数"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天中午外卖的配送时间比平常久",
+        "got": "今天中午外卖的配送时间比平常就"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "",
+        "after": "",
+        "expected": "明天上午十点开会",
+        "got": "每天上午十点开会"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "门口贴了一张寻物",
+        "after": "",
+        "expected": "启事",
+        "got": "启示"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "我们要用开源模型",
+        "after": "",
+        "expected": "蒸馏",
+        "got": "整理"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "帮我审一下这个",
+        "after": "",
+        "expected": "PR",
+        "got": "朋友"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "这个游戏在",
+        "after": "",
+        "expected": "Steam",
+        "got": "实体"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "笔记我整理好放在",
+        "after": "",
+        "expected": "Notion",
+        "got": "脑残"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "顺路去买杯冰",
+        "after": "",
+        "expected": "latte",
+        "got": "辣条"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "用开源大模型",
+        "after": "",
+        "expected": "Qwen",
+        "got": "全文"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "也可以试试蒸馏",
+        "after": "",
+        "expected": "DeepSeek",
+        "got": "的色块"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "编辑器我一直用",
+        "after": "",
+        "expected": "VSCode",
+        "got": "为什么的"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "开启混合精度",
+        "after": "",
+        "expected": "BF16",
+        "got": "部分16"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "这周的KPI完成了",
+        "got": "这周的卡片完成了"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "设置HF_ENDPOINT为镜像",
+        "got": "设置回复端点为镜像"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "拼音自动解码支持FIM",
+        "got": "朋友自动解码支持FIM"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "在公告栏发一则招领",
+        "after": "",
+        "expected": "启事",
+        "got": "启示"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "妖怪在照妖镜下现出了",
+        "after": "",
+        "expected": "原形",
+        "got": "原型"
+      }
+    ]
+  }
+}

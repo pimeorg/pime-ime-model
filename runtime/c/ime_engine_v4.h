@@ -84,6 +84,8 @@ typedef struct {
     int is_english;
     int n_tokens;
     int is_typo;             /* 1 if typo-correction arc was used on this path */
+    int consumed_bytes;      /* Byte offset in raw_keys consumed (< strlen(raw_keys) for prefix partial selection) */
+    int is_lexicon;          /* 1 if backed by PDI1 / user lexicon phrase */
 } ime_v4_cand_t;
 
 typedef struct {
@@ -105,6 +107,12 @@ IME_V4_API int ime_v4_model_load_en_dict(ime_v4_model_t *model, const char *dict
 /* Optional pure-neural-scored Jianpin phrase proposal table (<initials>\t<utf8_word>, ZERO static score bias) */
 IME_V4_API int ime_v4_model_load_jp_phrases(ime_v4_model_t *model, const char *tsv_path, int max_entries);
 
+/* Zero-copy mmap PDI1 (.pdict) lexicon expansion (base 1.6M-entry dictionary + hot-reloaded user external .pdict dir) */
+IME_V4_API int ime_v4_model_load_pdict(ime_v4_model_t *model, const char *pdict_path, int is_external);
+IME_V4_API void ime_v4_model_clear_external_pdicts(ime_v4_model_t *model);
+IME_V4_API int ime_v4_model_sync_pdict_dir(ime_v4_model_t *model, const char *dir_utf8);
+IME_V4_API int ime_v4_model_pdict_count(const ime_v4_model_t *model);
+
 /* V4 Embedded Pure Single-Char CJK + EN-BPE Tokenizer */
 IME_V4_API int ime_v4_tokenize(const ime_v4_model_t *model, const char *utf8_text, uint16_t *out_ids, int max_ids);
 IME_V4_API int ime_v4_detokenize(const ime_v4_model_t *model, const uint16_t *ids, int n_ids, char *out_utf8, int out_cap);
@@ -123,6 +131,7 @@ IME_V4_API int ime_v4_ctx_sync_prefix(ime_v4_ctx_t *ctx, const char *utf8_text, 
 IME_V4_API int ime_v4_ctx_set_fim(ime_v4_ctx_t *ctx, const char *left_utf8, const char *right_utf8, int domain_tok_id);
 IME_V4_API int ime_v4_ctx_rollback(ime_v4_ctx_t *ctx, int n_tokens);
 IME_V4_API const float *ime_v4_ctx_last_logits(const ime_v4_ctx_t *ctx);
+IME_V4_API const char *ime_v4_ctx_last_preedit(const ime_v4_ctx_t *ctx);
 
 /* Arbitrary-position Cursor Next-Token Association (end-of-sentence OR mid-sentence FIM) */
 IME_V4_API int ime_v4_predict_next(ime_v4_ctx_t *ctx, int top_k, float temperature, ime_v4_pred_t *out_preds);
