@@ -61,6 +61,12 @@ CURATED_EN = [
     "button", "menu", "tab", "bar", "view", "layout", "theme", "dark", "light", "style", "css",
     "python", "docker", "linux", "github", "vscode", "chrome", "windows", "iphone", "android",
     "macos", "wechat", "english", "terminal", "chatgpt", "deepseek", "claude", "gemini",
+    "latte", "Latte", "espresso", "cappuccino", "mocha", "americano", "coffee", "pizza",
+    "Steam", "steam", "Switch", "Discord", "discord", "Telegram", "telegram", "Spotify", "Netflix",
+    "Ollama", "ollama", "Llama", "llama", "qwen", "notion", "figma", "slack", "zoom", "teams",
+    "vllm", "triton", "lora", "gguf", "safetensors", "onnx", "pytorch", "cuda", "prompt", "agent",
+    "mcp", "MCP", "markdown", "regex", "fastapi", "pandas", "numpy", "vite", "tailwind", "cargo",
+    "cmake", "pytest", "emoji", "wifi", "bluetooth", "bilibili", "youtube", "twitter", "reddit",
 ]
 
 

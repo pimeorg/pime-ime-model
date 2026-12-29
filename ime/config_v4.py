@@ -74,6 +74,11 @@ class IMEConfigV4:
     qk_norm: bool = True
     mtp_heads: int = 2
     use_output_bias: bool = True
+    # V4.5 Engram N-gram Memory & Asymmetric Edge Quantization (0 / False = v2 default)
+    engram_rows: int = 0       # e.g. 500009 (prime) for PQ16 hashed 2-gram + 3-gram memory
+    engram_dim: int = 64       # per-entry embedding dim (must be divisible by engram_pq_subvecs)
+    engram_pq_subvecs: int = 16
+    edge_layers_w8: bool = False  # True -> keep Layer 0 & Layer L-1 at W8, middle layers Q4_G32
 
     def is_moe(self) -> bool:
         return self.n_experts > 0
@@ -181,9 +186,35 @@ def moe_proto_32m_config(vocab_size: int = 10240) -> IMEConfigV4:
     )
 
 
+def mid_36m_engram_config(vocab_size: int = 14336) -> IMEConfigV4:
+    """
+    IME-V4.5-Engram-36M: Same 36M compute backbone + 14.3K mixed CN-EN vocab +
+    500K×64 PQ16 Hashed N-gram Engram Memory (~8.1 MB, 0 extra compute params) +
+    Asymmetric W8 Edge Layers (Layer 0 & Layer L-1) + Q4_G32 middle layers (~37.2 MB .imebin v3).
+    """
+    return IMEConfigV4(
+        vocab_size=vocab_size,
+        emb_dim=512,
+        hidden_dim=512,
+        n_layers=10,
+        n_heads=8,
+        n_kv_heads=2,
+        head_dim=64,
+        ffn_dim=1536,
+        n_experts=0,
+        max_seq_len=512,
+        mtp_heads=1,
+        engram_rows=500009,
+        engram_dim=64,
+        engram_pq_subvecs=16,
+        edge_layers_w8=True,
+    )
+
+
 PRESETS_V4 = {
     "mini_14m": mini_14m_config,
     "mid_36m": mid_36m_config,
+    "mid_36m_engram": mid_36m_engram_config,
     "moe_proto_32m": moe_proto_32m_config,
     "moe_137m": moe_137m_a27m_config,
     "moe_148m": moe_148m_a23m_config,

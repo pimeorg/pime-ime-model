@@ -17,8 +17,53 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
-from .config_v4 import IMEConfigV4
+from .config_v4 import BOS_ID, IMEConfigV4
 from .model import QEmbedding, QLinear, RMSNorm, apply_rope, fake_quant_w4_g32, precompute_rope
+
+
+def engram_hash_pair(a: torch.Tensor, b: torch.Tensor, rows: int) -> torch.Tensor:
+    """Bit-exact causal 2-gram hash (zero signed int64 overflow -> identical in PyTorch & C11 uint64/uint32)."""
+    x = (a << 16) | b
+    x = ((x ^ (x >> 16)) * 0x45D9F3B) & 0x7FFFFFFF
+    x = ((x ^ (x >> 16)) * 0x45D9F3B) & 0x7FFFFFFF
+    x = x ^ (x >> 16)
+    return x % rows
+
+
+def engram_hash_triple(a: torch.Tensor, b: torch.Tensor, c: torch.Tensor, rows: int) -> torch.Tensor:
+    """Bit-exact causal 3-gram hash with independent salt (zero signed int64 overflow -> identical in PyTorch & C11)."""
+    x = ((a * 0x1F123BB5) ^ (b << 16) ^ c ^ 0x27D4EB2D) & 0x7FFFFFFF
+    x = ((x ^ (x >> 16)) * 0x45D9F3B) & 0x7FFFFFFF
+    x = ((x ^ (x >> 16)) * 0x119DE1F3) & 0x7FFFFFFF
+    x = x ^ (x >> 16)
+    return x % rows
+
+
+class EngramMemoryV4(nn.Module):
+    """
+    Shared Hashed N-gram Memory Table (2-gram + 3-gram causal lookup, PQ16 compressed in .imebin v3).
+    Zero extra Transformer compute params; zero-initialized projection allows zero-shock warm-start!
+    """
+
+    def __init__(self, rows: int, dim: int, hidden_dim: int, rms_norm_eps: float = 1e-6):
+        super().__init__()
+        self.rows = rows
+        self.dim = dim
+        self.table = nn.Embedding(rows, dim)
+        self.norm = RMSNorm(2 * dim, eps=rms_norm_eps)
+        self.proj = QLinear(2 * dim, hidden_dim, bias=False)
+        nn.init.normal_(self.table.weight, mean=0.0, std=0.02)
+        nn.init.zeros_(self.proj.weight)
+
+    def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
+        # input_ids: [B, T] int64 in [0, 65535]; strictly causal (depends only on <= t)
+        ids = input_ids.to(torch.int64)
+        prev1 = F.pad(ids[:, :-1], (1, 0), value=BOS_ID)
+        prev2 = F.pad(ids[:, :-2], (2, 0), value=BOS_ID) if ids.size(1) >= 2 else torch.full_like(ids, BOS_ID)
+        idx2 = engram_hash_pair(prev1, ids, self.rows)
+        idx3 = engram_hash_triple(prev2, prev1, ids, self.rows)
+        feat = torch.cat([self.table(idx2), self.table(idx3)], dim=-1)
+        return self.proj(self.norm(feat))
 
 
 class GQAAttentionV4(nn.Module):
@@ -202,6 +247,12 @@ class IMETransformerV4(nn.Module):
             self.emb_in_proj = None
             self.emb_out_proj = None
 
+        self.engram = (
+            EngramMemoryV4(cfg.engram_rows, cfg.engram_dim, cfg.hidden_dim, cfg.rms_norm_eps)
+            if cfg.engram_rows > 0
+            else None
+        )
+
         self.layers = nn.ModuleList([TransformerBlockV4(cfg) for _ in range(cfg.n_layers)])
         self.final_norm = RMSNorm(cfg.hidden_dim, eps=cfg.rms_norm_eps)
 
@@ -245,31 +296,42 @@ class IMETransformerV4(nn.Module):
                 nn.init.normal_(layer.ffn.down_proj.weight, mean=0.0, std=res_std)
         for proj in self.mtp_projs:
             nn.init.normal_(proj.weight, mean=0.0, std=std)
+        if self.engram is not None:
+            nn.init.normal_(self.engram.table.weight, mean=0.0, std=std)
+            nn.init.zeros_(self.engram.proj.weight)
 
-    def enable_qat(self, backbone_mode: str = "q4_g32", emb_mode: str = "w8"):
+    def enable_qat(self, backbone_mode: str = "q4_g32", emb_mode: str = "w8", edge_layers_w8: Optional[bool] = None):
+        if edge_layers_w8 is None:
+            edge_layers_w8 = bool(self.cfg.edge_layers_w8)
         self.token_emb.qat_mode = emb_mode
         if self.factorized:
             self.emb_in_proj.qat_mode = emb_mode
             self.emb_out_proj.qat_mode = emb_mode
-        for layer in self.layers:
+        if self.engram is not None:
+            self.engram.proj.qat_mode = emb_mode
+        n_l = len(self.layers)
+        for li, layer in enumerate(self.layers):
+            l_mode = emb_mode if (edge_layers_w8 and (li == 0 or li == n_l - 1)) else backbone_mode
             for lin in (layer.attn.q_proj, layer.attn.k_proj, layer.attn.v_proj, layer.attn.o_proj):
-                lin.qat_mode = backbone_mode
+                lin.qat_mode = l_mode
             if layer.is_moe:
-                layer.ffn.qat_mode = backbone_mode
+                layer.ffn.qat_mode = l_mode
                 for lin in (
                     layer.ffn.shared_expert.gate_proj,
                     layer.ffn.shared_expert.up_proj,
                     layer.ffn.shared_expert.down_proj,
                 ):
-                    lin.qat_mode = backbone_mode
+                    lin.qat_mode = l_mode
             else:
                 for lin in (layer.ffn.gate_proj, layer.ffn.up_proj, layer.ffn.down_proj):
-                    lin.qat_mode = backbone_mode
+                    lin.qat_mode = l_mode
         for proj in self.mtp_projs:
             proj.qat_mode = emb_mode
 
-    def num_parameters(self) -> int:
-        return sum(p.numel() for p in self.parameters())
+    def num_parameters(self, include_engram: bool = False) -> int:
+        if include_engram:
+            return sum(p.numel() for p in self.parameters())
+        return sum(p.numel() for n, p in self.named_parameters() if not n.startswith("engram.table"))
 
     def project_logits(self, h: torch.Tensor) -> torch.Tensor:
         z = self.emb_out_proj(h) if self.factorized else h
@@ -285,6 +347,8 @@ class IMETransformerV4(nn.Module):
         x = self.token_emb(input_ids)
         if self.factorized:
             x = self.emb_in_proj(x)
+        if self.engram is not None:
+            x = x + self.engram(input_ids)
         cos = self.rope_cos[pos].unsqueeze(1).to(x.dtype)
         sin = self.rope_sin[pos].unsqueeze(1).to(x.dtype)
 

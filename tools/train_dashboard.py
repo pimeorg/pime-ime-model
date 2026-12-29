@@ -18,34 +18,42 @@ import time
 from pathlib import Path
 
 REMOTE_ONE_SHOT = (
+    "RUN_DIR=~/ime-model/artifacts/v45_engram_36m; "
+    "MET_FILE=\"$RUN_DIR/pretrain/metrics.jsonl\"; "
+    "EVAL_FILE=\"$RUN_DIR/eval_v45_engram_36m_q4.json\"; "
+    "if [ ! -f \"$RUN_DIR/pipeline.log\" ]; then "
+    "  RUN_DIR=~/ime-model/artifacts/v4_mid36m; "
+    "  MET_FILE=\"$RUN_DIR/mid_36m_pretrain/metrics.jsonl\"; "
+    "  EVAL_FILE=\"$RUN_DIR/eval_mid_36m_v4_q4.json\"; "
+    "fi; "
     "echo '===GPU==='; "
     "nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader 2>/dev/null || true; "
     "echo '===DISK==='; "
     "df -h ~ | tail -n 1; "
     "echo '===PROC==='; "
-    "ps aux | grep -E 'run_4060_mid36m|build_corpus_v4|prepare_tokens_v4|pretrain_v4|build_distill_cache_v4|distill_v4|export_and_eval_v4' | grep -v grep || true; "
+    "ps aux | grep -E 'run_4060_|build_corpus_v4|build_v45_fvt|prepare_tokens_v4|pretrain_v4|build_distill_cache_v4|distill_v4|export_and_eval_v4' | grep -v grep || true; "
     "echo '===METRICS==='; "
-    "cat ~/ime-model/artifacts/v4_mid36m/mid_36m_pretrain/metrics.jsonl 2>/dev/null || true; "
+    "cat \"$MET_FILE\" 2>/dev/null || true; "
     "echo '===STEPS==='; "
-    "grep -E '^step |\\[STAGE |\\[DistillCache\\]|\\[DistillV4|\\[EVAL step|PIPELINE COMPLETE' ~/ime-model/artifacts/v4_mid36m/pipeline.log 2>/dev/null | tail -n 700 || true; "
+    "grep -E '^step |\\[STAGE |\\[DistillCache\\]|\\[StudentFilter|\\[DistillV4|\\[EVAL step|\\[EMA  step|\\[WARM-START|\\[PQ16 Calib|PIPELINE COMPLETE' \"$RUN_DIR/pipeline.log\" 2>/dev/null | tail -n 700 || true; "
     "echo '===TAIL==='; "
-    "tail -n 45 ~/ime-model/artifacts/v4_mid36m/pipeline.log 2>/dev/null || true; "
+    "tail -n 45 \"$RUN_DIR/pipeline.log\" 2>/dev/null || true; "
     "echo '===EVAL_FINAL==='; "
-    "cat ~/ime-model/artifacts/v4_mid36m/eval_mid_36m_v4_q4.json 2>/dev/null || true; "
+    "cat \"$EVAL_FILE\" 2>/dev/null || true; "
     "echo '===END_FRAME==='"
 )
 CACHE_PATH = Path("artifacts/v4_dashboard_cache.json")
 
 RE_STEP = re.compile(
     r"^step\s+(\d+)/(\d+)\s+\(\s*([0-9.]+)M tok\)\s*\|\s*"
-    r"lm=([0-9.]+)\s+mtp=([0-9.]+)\s+lr=([0-9.eE+-]+)\s+gn=([0-9.]+)\s+"
+    r"lm=([0-9.]+)\s+mtp=([0-9.]+)(?:\s+pince=[0-9.]+)?\s+lr=([0-9.eE+-]+)\s+gn=([0-9.]+)\s+"
     r"tok/s=([0-9,]+)\s+ETA=([0-9.]+)m"
 )
 RE_DISTILL_CACHE = re.compile(
     r"\[DistillCache\]\s+([0-9,]+)/([0-9,]+)\s*\|\s*teacher_top1_agree=([0-9.]+)%\s*\|\s*([0-9.]+)\s+ex/s\s*\|\s*ETA=([0-9.]+)m"
 )
 RE_DISTILL_STEP = re.compile(
-    r"^step\s+(\d+)/(\d+)\s*\|\s*lm=([0-9.]+)\s+kd=([0-9.]+)\s+gt=([0-9.]+)%\s+ta=([0-9.]+)%\s+lr=([0-9.eE+-]+)"
+    r"(?:\[DistillV4\]\s+)?step\s+(\d+)/(\d+)\s*\|\s*lm=([0-9.]+)\s+kd=([0-9.]+)\s+(?:gt_acc|gt)=([0-9.]+)%\s+(?:t_agree|ta)=([0-9.]+)%\s+lr=([0-9.eE+-]+)"
 )
 RE_STAGE = re.compile(r"\[(20\d\d-\d\d-\d\d \d\d:\d\d:\d\d)\]\s+\[(STAGE [^\]]+)\]\s*(.*)")
 

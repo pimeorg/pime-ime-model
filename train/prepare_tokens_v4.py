@@ -34,6 +34,52 @@ from ime.config_v4 import (
 )
 
 
+def _snap_word_boundary_fim(txt: str, seg_vocab: set[str] | None, rng: random.Random) -> tuple[str, str, str]:
+    """
+    Pick a Cursor FIM span `(left, mid, right)`.
+    When `seg_vocab` is provided, 85% of splits snap to clean FMM Chinese word / ASCII word boundaries
+    so the model learns whole-word cursor disambiguation instead of mid-word chops!
+    """
+    n = len(txt)
+    if seg_vocab and rng.random() < 0.85:
+        spans = []
+        pos = 0
+        while pos < n:
+            ch = txt[pos]
+            if ("a" <= ch <= "z") or ("A" <= ch <= "Z"):
+                end = pos + 1
+                while end < n and (("a" <= txt[end] <= "z") or ("A" <= txt[end] <= "Z")):
+                    end += 1
+                if end - pos >= 2 and pos >= 1 and end <= n - 1:
+                    spans.append((pos, end))
+                pos = end
+                continue
+            m = 1
+            if pos + 4 <= n and txt[pos : pos + 4] in seg_vocab:
+                m = 4
+            elif pos + 3 <= n and txt[pos : pos + 3] in seg_vocab:
+                m = 3
+            elif pos + 2 <= n and txt[pos : pos + 2] in seg_vocab:
+                m = 2
+            if m >= 2 and pos >= 1 and pos + m <= n - 1:
+                spans.append((pos, pos + m))
+            pos += m
+        if spans:
+            if rng.random() < 0.75 or len(spans) < 2:
+                s, e = rng.choice(spans)
+            else:
+                idx = rng.randint(0, len(spans) - 2)
+                s = spans[idx][0]
+                e = min(n - 1, spans[idx + 1][1])
+            return txt[:s], txt[s:e], txt[e:]
+
+    span_len = rng.randint(1, min(4, n - 4)) if rng.random() < 0.65 else rng.randint(5, min(12, n - 4))
+    lo = 1 if rng.random() < 0.85 else 0
+    hi = max(lo, n - span_len - 1)
+    pos = rng.randint(lo, hi)
+    return txt[:pos], txt[pos : pos + span_len], txt[pos + span_len :]
+
+
 def encode_split(
     jsonl_path: Path,
     out_bin: Path,
@@ -41,6 +87,8 @@ def encode_split(
     fim_ratio: float = 0.40,
     seed: int = 2026,
     batch_size: int = 16384,
+    seg_vocab: set[str] | None = None,
+    mixed_upsample: int = 1,
 ) -> dict:
     rng = random.Random(seed)
     t0 = time.perf_counter()
@@ -98,21 +146,14 @@ def encode_split(
             lang = obj.get("lang", "zh")
             total_docs += 1
 
-            # Decide Causal vs Arbitrary-Position Cursor FIM
-            if len(txt) >= 12 and rng.random() < fim_ratio:
-                n = len(txt)
-                # Mix short word-level spans (1-4 chars, 65%) and phrase spans (5-12 chars, 35%)
-                span_len = rng.randint(1, min(4, n - 4)) if rng.random() < 0.65 else rng.randint(5, min(12, n - 4))
-                # Allow mid-sentence (75%) and near-start/near-end (25%) cursor positions!
-                lo = 1 if rng.random() < 0.85 else 0
-                hi = max(lo, n - span_len - 1)
-                pos = rng.randint(lo, hi)
-                left = txt[:pos]
-                mid = txt[pos : pos + span_len]
-                right = txt[pos + span_len :]
-                buf_fim.append((left, mid, right, dom_id, lang))
-            else:
-                buf_causal.append((txt, dom_id, lang))
+            # Decide Causal vs Arbitrary-Position Cursor FIM (upsample real mixed CN-EN docs if requested!)
+            reps = mixed_upsample if lang == "mixed" else 1
+            for _ in range(reps):
+                if len(txt) >= 12 and rng.random() < fim_ratio:
+                    left, mid, right = _snap_word_boundary_fim(txt, seg_vocab, rng)
+                    buf_fim.append((left, mid, right, dom_id, lang))
+                else:
+                    buf_causal.append((txt, dom_id, lang))
 
             if len(buf_causal) + len(buf_fim) >= batch_size:
                 flush()
@@ -146,18 +187,23 @@ def main():
     ap.add_argument("--tokenizer", default="artifacts/v4/tokenizer_v4.json")
     ap.add_argument("--out_dir", default="artifacts/v4/tokens")
     ap.add_argument("--fim_ratio", type=float, default=0.40)
+    ap.add_argument("--seg_vocab", default="", help="Optional seg_vocab.json for word-boundary FIM snapping")
+    ap.add_argument("--mixed_upsample", type=int, default=1, help="Upsample factor for real CN-EN mixed docs in train")
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args()
 
     tok = Tokenizer.from_file(args.tokenizer)
+    seg_vocab = set(json.loads(Path(args.seg_vocab).read_text(encoding="utf-8"))) if (args.seg_vocab and Path(args.seg_vocab).exists()) else None
     cdir = Path(args.corpus_dir)
     odir = Path(args.out_dir)
 
     meta = {
         "vocab_size": tok.get_vocab_size(),
         "fim_ratio": args.fim_ratio,
-        "val": encode_split(cdir / "val.jsonl", odir / "val.bin", tok, fim_ratio=args.fim_ratio, seed=args.seed + 1),
-        "train": encode_split(cdir / "train.jsonl", odir / "train.bin", tok, fim_ratio=args.fim_ratio, seed=args.seed),
+        "word_boundary_fim": bool(seg_vocab),
+        "mixed_upsample": args.mixed_upsample,
+        "val": encode_split(cdir / "val.jsonl", odir / "val.bin", tok, fim_ratio=args.fim_ratio, seed=args.seed + 1, seg_vocab=seg_vocab, mixed_upsample=1),
+        "train": encode_split(cdir / "train.jsonl", odir / "train.bin", tok, fim_ratio=args.fim_ratio, seed=args.seed, seg_vocab=seg_vocab, mixed_upsample=args.mixed_upsample),
     }
     (odir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"Saved token metadata -> {odir / 'meta.json'}", flush=True)

@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "path": "artifacts/v45_engram_36m/v45_engram_36m_final_q4.imebin",
+    "format": "IMEB0003",
+    "quant_mode": "Q4_G32+EdgeW8",
+    "tokenizer_kb": 130.8,
+    "aux_kb": 48.0,
+    "weights_mb": 27.571,
+    "engram_mb": 7.757,
+    "total_mb": 35.503,
+    "engram_pq16_cos": 1.0
+  },
+  "fp": {
+    "top1_pct": 92.6,
+    "top3_pct": 99.8,
+    "ece_raw": 0.033,
+    "best_T": 1.3,
+    "ece_cal": 0.0319,
+    "by_cat": {
+      "highfreq_nonreg": 97.5,
+      "long_sentence": 90.0,
+      "mixed_pinyin": 98.3,
+      "mixed_cn_en_keystroke": 87.1,
+      "hard_homophone": 88.8,
+      "cursor_fim": 92.9,
+      "typo_and_boundary": 92.5,
+      "calibration_probe": 95.0
+    },
+    "sample_fails": [
+      {
+        "cat": "highfreq_nonreg",
+        "before": "有空的时候",
+        "after": "",
+        "expected": "联系",
+        "got": "练习"
+      },
+      {
+        "cat": "highfreq_nonreg",
+        "before": "不好意思让你",
+        "after": "",
+        "expected": "久等",
+        "got": "就等"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "现在练模型统一用命令来",
+        "got": "现在连模型统一用命令来"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天天气真好出去走走吧",
+        "got": "今天天气正好出去走走吧"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "他在小区门口贴了一张寻物启事",
+        "got": "他在小区门口贴了一张迅速启事"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "显示出现问题很可能是窗口层级被遮挡",
+        "got": "现实出现问题很可能是窗口层级被遮挡"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天中午外卖的配送时间比平常久",
+        "got": "今天中午外卖的配送时间比平常就"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "他平和起来时候根本看不出来生过气了",
+        "got": "他平和起来时候根本看不出来升过气了"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "我们要用开源模型",
+        "after": "",
+        "expected": "蒸馏",
+        "got": "整理"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "这季度的业绩",
+        "after": "",
+        "expected": "KPI",
+        "got": "靠谱"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "重启一下服务器上的",
+        "after": "",
+        "expected": "Docker",
+        "got": "端口"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "顺路去买杯冰",
+        "after": "",
+        "expected": "latte",
+        "got": "辣条"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "用开源大模型",
+        "after": "",
+        "expected": "Qwen",
+        "got": "全文"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "也可以试试蒸馏",
+        "after": "",
+        "expected": "DeepSeek",
+        "got": "的色块"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "我们正在开发",
+        "after": "",
+        "expected": "PIME",
+        "got": "匹美"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "重启一下Docker容器",
+        "got": "重启一下打卡容器"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "这周的KPI完成了",
+        "got": "这周的卡片完成了"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "设置HF_ENDPOINT为镜像",
+        "got": "设置回复端点为镜像"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "群主把这条重要通知设为",
+        "after": "",
+        "expected": "置顶",
+        "got": "指定"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "两人相视一笑彼此心领神会地",
+        "after": "",
+        "expected": "会意",
+        "got": "回忆"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "公司决定破格",
+        "after": "",
+        "expected": "起用",
+        "got": "启用"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "这道题主要",
+        "after": "",
+        "expected": "考查",
+        "got": "考察"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "他常年漂泊在外",
+        "after": "",
+        "expected": "作客",
+        "got": "做客"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "齐心协力共同",
+        "after": "",
+        "expected": "渡过",
+        "got": "度过"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "由于操作失误",
+        "after": "",
+        "expected": "以致",
+        "got": "一直"
+      }
+    ]
+  },
+  "q4": {
+    "top1_pct": 93.8,
+    "top3_pct": 99.8,
+    "ece_raw": 0.037,
+    "best_T": 1.3,
+    "ece_cal": 0.0356,
+    "by_cat": {
+      "highfreq_nonreg": 97.5,
+      "long_sentence": 91.7,
+      "mixed_pinyin": 98.3,
+      "mixed_cn_en_keystroke": 88.6,
+      "hard_homophone": 90.0,
+      "cursor_fim": 94.3,
+      "typo_and_boundary": 97.5,
+      "calibration_probe": 95.0
+    },
+    "sample_fails": [
+      {
+        "cat": "highfreq_nonreg",
+        "before": "有空的时候",
+        "after": "",
+        "expected": "联系",
+        "got": "练习"
+      },
+      {
+        "cat": "highfreq_nonreg",
+        "before": "不好意思让你",
+        "after": "",
+        "expected": "久等",
+        "got": "就等"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "现在练模型统一用命令来",
+        "got": "现在连模型统一用命令来"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天天气真好出去走走吧",
+        "got": "今天天气正好出去走走吧"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "显示出现问题很可能是窗口层级被遮挡",
+        "got": "现实出现问题很可能是窗口层级被遮挡"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "今天中午外卖的配送时间比平常久",
+        "got": "今天中午外卖的配送时间比平常就"
+      },
+      {
+        "cat": "long_sentence",
+        "before": "",
+        "after": "",
+        "expected": "他平和起来时候根本看不出来生过气了",
+        "got": "他平和起来时候根本看不出来升过气了"
+      },
+      {
+        "cat": "mixed_pinyin",
+        "before": "我们要用开源模型",
+        "after": "",
+        "expected": "蒸馏",
+        "got": "整理"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "重启一下服务器上的",
+        "after": "",
+        "expected": "Docker",
+        "got": "端口"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "顺路去买杯冰",
+        "after": "",
+        "expected": "latte",
+        "got": "辣条"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "用开源大模型",
+        "after": "",
+        "expected": "Qwen",
+        "got": "全文"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "也可以试试蒸馏",
+        "after": "",
+        "expected": "DeepSeek",
+        "got": "的色块"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "我们正在开发",
+        "after": "",
+        "expected": "PIME",
+        "got": "匹美"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "重启一下Docker容器",
+        "got": "重启一下打卡容器"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "这周的KPI完成了",
+        "got": "这周的卡片完成了"
+      },
+      {
+        "cat": "mixed_cn_en_keystroke",
+        "before": "",
+        "after": "",
+        "expected": "设置HF_ENDPOINT为镜像",
+        "got": "设置回复端点为镜像"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "群主把这条重要通知设为",
+        "after": "",
+        "expected": "置顶",
+        "got": "指定"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "两人相视一笑彼此心领神会地",
+        "after": "",
+        "expected": "会意",
+        "got": "回忆"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "公司决定破格",
+        "after": "",
+        "expected": "起用",
+        "got": "启用"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "这道题主要",
+        "after": "",
+        "expected": "考查",
+        "got": "考察"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "他常年漂泊在外",
+        "after": "",
+        "expected": "作客",
+        "got": "做客"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "齐心协力共同",
+        "after": "",
+        "expected": "渡过",
+        "got": "度过"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "由于操作失误",
+        "after": "",
+        "expected": "以致",
+        "got": "一直"
+      },
+      {
+        "cat": "hard_homophone",
+        "before": "把一勺白糖放进温水里很快",
+        "after": "",
+        "expected": "溶化",
+        "got": "融化"
+      },
+      {
+        "cat": "cursor_fim",
+        "before": "小区贴出了",
+        "after": "期为七个工作日",
+        "expected": "公示",
+        "got": "工时"
+      }
+    ]
+  }
+}

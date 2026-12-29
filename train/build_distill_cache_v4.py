@@ -34,14 +34,15 @@ from tokenizers import Tokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from eval.bench_teachers_rssh import load_teacher, score_candidates_batch
-from ime.config_v4 import APP_DOC_ID, DOMAIN_TO_TOKEN_ID_V4
+from ime.config_v4 import APP_DOC_ID, BOS_ID, DOMAIN_TO_TOKEN_ID_V4, IMEConfigV4, MID_ID, PAD_ID, PRE_ID, SUF_ID
+from ime.model_v4 import IMETransformerV4
 
 
 def _is_cjk(ch: str) -> bool:
     return "\u4e00" <= ch <= "\u9fff"
 
 
-# High-value CN-EN code-switching rival groups (mirrors real typing collisions!)
+# High-value CN-EN code-switching rival groups (80+ modern AI/Dev/Office/Daily collisions!)
 CN_EN_CONFUSION_GROUPS = [
     ["bug", "不过", "不该", "表格", "不够"],
     ["Python", "朋友", "拼音", "评价", "拼团"],
@@ -73,6 +74,58 @@ CN_EN_CONFUSION_GROUPS = [
     ["Nginx", "那个行", "能进行", "你给行", "难进"],
     ["SSH", "试试看", "顺手换", "随时回", "算啥"],
     ["OOM", "哦哦吗", "偶偶买", "欧洲", "安排"],
+    # V4.5 Expanded modern AI / Dev / Daily CN-EN groups
+    ["DeepSeek", "的事", "地势", "低速", "对手"],
+    ["Qwen", "请问", "全文", "气温", "区位"],
+    ["VSCode", "微商", "为啥", "无数", "微弱"],
+    ["Notion", "弄成", "浓缩", "农田", "能成"],
+    ["Steam", "实体", "试图", "生态", "系统"],
+    ["ChatGPT", "插图", "查题", "差距", "产品"],
+    ["Claude", "错了", "材料", "处理", "策略"],
+    ["Gemini", "革命", "个人", "给力", "界面"],
+    ["Cursor", "测试", "此时", "草书", "参数"],
+    ["Ollama", "哦了", "欧拉", "偶来", "安排"],
+    ["Llama", "拉满", "辣妈", "拉马", "来吗"],
+    ["PyTorch", "朋友", "拼图", "配套", "平台"],
+    ["Rust", "认识", "日志", "如此", "人事"],
+    ["TypeScript", "太慢", "提案", "特点", "图片"],
+    ["JavaScript", "加完", "家里", "脚本", "架构"],
+    ["Golang", "够了", "功能", "公路", "攻略"],
+    ["Triton", "推特", "提提", "系统", "通道"],
+    ["FastAPI", "发贴", "发图", "方式", "服务"],
+    ["Kubernetes", "酷吧", "控制", "框架", "集群"],
+    ["Terminal", "特别", "题目", "提交", "终端"],
+    ["Windows", "温度", "文档", "稳定", "系统"],
+    ["Android", "安卓", "安排", "安全", "安装"],
+    ["Chrome", "默认", "成了", "处理", "程序"],
+    ["Figma", "非得", "风格", "覆盖", "方案"],
+    ["WeChat", "微信", "维持", "微差", "网站"],
+    ["Bilibili", "比例", "比比", "笔记", "毕业"],
+    ["Google", "谷歌", "估价", "国歌", "骨骼"],
+    ["Nvidia", "英伟达", "内存", "农业", "你的"],
+    ["OpenAI", "偶拍", "安排", "开源", "开放"],
+    ["latte", "拉特", "拉铁", "拿铁", "来了"],
+    ["coffee", "咖啡", "客服", "开放", "开发"],
+    ["commit", "成为", "常见", "提交", "窗口"],
+    ["branch", "不然", "不让", "版本", "分支"],
+    ["merge", "每个", "没法", "免费", "合并"],
+    ["deploy", "的不", "点评", "调用", "部署"],
+    ["feature", "非常", "非得", "方法", "功能"],
+    ["config", "从哪", "存放", "充分", "配置"],
+    ["server", "思维", "税务", "所有", "服务"],
+    ["client", "材料", "处理", "除了", "客户"],
+    ["cache", "擦车", "查查", "差距", "缓存"],
+    ["token", "透彻", "突破", "通过", "同步"],
+    ["prompt", "朋友", "配合", "屏幕", "提示"],
+    ["agent", "爱干", "安排", "安全", "代理"],
+    ["model", "某地", "目的", "模式", "模型"],
+    ["pipeline", "排排", "品牌", "批评", "流程"],
+    ["plugin", "评论", "批量", "频率", "插件"],
+    ["meeting", "明天", "每次", "媒体", "会议"],
+    ["project", "朋友", "配置", "判断", "项目"],
+    ["feedback", "非得", "分布", "发布", "反馈"],
+    ["online", "哦来", "偶尔", "安装", "在线"],
+    ["update", "更新", "安排", "应用", "上传"],
 ]
 
 
@@ -362,6 +415,165 @@ def score_examples_batched(
     return out_scores
 
 
+@torch.no_grad()
+def student_filter_hard_negatives(
+    examples: list[dict],
+    student_ckpt: str,
+    v4_tok: Tokenizer,
+    device: torch.device,
+    margin_thresh: float = 2.0,
+    keep_target: int = 85_000,
+    easy_replay_frac: float = 0.10,
+    batch_ex: int = 32,
+    seed: int = 2026,
+) -> list[dict]:
+    """
+    10× Density Student Hard-Negative Pre-Filter!
+    Runs our fast 36M student (~1,500-2,000 ex/s) over 500K mined contexts in ~4 minutes,
+    keeping ONLY mistakes (pred != 0) + close-margin hard negatives (< margin_thresh) + 10% easy replay,
+    so Qwen3-4B-Base spends 100% of its GPU budget on high-information boundary cases!
+    """
+    t0 = time.perf_counter()
+    ck = torch.load(student_ckpt, map_location="cpu", weights_only=False)
+    cfg = IMEConfigV4.from_dict(ck["config"])
+    student = IMETransformerV4(cfg).to(device).eval()
+    student.load_state_dict(ck["state_dict"])
+
+    # Pre-encode all examples once in fast Rust batching
+    valid_exs = []
+    enc_data = []
+    for ex in examples:
+        l_ids = v4_tok.encode(ex["before"]).ids[-64:]
+        r_ids = v4_tok.encode(ex["after"]).ids[:48] if ex["after"] else []
+        c_ids = [v4_tok.encode(c).ids for c in ex["cands"]]
+        if not l_ids or any(len(ci) == 0 for ci in c_ids):
+            continue
+        dom_id = DOMAIN_TO_TOKEN_ID_V4.get(ex["domain"], APP_DOC_ID)
+        ctx = ([BOS_ID, dom_id, PRE_ID] + l_ids + [SUF_ID] + r_ids + [MID_ID]) if r_ids else ([BOS_ID, dom_id] + l_ids)
+        valid_exs.append(ex)
+        enc_data.append((ctx, c_ids))
+
+    # Sort by ctx length to minimize padding in student GPU forward
+    order_len = sorted(range(len(valid_exs)), key=lambda i: len(enc_data[i][0]))
+    wrong_items = []
+    close_items = []
+    easy_items = []
+    done = 0
+
+    for s0 in range(0, len(order_len), batch_ex):
+        idxs = order_len[s0 : s0 + batch_ex]
+        seqs = []
+        ctx_lens = []
+        cand_toks = []
+        owners = []  # (local_ei, ci)
+        for li, idx in enumerate(idxs):
+            ctx, c_ids = enc_data[idx]
+            for ci, ct in enumerate(c_ids):
+                seqs.append(ctx + ct)
+                ctx_lens.append(len(ctx))
+                cand_toks.append(ct)
+                owners.append((li, ci))
+
+        max_T = max(len(s) for s in seqs) - 1
+        N = len(seqs)
+        inp = np.full((N, max_T), PAD_ID, dtype=np.int64)
+        for i, s in enumerate(seqs):
+            inp[i, : len(s) - 1] = s[:-1]
+
+        act_row, act_pos, act_tok, act_item = [], [], [], []
+        for i in range(N):
+            cl = ctx_lens[i]
+            for j, tid in enumerate(cand_toks[i]):
+                act_row.append(i)
+                act_pos.append(cl - 1 + j)
+                act_tok.append(tid)
+                act_item.append(i)
+
+        inp_t = torch.from_numpy(inp).to(device, non_blocking=True)
+        row_t = torch.tensor(act_row, dtype=torch.long, device=device)
+        pos_t = torch.tensor(act_pos, dtype=torch.long, device=device)
+        tok_t = torch.tensor(act_tok, dtype=torch.long, device=device)
+        itm_t = torch.tensor(act_item, dtype=torch.long, device=device)
+
+        with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            h, _ = student.forward_hidden(inp_t)
+            lg = student.project_logits(h[row_t, pos_t]).float()
+            lp = F.log_softmax(lg, dim=-1)[torch.arange(tok_t.numel(), device=device), tok_t]
+            seq_lp = torch.zeros(N, device=device, dtype=torch.float32)
+            seq_lp.scatter_add_(0, itm_t, lp)
+        scores_flat = seq_lp.cpu().tolist()
+
+        # Group back by example
+        ex_scores = [[-1e9] * len(enc_data[idx][1]) for idx in idxs]
+        for sc, (li, ci) in zip(scores_flat, owners):
+            ex_scores[li][ci] = sc
+
+        for li, idx in enumerate(idxs):
+            scs = ex_scores[li]
+            top_idx = int(np.argmax(scs))
+            sorted_sc = sorted(scs, reverse=True)
+            margin = float(sorted_sc[0] - sorted_sc[1]) if len(sorted_sc) >= 2 else 99.0
+            ex = valid_exs[idx]
+            if top_idx != 0:
+                wrong_items.append((scs[0] - sorted_sc[0], ex))
+            elif margin < margin_thresh:
+                close_items.append((margin, ex))
+            else:
+                easy_items.append(ex)
+
+        done += len(idxs)
+        if done % 50000 < batch_ex or done == len(order_len):
+            el = time.perf_counter() - t0
+            print(
+                f"  [StudentFilter] {done:,}/{len(order_len):,} | wrong={len(wrong_items):,} "
+                f"close(<{margin_thresh})={len(close_items):,} easy={len(easy_items):,} "
+                f"| {done/max(el,1e-3):,.0f} ex/s",
+                flush=True,
+            )
+
+    del student
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    rng = random.Random(seed)
+    n_easy_keep = min(len(easy_items), int(keep_target * easy_replay_frac))
+    n_hard_budget = max(1, keep_target - n_easy_keep)
+
+    # Sort wrong (hardest/most confident mistakes + mixed priority) and close (smallest margin first)
+    rng.shuffle(wrong_items)
+    close_items.sort(key=lambda x: x[0])
+
+    selected: list[dict] = []
+    # Guarantee strong CN-EN representation from wrong + close first
+    cn_en_hard = [ex for _, ex in wrong_items if str(ex["kind"]).startswith("cn_en")] + [
+        ex for _, ex in close_items if str(ex["kind"]).startswith("cn_en")
+    ]
+    zh_wrong = [ex for _, ex in wrong_items if not str(ex["kind"]).startswith("cn_en")]
+    zh_close = [ex for _, ex in close_items if not str(ex["kind"]).startswith("cn_en")]
+
+    en_cap = min(len(cn_en_hard), int(n_hard_budget * 0.28))
+    selected.extend(cn_en_hard[:en_cap])
+    rem = n_hard_budget - len(selected)
+    if len(zh_wrong) >= rem:
+        selected.extend(zh_wrong[:rem])
+    else:
+        selected.extend(zh_wrong)
+        rem -= len(zh_wrong)
+        selected.extend(zh_close[:rem])
+
+    if n_easy_keep > 0:
+        selected.extend(rng.sample(easy_items, n_easy_keep))
+
+    rng.shuffle(selected)
+    print(
+        f"[StudentFilter DONE] Kept {len(selected):,}/{len(valid_exs):,} examples "
+        f"(wrong_pool={len(wrong_items):,}, close_pool={len(close_items):,}, en_hard={en_cap:,}, easy_replay={n_easy_keep:,}) "
+        f"in {time.perf_counter()-t0:.1f}s",
+        flush=True,
+    )
+    return selected
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--teacher", required=True, help="e.g. Qwen/Qwen2.5-3B:bf16 or Qwen/Qwen3-4B-Base:w8")
@@ -376,6 +588,10 @@ def main():
     ap.add_argument("--max_per_word", type=int, default=80)
     ap.add_argument("--cn_en_quota", type=int, default=20_000, help="Stratified CN-EN mixed quota")
     ap.add_argument("--cn_en_only", action="store_true", help="Mine ONLY CN-EN mixed examples (to merge into existing ZH cache)")
+    ap.add_argument("--student_filter_ckpt", default="", help="Optional student checkpoint for 10x hard-negative filtering!")
+    ap.add_argument("--student_margin_thresh", type=float, default=2.0)
+    ap.add_argument("--student_keep_target", type=int, default=85_000)
+    ap.add_argument("--easy_replay_frac", type=float, default=0.10)
     ap.add_argument("--batch_ex", type=int, default=10, help="Number of examples batched per GPU forward")
     args = ap.parse_args()
 
@@ -387,6 +603,14 @@ def main():
         max_per_word=args.max_per_word,
         cn_en_quota=args.cn_en_quota, cn_en_only=args.cn_en_only,
     )
+
+    if args.student_filter_ckpt and Path(args.student_filter_ckpt).exists():
+        examples = student_filter_hard_negatives(
+            examples, args.student_filter_ckpt, v4_tok, device,
+            margin_thresh=args.student_margin_thresh,
+            keep_target=args.student_keep_target,
+            easy_replay_frac=args.easy_replay_frac,
+        )
 
     mid, quant = args.teacher.rsplit(":", 1)
     t_tok, t_model = load_teacher(mid, quant, device)

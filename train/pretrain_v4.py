@@ -46,19 +46,105 @@ from ime.model_v4 import IMETransformerV4
 from train.train_teacher import MemmapBlockSampler, get_wsd_lr
 
 
-def build_param_groups_v4(model: IMETransformerV4, weight_decay: float):
-    decay, no_decay = [], []
+def build_param_groups_v4(model: IMETransformerV4, weight_decay: float, engram_lr_mult: float = 1.0):
+    decay, no_decay, eng_decay, eng_no_decay = [], [], [], []
     for name, p in model.named_parameters():
         if not p.requires_grad:
             continue
-        if p.ndim < 2 or "norm" in name or "token_emb" in name or "bias" in name or "router" in name:
-            no_decay.append(p)
+        is_eng = name.startswith("engram.")
+        is_nd = (p.ndim < 2 or "norm" in name or "token_emb" in name or "bias" in name or "router" in name or "engram.table" in name)
+        if is_eng and engram_lr_mult != 1.0:
+            (eng_no_decay if is_nd else eng_decay).append(p)
         else:
-            decay.append(p)
-    return [
-        {"params": decay, "weight_decay": weight_decay},
-        {"params": no_decay, "weight_decay": 0.0},
+            (no_decay if is_nd else decay).append(p)
+    groups = [
+        {"params": decay, "weight_decay": weight_decay, "lr_mult": 1.0},
+        {"params": no_decay, "weight_decay": 0.0, "lr_mult": 1.0},
     ]
+    if eng_decay:
+        groups.append({"params": eng_decay, "weight_decay": weight_decay, "lr_mult": engram_lr_mult})
+    if eng_no_decay:
+        groups.append({"params": eng_no_decay, "weight_decay": 0.0, "lr_mult": engram_lr_mult})
+    return [g for g in groups if g["params"]]
+
+
+def build_pince_tables(
+    tok: Tokenizer,
+    char_pinyin_json: str,
+    device: torch.device,
+    max_k: int = 32,
+):
+    """
+    Build static GPU homophone lookup tables for PinCE (Pinyin-Confusable Cross-Entropy Loss):
+      - hom_ids:  int64[V, max_k]  (slot 0 is always the target token itself)
+      - hom_mask: bool[V, max_k]
+      - has_hom:  bool[V]          (True iff token is a CJK char with >= 1 same-pinyin rival)
+    Zero extra forward pass; ~2% overhead inside existing logits chunk!
+    """
+    if not char_pinyin_json or not Path(char_pinyin_json).exists():
+        return None
+    vocab = tok.get_vocab()
+    V = tok.get_vocab_size()
+    char_py = json.loads(Path(char_pinyin_json).read_text(encoding="utf-8"))
+
+    syl_to_tids: dict[str, list[int]] = {}
+    tid_to_pys: dict[int, list[str]] = {}
+    for piece, tid in vocab.items():
+        if len(piece) == 1 and piece in char_py:
+            pys = [p for p in char_py[piece] if p.isascii() and len(p) <= 7][:4]
+            if pys:
+                tid_to_pys[tid] = pys
+                for p in pys:
+                    syl_to_tids.setdefault(p, []).append(tid)
+    # Sort each syllable's char IDs ascending (lower token ID == higher corpus frequency in V4!)
+    for p in syl_to_tids:
+        syl_to_tids[p].sort()
+
+    hom_ids = np.zeros((V, max_k), dtype=np.int64)
+    hom_mask = np.zeros((V, max_k), dtype=np.bool_)
+    has_hom = np.zeros(V, dtype=np.bool_)
+
+    n_covered = 0
+    for tid, pys in tid_to_pys.items():
+        rivals = []
+        seen = {tid}
+        for p in pys:
+            for rt in syl_to_tids.get(p, ()):
+                if rt not in seen:
+                    seen.add(rt)
+                    rivals.append(rt)
+        if not rivals:
+            continue
+        rivals.sort()
+        row = [tid] + rivals[: max_k - 1]
+        k = len(row)
+        hom_ids[tid, :k] = row
+        hom_mask[tid, :k] = True
+        has_hom[tid] = True
+        n_covered += 1
+
+    print(f"[PinCE] Built GPU homophone table: {n_covered:,}/{V:,} CJK tokens covered (K={max_k})", flush=True)
+    return (
+        torch.from_numpy(hom_ids).to(device),
+        torch.from_numpy(hom_mask).to(device),
+        torch.from_numpy(has_hom).to(device),
+    )
+
+
+def compute_pince_chunk(logits_c: torch.Tensor, y_c: torch.Tensor, pince_tables) -> tuple[torch.Tensor, int]:
+    """Compute PinCE sum and count on an already-computed logits chunk [C, V]."""
+    hom_ids, hom_mask, has_hom = pince_tables
+    valid = has_hom[y_c]
+    cnt = int(valid.sum().item())
+    if cnt == 0:
+        return logits_c.new_zeros((), dtype=torch.float32), 0
+    yc = y_c[valid]
+    lg = logits_c[valid].float()
+    c_ids = hom_ids[yc]
+    c_msk = hom_mask[yc]
+    hom_lg = lg.gather(1, c_ids).masked_fill(~c_msk, -1e4)
+    targets = torch.zeros(yc.size(0), dtype=torch.long, device=logits_c.device)
+    return F.cross_entropy(hom_lg, targets, reduction="sum"), cnt
 
 
 @torch.no_grad()
@@ -181,6 +267,12 @@ def main():
     ap.add_argument("--weight_decay", type=float, default=0.1)
     ap.add_argument("--mtp1_weight", type=float, default=0.20)
     ap.add_argument("--mtp2_weight", type=float, default=0.10)
+    ap.add_argument("--mtp_every", type=int, default=1, help="Compute MTP loss every N micro-batches (e.g. 4 for +30% speed)")
+    ap.add_argument("--pince_weight", type=float, default=0.0, help="Pinyin-Confusable CE loss weight (e.g. 0.35)")
+    ap.add_argument("--char_pinyin", default="artifacts/v4_char_pinyin.json")
+    ap.add_argument("--engram_lr_mult", type=float, default=1.0, help="LR multiplier for fresh Engram memory params")
+    ap.add_argument("--compile", action="store_true", help="Enable torch.compile on backbone forward_hidden")
+    ap.add_argument("--init_ckpt", default="", help="Warm-start weights at step 0 with fresh LR schedule")
     ap.add_argument("--grad_ckpt", action="store_true")
     ap.add_argument("--eval_interval", type=int, default=500)
     ap.add_argument("--resume", default="")
@@ -218,39 +310,67 @@ def main():
         start_step = int(ck.get("step", 0))
         if is_master:
             print(f"[PretrainV4] Resumed from {args.resume} at step {start_step}", flush=True)
+    elif args.init_ckpt and Path(args.init_ckpt).exists():
+        ck = torch.load(args.init_ckpt, map_location="cpu", weights_only=False)
+        raw_model.load_state_dict(ck["state_dict"])
+        if is_master:
+            print(f"[PretrainV4] Warm-started weights from {args.init_ckpt} at step 0", flush=True)
+
+    pince_tables = build_pince_tables(tok, args.char_pinyin, device) if args.pince_weight > 0.0 else None
 
     model = DDP(raw_model, device_ids=[local_rank]) if ddp else raw_model
+    fwd_train = (model.module.forward_hidden if ddp else model.forward_hidden)
+    if args.compile and not ddp:
+        if is_master:
+            print("[PretrainV4] Compiling backbone forward_hidden with torch.compile...", flush=True)
+        fwd_train = torch.compile(raw_model.forward_hidden)
+
     tokens_per_step = args.micro_batch * args.grad_accum * args.seq_len * world_size
     total_steps = max(200, args.total_tokens // tokens_per_step)
     out_dir = Path(args.out_dir)
     if is_master:
         out_dir.mkdir(parents=True, exist_ok=True)
         print(
-            f"[PretrainV4] preset={args.preset} | params={raw_model.num_parameters()/1e6:.2f}M | "
+            f"[PretrainV4] preset={args.preset} | compute_params={raw_model.num_parameters(False)/1e6:.2f}M "
+            f"(total={raw_model.num_parameters(True)/1e6:.2f}M) | V={cfg.vocab_size} | "
+            f"engram={cfg.engram_rows}x{cfg.engram_dim} | edge_w8={cfg.edge_layers_w8} | "
+            f"pince={args.pince_weight} | mtp_every={args.mtp_every} | compile={args.compile} | "
             f"world={world_size} | tok/step={tokens_per_step:,} | steps={total_steps:,} ({total_steps*tokens_per_step/1e6:.1f}M tok)",
             flush=True,
         )
 
     bench_items = json.loads(Path(args.bench).read_text(encoding="utf-8")) if (is_master and Path(args.bench).exists()) else []
     sampler = MemmapBlockSampler(args.train_bin, seq_len=args.seq_len, extra_tokens=3, seed=args.seed + rank * 97)
-    opt = torch.optim.AdamW(build_param_groups_v4(raw_model, args.weight_decay), lr=args.peak_lr, betas=(0.9, 0.95), fused=True)
+    opt = torch.optim.AdamW(
+        build_param_groups_v4(raw_model, args.weight_decay, engram_lr_mult=args.engram_lr_mult),
+        lr=args.peak_lr, betas=(0.9, 0.95), fused=True,
+    )
 
     best_val = float("inf")
     best_b500 = 0.0
     metrics_path = out_dir / "metrics.jsonl"
     t0 = time.perf_counter()
     t_log = t0
-    r_lm = r_mtp = r_z = 0.0
+    r_lm = r_mtp = r_pince = r_z = 0.0
     log_n = 0
     chunk_toks = 2048
+
+    if is_master and start_step == 0 and args.init_ckpt:
+        ev0 = eval_val_ppl(raw_model, args.val_bin, args.seq_len, args.micro_batch, device, max_batches=32)
+        b0 = eval_bench_500_lp0(raw_model, tok, bench_items, device) if bench_items else {}
+        print(
+            f"  >>> [WARM-START step 0] val_ppl={ev0['val_ppl']:.2f} top1={ev0['top1']*100:.2f}% | "
+            f"bench500={b0.get('bench500_top1_pct', 0):.2f}% {b0.get('by_cat', {})}",
+            flush=True,
+        )
 
     for step in range(start_step, total_steps):
         lr = get_wsd_lr(step, total_steps, args.peak_lr, args.min_lr, warmup_frac=0.04, decay_frac=0.20)
         for pg in opt.param_groups:
-            pg["lr"] = lr
+            pg["lr"] = lr * pg.get("lr_mult", 1.0)
 
         opt.zero_grad(set_to_none=True)
-        step_lm = step_mtp = step_z = 0.0
+        step_lm = step_mtp = step_pince = step_z = 0.0
 
         for ga in range(args.grad_accum):
             if ddp:
@@ -260,27 +380,37 @@ def main():
             y2 = y_all[:, 1 : args.seq_len + 1].reshape(-1)
             y3 = y_all[:, 2 : args.seq_len + 2].reshape(-1)
             n_toks = y1.numel()
+            do_mtp = (cfg.mtp_heads >= 1) and ((ga % max(1, args.mtp_every)) == 0)
 
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                h, z_loss = (model.module.forward_hidden(x) if ddp else model.forward_hidden(x))
+                h, z_loss = fwd_train(x)
                 h_flat = h.reshape(-1, cfg.hidden_dim)
                 ce_sum = torch.zeros((), device=device, dtype=torch.float32)
                 mtp_sum = torch.zeros((), device=device, dtype=torch.float32)
+                pince_sum = torch.zeros((), device=device, dtype=torch.float32)
+                pince_cnt = 0
                 for s in range(0, n_toks, chunk_toks):
                     e = min(s + chunk_toks, n_toks)
                     hc = h_flat[s:e]
-                    ce_sum = ce_sum + F.cross_entropy(raw_model.project_logits(hc), y1[s:e], reduction="sum")
-                    if cfg.mtp_heads >= 1:
+                    lg_c = raw_model.project_logits(hc)
+                    ce_sum = ce_sum + F.cross_entropy(lg_c, y1[s:e], reduction="sum")
+                    if pince_tables is not None:
+                        ps, pc = compute_pince_chunk(lg_c, y1[s:e], pince_tables)
+                        pince_sum = pince_sum + ps
+                        pince_cnt += pc
+                    if do_mtp:
                         mtp_sum = mtp_sum + args.mtp1_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 0), y2[s:e], reduction="sum")
-                    if cfg.mtp_heads >= 2:
-                        mtp_sum = mtp_sum + args.mtp2_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 1), y3[s:e], reduction="sum")
+                        if cfg.mtp_heads >= 2:
+                            mtp_sum = mtp_sum + args.mtp2_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 1), y3[s:e], reduction="sum")
                 loss_lm = ce_sum / n_toks
                 loss_mtp = mtp_sum / n_toks
-                loss_total = (loss_lm + loss_mtp + cfg.router_z_loss_coef * z_loss) / args.grad_accum
+                loss_pince = (pince_sum / max(1, pince_cnt)) if (pince_tables is not None and pince_cnt > 0) else torch.zeros((), device=device, dtype=torch.float32)
+                loss_total = (loss_lm + loss_mtp + args.pince_weight * loss_pince + cfg.router_z_loss_coef * z_loss) / args.grad_accum
 
             loss_total.backward()
             step_lm += loss_lm.item() / args.grad_accum
             step_mtp += loss_mtp.item() / args.grad_accum
+            step_pince += loss_pince.item() / args.grad_accum
             step_z += z_loss.item() / args.grad_accum
 
         gnorm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0).item()
@@ -289,6 +419,7 @@ def main():
 
         r_lm += step_lm
         r_mtp += step_mtp
+        r_pince += step_pince
         r_z += step_z
         log_n += 1
 
@@ -300,13 +431,14 @@ def main():
             ms = raw_model.moe_load_stats()
             if ms:
                 moe_s = f" | moe_load=[{ms['avg_min_load']:.3f}..{ms['avg_max_load']:.3f}] z={r_z/log_n:.2f}"
+            pince_s = f" pince={r_pince/log_n:.4f}" if pince_tables is not None else ""
             print(
                 f"step {step+1:5d}/{total_steps} ({(step+1)*tokens_per_step/1e6:6.1f}M tok) | "
-                f"lm={r_lm/log_n:.4f} mtp={r_mtp/log_n:.4f} lr={lr:.2e} gn={gnorm:.2f} "
+                f"lm={r_lm/log_n:.4f} mtp={r_mtp/log_n:.4f}{pince_s} lr={lr:.2e} gn={gnorm:.2f} "
                 f"tok/s={tps:,.0f} ETA={eta_m:.1f}m{moe_s}",
                 flush=True,
             )
-            r_lm = r_mtp = r_z = 0.0
+            r_lm = r_mtp = r_pince = r_z = 0.0
             log_n = 0
             t_log = now
 

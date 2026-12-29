@@ -32,28 +32,37 @@ from tokenizers import Tokenizer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ime.config_v4 import BOS_ID, IMEConfigV4, MID_ID, PAD_ID, PRE_ID, SUF_ID
 from ime.model_v4 import IMETransformerV4
-from train.pretrain_v4 import build_param_groups_v4, eval_bench_500_lp0, eval_val_ppl
+from ime.quantize_v4 import pq16_decode_table, pq16_encode_table
+from train.pretrain_v4 import (
+    build_param_groups_v4,
+    build_pince_tables,
+    compute_pince_chunk,
+    eval_bench_500_lp0,
+    eval_val_ppl,
+)
 from train.train_teacher import MemmapBlockSampler
 
 
 class OfflineDistillSampler:
-    def __init__(self, cache_paths: list[str], cn_en_upsample: int = 1, seed: int = 2026):
+    def __init__(self, cache_paths: list[str], cn_en_upsample: int = 1, hard_upsample: int = 1, seed: int = 2026):
         self.items = []
         teachers = []
-        for cp in cache_paths:
+        for idx, cp in enumerate(cache_paths):
             blob = torch.load(cp, map_location="cpu", weights_only=False)
             teachers.append(blob.get("teacher", "unknown"))
+            base_rep = hard_upsample if idx == 0 else 1
             for it in blob["items"]:
-                self.items.append(it)
+                rep = base_rep
                 if cn_en_upsample > 1 and str(it.get("kind", "")).startswith("cn_en"):
-                    for _ in range(cn_en_upsample - 1):
-                        self.items.append(it)
+                    rep = max(rep, cn_en_upsample)
+                for _ in range(rep):
+                    self.items.append(it)
         self.teacher = "+".join(dict.fromkeys(teachers))
         self.rng = random.Random(seed)
         self.order = list(range(len(self.items)))
         self.rng.shuffle(self.order)
         self.cursor = 0
-        print(f"[DistillV4] Loaded {len(self.items):,} cached teacher items from {self.teacher}", flush=True)
+        print(f"[DistillV4] Loaded {len(self.items):,} cached teacher items (hard_x={hard_upsample}, cnen_x={cn_en_upsample}) from {self.teacher}", flush=True)
 
     def next_batch(self, batch_size: int, device: torch.device):
         seqs = []
@@ -132,9 +141,11 @@ def compute_sequence_kl_loss(
     tau: float = 1.5,
     ce_weight: float = 0.25,
     nll_anchor: float = 0.08,
+    margin_weight: float = 0.0,
+    margin_val: float = 1.5,
 ):
     """
-    Exact chain-rule (lp = 0.0) Candidate-Level Sequence KL Distillation from Qwen/DeepSeek Base!
+    Exact chain-rule (lp = 0.0) Candidate-Level Sequence KL + Pairwise Margin Distillation!
     Zero length penalty -> preserves exact probabilistic calibration!
     """
     x, act_row, act_pos, act_tok, act_item, valid_mask, t_scores, B, M = batch
@@ -155,18 +166,36 @@ def compute_sequence_kl_loss(
     log_p_t = F.log_softmax(t_masked / tau, dim=-1)
     loss_kl = F.kl_div(log_p_s, log_p_t, reduction="batchmean", log_target=True) * tau
 
-    # 2. Ground-truth hard-label anchor (target is always slot 0)
+    # 2. Teacher-gated ground-truth hard-label anchor: only apply hard CE on slot 0 when
+    #    Teacher agrees slot 0 is the true winner (prevents ambiguous short-context web snippets
+    #    in student-filtered hard negatives from fighting Teacher's calibrated soft KL!).
     targets = torch.zeros(B, dtype=torch.long, device=x.device)
-    loss_ce = F.cross_entropy(s_scores, targets)
+    t_best = t_masked.argmax(dim=-1)
+    agree_mask = (t_best == 0).float()
+    ce_per = F.cross_entropy(s_scores, targets, reduction="none")
+    loss_ce = (ce_per * agree_mask).sum() / agree_mask.sum().clamp(min=1.0)
 
-    # 3. Gentle generative log-prob anchor so absolute log-prob scale stays calibrated
-    loss_nll = (-s_scores[:, 0]).clamp(max=25.0).mean()
+    # 3. Gentle generative log-prob anchor on Teacher's Top-1 so absolute log-prob scale stays calibrated
+    s_t1_all = s_scores.gather(1, t_best.unsqueeze(1)).squeeze(1)
+    loss_nll = (-s_t1_all).clamp(max=25.0).mean()
+
+    # 4. Pairwise hinge margin on teacher's Top-1 vs runner-up (sharpens close homophone boundaries!)
+    loss_margin = s_scores.new_zeros(())
+    if margin_weight > 0.0 and M >= 2:
+        t_top2 = t_masked.topk(2, dim=-1)
+        t_gap = t_top2.values[:, 0] - t_top2.values[:, 1]
+        # Only push margin when teacher itself is confident (gap >= 0.5 nat)
+        conf_mask = (t_gap >= 0.5).float()
+        s_t1 = s_scores.gather(1, t_top2.indices[:, 0:1]).squeeze(1)
+        s_t2 = s_scores.gather(1, t_top2.indices[:, 1:2]).squeeze(1)
+        target_gap = t_gap.clamp(max=margin_val)
+        loss_margin = (F.relu(target_gap - (s_t1 - s_t2)) * conf_mask).sum() / conf_mask.sum().clamp(min=1.0)
 
     with torch.no_grad():
         acc_gt = (s_scores.argmax(dim=-1) == 0).float().mean().item()
         acc_teacher = (s_scores.argmax(dim=-1) == t_masked.argmax(dim=-1)).float().mean().item()
 
-    total = loss_kl + ce_weight * loss_ce + nll_anchor * loss_nll
+    total = loss_kl + ce_weight * loss_ce + nll_anchor * loss_nll + margin_weight * loss_margin
     return total, z_loss, acc_gt, acc_teacher
 
 
@@ -175,20 +204,29 @@ def main():
     ap.add_argument("--ckpt", required=True, help="Pretrained V4 checkpoint (.pt)")
     ap.add_argument("--distill_cache", nargs="+", required=True, help="One or more offline teacher caches (.pt)")
     ap.add_argument("--cn_en_upsample", type=int, default=1)
+    ap.add_argument("--hard_upsample", type=int, default=1, help="Upsample factor for the FIRST (hard-negative) cache")
     ap.add_argument("--train_bin", default="artifacts/v4/tokens/train.bin")
     ap.add_argument("--val_bin", default="artifacts/v4/tokens/val.bin")
     ap.add_argument("--tokenizer", default="artifacts/v4/tokenizer_v4.json")
+    ap.add_argument("--char_pinyin", default="artifacts/v4_char_pinyin.json")
     ap.add_argument("--bench", default="eval/bench_v4_500.json")
     ap.add_argument("--out_dir", default="artifacts/v4/mini_14m_distill")
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--lr", type=float, default=6.0e-5)
+    ap.add_argument("--engram_lr_mult", type=float, default=1.5)
     ap.add_argument("--lm_batch", type=int, default=48)
     ap.add_argument("--lm_weight", type=float, default=0.75)
     ap.add_argument("--kd_weight", type=float, default=0.25)
     ap.add_argument("--tau", type=float, default=1.2)
     ap.add_argument("--ce_weight", type=float, default=0.15)
     ap.add_argument("--nll_anchor", type=float, default=0.02)
-    ap.add_argument("--qat", action="store_true", help="Enable Q4_G32 + W8 STE QAT during distillation")
+    ap.add_argument("--margin_weight", type=float, default=0.0, help="Pairwise margin hinge loss weight (e.g. 0.15)")
+    ap.add_argument("--margin_val", type=float, default=1.5)
+    ap.add_argument("--pince_weight", type=float, default=0.0, help="PinCE loss on LM regularization branch (e.g. 0.20)")
+    ap.add_argument("--qat", action="store_true", help="Enable exact .imebin v2/v3 STE QAT during distillation")
+    ap.add_argument("--edge_w8", action="store_true", help="Force W8 on Layer 0 & Layer L-1 (auto-enabled if cfg.edge_layers_w8)")
+    ap.add_argument("--ema_decay", type=float, default=0.0, help="EMA shadow weight decay (e.g. 0.995)")
+    ap.add_argument("--pq16_calib_steps", type=int, default=0, help="Freeze Engram table to exact PQ16 for final N steps")
     ap.add_argument("--eval_interval", type=int, default=250)
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args()
@@ -200,15 +238,21 @@ def main():
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
     cfg = IMEConfigV4.from_dict(ck["config"])
+    if args.edge_w8:
+        cfg.edge_layers_w8 = True
     model = IMETransformerV4(cfg).to(device)
     model.load_state_dict(ck["state_dict"])
     if args.qat:
-        model.enable_qat("q4_g32", "w8")
+        model.enable_qat("q4_g32", "w8", edge_layers_w8=cfg.edge_layers_w8)
+        print(f"[DistillV4] Enabled STE QAT: Q4_G32 middle + W8 emb (edge_layers_w8={cfg.edge_layers_w8})", flush=True)
 
     tok = Tokenizer.from_file(args.tokenizer)
+    pince_tables = build_pince_tables(tok, args.char_pinyin, device) if args.pince_weight > 0.0 else None
     bench_items = json.loads(Path(args.bench).read_text(encoding="utf-8"))
     lm_sampler = MemmapBlockSampler(args.train_bin, seq_len=256, extra_tokens=2, seed=args.seed)
-    kd_sampler = OfflineDistillSampler(args.distill_cache, cn_en_upsample=args.cn_en_upsample, seed=args.seed)
+    kd_sampler = OfflineDistillSampler(
+        args.distill_cache, cn_en_upsample=args.cn_en_upsample, hard_upsample=args.hard_upsample, seed=args.seed
+    )
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -216,7 +260,16 @@ def main():
     b0 = eval_bench_500_lp0(model, tok, bench_items, device)
     print(f"[DistillV4 Baseline] bench500={b0['bench500_top1_pct']:.2f}% | {b0['by_cat']}", flush=True)
 
-    opt = torch.optim.AdamW(build_param_groups_v4(model, 0.05), lr=args.lr, betas=(0.9, 0.95), fused=True)
+    opt = torch.optim.AdamW(
+        build_param_groups_v4(model, 0.05, engram_lr_mult=args.engram_lr_mult),
+        lr=args.lr, betas=(0.9, 0.95), fused=True,
+    )
+    ema_shadow = (
+        {k: v.detach().float().clone() for k, v in model.state_dict().items()}
+        if args.ema_decay > 0.0
+        else None
+    )
+
     best_b500 = b0["bench500_top1_pct"]
     best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     torch.save({"config": cfg.to_dict(), "state_dict": best_state, "eval": b0, "step": 0}, out_dir / "best_distill.pt")
@@ -225,8 +278,33 @@ def main():
     t_log = t0
     r_lm = r_kd = r_gt = r_ta = 0.0
     log_n = 0
+    pq16_frozen = False
 
     for step in range(args.steps):
+        # Optional PQ16 Engram calibration: snap table to exact PQ16 centroids for final N steps -> 0.00% export drop!
+        if (
+            not pq16_frozen
+            and args.pq16_calib_steps > 0
+            and model.engram is not None
+            and step == max(1, args.steps - args.pq16_calib_steps)
+        ):
+            cb, cd, cos_sim = pq16_encode_table(
+                model.engram.table.weight, n_subvecs=cfg.engram_pq_subvecs, n_centroids=256
+            )
+            rec = torch.from_numpy(pq16_decode_table(cb, cd)).to(
+                device=model.engram.table.weight.device, dtype=model.engram.table.weight.dtype
+            )
+            with torch.no_grad():
+                model.engram.table.weight.copy_(rec)
+            model.engram.table.weight.requires_grad_(False)
+            if ema_shadow is not None:
+                ema_shadow["engram.table.weight"].copy_(rec.float())
+            pq16_frozen = True
+            print(
+                f"  >>> [PQ16 Calib step {step}] Froze engram.table to exact PQ16 (cos={cos_sim:.5f}) for final {args.steps - step} steps!",
+                flush=True,
+            )
+
         warmup = max(1, int(args.steps * 0.08))
         min_lr = args.lr * 0.10
         if step < warmup:
@@ -235,30 +313,36 @@ def main():
             p = (step - warmup) / max(1, args.steps - warmup)
             lr = min_lr + 0.5 * (args.lr - min_lr) * (1.0 + math.cos(math.pi * p))
         for pg in opt.param_groups:
-            pg["lr"] = lr
+            pg["lr"] = lr * pg.get("lr_mult", 1.0)
 
         opt.zero_grad(set_to_none=True)
 
-        # 1. Causal LM + FIM + MTP regularization (keeps fluent generation & association calibrated!)
+        # 1. Causal LM + FIM + MTP + optional PinCE regularization (keeps fluent generation & association calibrated!)
         x_lm, y_all = lm_sampler.next_batch(args.lm_batch, device)
         y1 = y_all[:, :256].reshape(-1)
         y2 = y_all[:, 1:257].reshape(-1)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             h_lm, zl1 = model.forward_hidden(x_lm)
             hf = h_lm.reshape(-1, cfg.hidden_dim)
-            loss_lm = F.cross_entropy(model.project_logits(hf), y1)
+            lg_lm = model.project_logits(hf)
+            loss_lm = F.cross_entropy(lg_lm, y1)
+            if pince_tables is not None:
+                ps, pc = compute_pince_chunk(lg_lm, y1, pince_tables)
+                if pc > 0:
+                    loss_lm = loss_lm + args.pince_weight * (ps / pc)
             if cfg.mtp_heads >= 1:
                 loss_lm = loss_lm + 0.15 * F.cross_entropy(model.project_mtp_logits(hf, 0), y2)
             loss_lm = loss_lm + cfg.router_z_loss_coef * zl1
         (args.lm_weight * loss_lm).backward()
 
-        # 2. Offline Qwen/DeepSeek Candidate Sequence KL + FIM Bayes Posterior KL (strictly lp=0!)
+        # 2. Offline Qwen/DeepSeek Candidate Sequence KL + Pairwise Margin + Cursor FIM (strictly lp=0!)
         kd_l = gt_a = ta_a = 0.0
         for _ in range(2):
             kbatch = kd_sampler.next_batch(12, device)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 lkd, zl2, agt, ata = compute_sequence_kl_loss(
-                    model, kbatch, tau=args.tau, ce_weight=args.ce_weight, nll_anchor=args.nll_anchor
+                    model, kbatch, tau=args.tau, ce_weight=args.ce_weight, nll_anchor=args.nll_anchor,
+                    margin_weight=args.margin_weight, margin_val=args.margin_val,
                 )
                 lkd = lkd + cfg.router_z_loss_coef * zl2
             (args.kd_weight * 0.5 * lkd).backward()
@@ -269,6 +353,17 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         model.update_moe_biases()
+
+        if ema_shadow is not None:
+            d = args.ema_decay
+            with torch.no_grad():
+                for k, v in model.state_dict().items():
+                    if k == "engram.table.weight" and pq16_frozen:
+                        continue
+                    if v.is_floating_point():
+                        ema_shadow[k].mul_(d).add_(v.detach().float(), alpha=1.0 - d)
+                    else:
+                        ema_shadow[k].copy_(v)
 
         r_lm += loss_lm.item()
         r_kd += kd_l
@@ -300,7 +395,28 @@ def main():
             if b5["bench500_top1_pct"] >= best_b500:
                 best_b500 = b5["bench500_top1_pct"]
                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-                torch.save({"config": cfg.to_dict(), "state_dict": best_state, "eval": b5, "ppl": ev_ppl, "step": step + 1}, out_dir / "best_distill.pt")
+                torch.save({"config": cfg.to_dict(), "state_dict": best_state, "eval": b5, "ppl": ev_ppl, "step": step + 1, "source": "live"}, out_dir / "best_distill.pt")
+
+            if ema_shadow is not None:
+                live_backup = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                model.load_state_dict({k: v.to(live_backup[k].dtype) for k, v in ema_shadow.items()})
+                b5_ema = eval_bench_500_lp0(model, tok, bench_items, device)
+                print(
+                    f"  >>> [EMA  step {step+1}] bench500={b5_ema['bench500_top1_pct']:.2f}% "
+                    f"(top3={b5_ema['bench500_top3_pct']:.1f}%) | {b5_ema['by_cat']}",
+                    flush=True,
+                )
+                if b5_ema["bench500_top1_pct"] >= best_b500:
+                    best_b500 = b5_ema["bench500_top1_pct"]
+                    best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                    torch.save({"config": cfg.to_dict(), "state_dict": best_state, "eval": b5_ema, "ppl": ev_ppl, "step": step + 1, "source": "ema"}, out_dir / "best_distill.pt")
+                if (step + 1) == args.steps:
+                    final_st = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                    torch.save({"config": cfg.to_dict(), "state_dict": final_st, "eval": b5_ema, "ppl": ev_ppl, "step": step + 1, "source": "ema_final"}, out_dir / "final_distill.pt")
+                model.load_state_dict(live_backup)
+            elif (step + 1) == args.steps:
+                final_st = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                torch.save({"config": cfg.to_dict(), "state_dict": final_st, "eval": b5, "ppl": ev_ppl, "step": step + 1, "source": "live_final"}, out_dir / "final_distill.pt")
 
     print(f"[DistillV4 DONE] best_bench500={best_b500:.2f}% in {(time.perf_counter()-t0)/60:.1f}m", flush=True)
 
