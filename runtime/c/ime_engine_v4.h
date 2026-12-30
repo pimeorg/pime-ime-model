@@ -40,6 +40,8 @@ extern "C" {
 #define IME_V4_TOK_APP_DOC    7
 #define IME_V4_TOK_APP_CODE   8
 #define IME_V4_TOK_APP_SEARCH 9
+#define IME_V4_TOK_PY         10
+#define IME_V4_TOK_OUT        11
 #define IME_V4_TOK_APP_MAIL   10
 #define IME_V4_TOK_APP_TERM   11
 
@@ -78,7 +80,7 @@ typedef struct {
 } ime_v4_model_info_t;
 
 typedef struct {
-    char text[128];
+    char text[768];
     float logp;
     float prob;              /* Calibrated softmax probability over Top-K */
     int is_english;

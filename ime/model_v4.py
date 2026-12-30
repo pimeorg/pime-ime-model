@@ -18,7 +18,28 @@ import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
 from .config_v4 import BOS_ID, IMEConfigV4
-from .model import QEmbedding, QLinear, RMSNorm, apply_rope, fake_quant_w4_g32, precompute_rope
+from .model import QEmbedding, QLinear, RMSNorm, apply_rope, fake_quant_w4_g32, fake_quant_w8_per_row, precompute_rope
+
+
+_HAS_GROUPED_MM = hasattr(F, "grouped_mm")
+
+
+class _FastGroupedMM(torch.autograd.Function):
+    """Zero-sync CUTLASS Grouped GEMM (`F.grouped_mm`) with contiguous backward for full torch.compile capture."""
+
+    @staticmethod
+    def forward(ctx, x: torch.Tensor, w: torch.Tensor, offs: torch.Tensor) -> torch.Tensor:
+        xc = x.contiguous()
+        ctx.save_for_backward(xc, w, offs)
+        return F.grouped_mm(xc, w, offs=offs)
+
+    @staticmethod
+    def backward(ctx, grad_out: torch.Tensor):
+        xc, w, offs = ctx.saved_tensors
+        go = grad_out.contiguous()
+        dx = F.grouped_mm(go, w.transpose(1, 2), offs=offs)
+        dw = F.grouped_mm(xc.t(), go, offs=offs)
+        return dx, dw, None
 
 
 def engram_hash_pair(a: torch.Tensor, b: torch.Tensor, rows: int) -> torch.Tensor:
@@ -153,6 +174,9 @@ class SparseMoEFFNV4(nn.Module):
         if self.qat_mode == "q4_g32":
             E, r, c = w.shape
             return fake_quant_w4_g32(w.reshape(E * r, c), 32).reshape(E, r, c)
+        if self.qat_mode == "w8":
+            E, r, c = w.shape
+            return fake_quant_w8_per_row(w.reshape(E * r, c)).reshape(E, r, c)
         return w
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -191,24 +215,35 @@ class SparseMoEFFNV4(nn.Module):
         flat_weights = topk_weights.reshape(-1, 1)
         token_ids = torch.arange(N, device=x.device).unsqueeze(1).expand(N, self.top_k).reshape(-1)
 
-        # Sort by expert ID so each expert runs one contiguous GEMM
+        # Sort by expert ID so each expert runs one contiguous grouped GEMM
         order = torch.argsort(flat_experts)
         sorted_exp = flat_experts[order]
         sorted_tok = token_ids[order]
         sorted_w = flat_weights[order]
         sorted_x = x_flat[sorted_tok]
 
-        counts_cpu = torch.bincount(sorted_exp, minlength=self.n_experts).tolist()
-        offset = 0
-        out_sorted = torch.empty_like(sorted_x)
-        for e_idx, cnt in enumerate(counts_cpu):
-            if cnt == 0:
-                continue
-            xe = sorted_x[offset : offset + cnt]
-            h = F.silu(F.linear(xe, wg[e_idx])) * F.linear(xe, wu[e_idx])
-            ye = F.linear(h, wd[e_idx])
-            out_sorted[offset : offset + cnt] = ye * sorted_w[offset : offset + cnt]
-            offset += cnt
+        if _HAS_GROUPED_MM and x.is_cuda and x.dtype in (torch.bfloat16, torch.float16):
+            # Zero GPU->CPU sync! Single CUTLASS grouped_mm kernel for Gate, Up, and Down (100% torch.compile safe!)
+            counts = torch.bincount(sorted_exp, minlength=self.n_experts)
+            offs = counts.cumsum(0, dtype=torch.int32)
+            # grouped_mm expects W of shape [E, in_dim, out_dim]; transpose(1,2) is a zero-copy view!
+            gate_out = _FastGroupedMM.apply(sorted_x, wg.transpose(1, 2), offs)
+            up_out = _FastGroupedMM.apply(sorted_x, wu.transpose(1, 2), offs)
+            h_act = F.silu(gate_out) * up_out
+            ye = _FastGroupedMM.apply(h_act, wd.transpose(1, 2), offs)
+            out_sorted = ye * sorted_w
+        else:
+            counts_cpu = torch.bincount(sorted_exp, minlength=self.n_experts).tolist()
+            offset = 0
+            out_sorted = torch.empty_like(sorted_x)
+            for e_idx, cnt in enumerate(counts_cpu):
+                if cnt == 0:
+                    continue
+                xe = sorted_x[offset : offset + cnt]
+                h = F.silu(F.linear(xe, wg[e_idx])) * F.linear(xe, wu[e_idx])
+                ye = F.linear(h, wd[e_idx])
+                out_sorted[offset : offset + cnt] = ye * sorted_w[offset : offset + cnt]
+                offset += cnt
 
         out_routed.index_add_(0, sorted_tok, out_sorted)
         out = (out_shared + out_routed).view(B, T, D)
@@ -363,9 +398,9 @@ class IMETransformerV4(nn.Module):
         return self.final_norm(x), z_loss_total / max(1, len(self.layers))
 
     @torch.no_grad()
-    def update_moe_biases(self):
+    def update_moe_biases(self, speed_scale: float = 1.0):
         """DeepSeek-V3 Aux-Loss-Free bias update: called once per optimizer step (safe with grad_ckpt & DDP!)."""
-        if not self.cfg.is_moe():
+        if not self.cfg.is_moe() or speed_scale <= 0.0:
             return
         ddp_active = torch.distributed.is_available() and torch.distributed.is_initialized()
         for layer in self.layers:
@@ -376,7 +411,7 @@ class IMETransformerV4(nn.Module):
             if ddp_active:
                 torch.distributed.all_reduce(lf, op=torch.distributed.ReduceOp.AVG)
             target = 1.0 / ffn.n_experts
-            delta = torch.sign(target - lf) * ffn.bias_update_speed
+            delta = torch.sign(target - lf) * (ffn.bias_update_speed * speed_scale)
             ffn.expert_bias.add_(delta).clamp_(-2.5, 2.5)
 
     def moe_load_stats(self) -> Optional[dict]:

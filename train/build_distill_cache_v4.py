@@ -126,6 +126,40 @@ CN_EN_CONFUSION_GROUPS = [
     ["feedback", "非得", "分布", "发布", "反馈"],
     ["online", "哦来", "偶尔", "安装", "在线"],
     ["update", "更新", "安排", "应用", "上传"],
+    # V5 Expanded everyday + modern CN-EN code-switching collision groups
+    ["PIME", "匹美", "皮妹", "批美", "配美"],
+    ["rssh", "人事审核", "如实说", "人设", "软件"],
+    ["HF_ENDPOINT", "回复端点", "划分点", "后方点", "恢复点"],
+    ["send", "森的", "散的", "三的", "发送"],
+    ["file", "发了", "飞了", "废了", "文件"],
+    ["check", "车库", "扯开", "查看", "检查"],
+    ["help", "黑屏", "喝了", "河畔", "帮忙"],
+    ["fix", "非要", "飞向", "方向", "修复"],
+    ["run", "润", "闰", "软", "运行"],
+    ["ping", "平", "瓶", "评", "屏"],
+    ["issue", "艺术", "意识", "一束", "问题"],
+    ["status", "状态", "生态", "尸体", "系统"],
+    ["email", "一买", "意脉", "意外", "邮件"],
+    ["App", "阿婆", "安排", "爱拍", "应用"],
+    ["Word", "我的", "我得", "卧底", "文档"],
+    ["macOS", "买课", "迈克", "麦子", "系统"],
+    ["iOS", "爱哦", "安排", "安装", "系统"],
+    ["overtime", "偶尔", "加班", "超时", "时间"],
+    ["Tailwind", "太晚", "台湾", "太稳", "样式"],
+    ["PostgreSQL", "泡酸菜", "数据库", "配置", "系统"],
+    ["GraphQL", "图形", "架构", "查询", "接口"],
+    ["WebSocket", "网页", "网络", "通道", "连接"],
+    ["Feishu", "飞书", "费事", "非数", "附属"],
+    ["Doubao", "豆包", "都报", "逗宝", "多保"],
+    ["Kimi", "小米", "机密", "科技", "模型"],
+    ["MacBook", "买包", "卖报", "麦宝", "电脑"],
+    ["AirPods", "爱跑", "耳机", "音频", "设备"],
+    ["TensorRT", "腾讯", "推理", "加速", "引擎"],
+    ["Muon", "木偶", "目前", "模型", "优化"],
+    ["MoE", "某鹅", "默认", "模式", "模型"],
+    ["Engram", "恩格", "嗯哼", "记忆", "模块"],
+    ["vLLM", "为了", "未来", "推理", "框架"],
+    ["Codex", "代码", "测试", "助手", "工具"],
 ]
 
 
@@ -574,6 +608,52 @@ def student_filter_hard_negatives(
     return selected
 
 
+def generate_synthetic_cnen_candidates(bench_path: str, n_examples: int, seed: int = 2026) -> list[dict]:
+    """Generate diverse zero-leakage modern CN-EN code-switching contexts for Teacher soft-labeling."""
+    if n_examples <= 0:
+        return []
+    from train.prepare_v5_multitask import MODERN_CN_EN_PATTERNS
+
+    rng = random.Random(seed)
+    scrub_re = load_scrub_regex(bench_path)
+    en_lookup = {g[0].lower(): g for g in CN_EN_CONFUSION_GROUPS}
+    prefixes = [
+        "", "", "今天", "刚才", "明天", "顺便", "下午", "大家", "请问", "麻烦",
+        "记得", "我想", "我们需要", "老板让", "同事说", "群里说", "刚刚", "晚上",
+    ]
+    suffixes = ["", "。", "吧", "一下", "吗", "，谢谢", "，辛苦了", "就行", "看看", "好了"]
+    out = []
+    attempts = 0
+    while len(out) < n_examples and attempts < n_examples * 5:
+        attempts += 1
+        tmpl, words = rng.choice(MODERN_CN_EN_PATTERNS)
+        w = rng.choice(words)
+        grp = en_lookup.get(w.lower())
+        if not grp:
+            continue
+        p_txt = rng.choice(prefixes)
+        s_txt = rng.choice(suffixes)
+        idx = tmpl.find("{w}")
+        if idx < 0:
+            continue
+        left = (p_txt + tmpl[:idx]).strip()
+        right = (tmpl[idx + 3 :] + s_txt).strip()
+        full_chk = left + grp[0] + right
+        if len(left) < 2 or (scrub_re and scrub_re.search(full_chk)):
+            continue
+        use_fim = len(right) >= 3 and rng.random() < 0.45
+        out.append({
+            "before": left,
+            "after": right if use_fim else "",
+            "domain": "code" if rng.random() < 0.65 else "im",
+            "target": grp[0],
+            "cands": list(grp[:6]),
+            "kind": "cn_en_fim" if use_fim else "cn_en",
+        })
+    print(f"[SynthCNEN] Generated {len(out):,} zero-leakage modern CN-EN contexts for Teacher labeling", flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--teacher", required=True, help="e.g. Qwen/Qwen2.5-3B:bf16 or Qwen/Qwen3-4B-Base:w8")
@@ -588,6 +668,7 @@ def main():
     ap.add_argument("--max_per_word", type=int, default=80)
     ap.add_argument("--cn_en_quota", type=int, default=20_000, help="Stratified CN-EN mixed quota")
     ap.add_argument("--cn_en_only", action="store_true", help="Mine ONLY CN-EN mixed examples (to merge into existing ZH cache)")
+    ap.add_argument("--synth_cnen_count", type=int, default=0, help="Add N zero-leakage synthetic modern CN-EN contexts")
     ap.add_argument("--student_filter_ckpt", default="", help="Optional student checkpoint for 10x hard-negative filtering!")
     ap.add_argument("--student_margin_thresh", type=float, default=2.0)
     ap.add_argument("--student_keep_target", type=int, default=85_000)
@@ -603,6 +684,8 @@ def main():
         max_per_word=args.max_per_word,
         cn_en_quota=args.cn_en_quota, cn_en_only=args.cn_en_only,
     )
+    if args.synth_cnen_count > 0:
+        examples.extend(generate_synthetic_cnen_candidates(args.bench, args.synth_cnen_count))
 
     if args.student_filter_ckpt and Path(args.student_filter_ckpt).exists():
         examples = student_filter_hard_negatives(

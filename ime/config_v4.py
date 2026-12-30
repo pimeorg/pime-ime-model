@@ -211,11 +211,44 @@ def mid_36m_engram_config(vocab_size: int = 14336) -> IMEConfigV4:
     )
 
 
+def moe_50m_engram_config(vocab_size: int = 16384) -> IMEConfigV4:
+    """
+    IME-V5-Apex-MoE-50M (<= 50.0M compute MoE params, ~15.42M active backbone!):
+      - 10L, d=512, GQA 8Q/2KV (hd=64), QK-Norm, RoPE, V=16,384 (6,500 single-char CJK + 9.5K EN/tech)
+      - DeepSeek-V3 Fine-Grained Aux-Loss-Free MoE: 1 Shared (256) + 12 Routed Top-2 (160) -> C(12,2)=66 paths/layer
+      - 3 MTP Speculative Decoding Heads (3-4 tok/pass for <PY> -> <OUT> whole-sentence composition!)
+      - 1,000,003 x 64 PQ16 Hashed N-gram Engram Memory (16 MB, zero compute FLOPs, matching Zhiyi Feather 1M scale)
+      - Asymmetric W8 Edge Layers (Layer 0 & 9) + Q4_G32 Middle 8 MoE Layers (.imebin v3 / IMEB0003)
+      - Exact compute params = 49.33M (strictly <= 50M!)
+    """
+    return IMEConfigV4(
+        vocab_size=vocab_size,
+        emb_dim=512,
+        hidden_dim=512,
+        n_layers=10,
+        n_heads=8,
+        n_kv_heads=2,
+        head_dim=64,
+        ffn_dim=0,
+        n_experts=12,
+        top_k=2,
+        ffn_shared=256,
+        ffn_expert=160,
+        max_seq_len=512,
+        mtp_heads=3,
+        engram_rows=1000003,
+        engram_dim=64,
+        engram_pq_subvecs=16,
+        edge_layers_w8=True,
+    )
+
+
 PRESETS_V4 = {
     "mini_14m": mini_14m_config,
     "mid_36m": mid_36m_config,
     "mid_36m_engram": mid_36m_engram_config,
     "moe_proto_32m": moe_proto_32m_config,
+    "moe_50m_engram": moe_50m_engram_config,
     "moe_137m": moe_137m_a27m_config,
     "moe_148m": moe_148m_a23m_config,
 }

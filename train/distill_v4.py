@@ -30,7 +30,7 @@ import torch.nn.functional as F
 from tokenizers import Tokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ime.config_v4 import BOS_ID, IMEConfigV4, MID_ID, PAD_ID, PRE_ID, SUF_ID
+from ime.config_v4 import BOS_ID, EOS_ID, IMEConfigV4, MID_ID, OUT_ID, PAD_ID, PRE_ID, PY_ID, SUF_ID
 from ime.model_v4 import IMETransformerV4
 from ime.quantize_v4 import pq16_decode_table, pq16_encode_table
 from train.pretrain_v4 import (
@@ -38,6 +38,7 @@ from train.pretrain_v4 import (
     build_pince_tables,
     compute_pince_chunk,
     eval_bench_500_lp0,
+    eval_py_compose_probe,
     eval_val_ppl,
 )
 from train.train_teacher import MemmapBlockSampler
@@ -206,6 +207,8 @@ def main():
     ap.add_argument("--cn_en_upsample", type=int, default=1)
     ap.add_argument("--hard_upsample", type=int, default=1, help="Upsample factor for the FIRST (hard-negative) cache")
     ap.add_argument("--train_bin", default="artifacts/v4/tokens/train.bin")
+    ap.add_argument("--compose_bin", default="", help="Optional dedicated <PY>-><OUT> replay bin during distill/QAT")
+    ap.add_argument("--compose_weight", type=float, default=0.18, help="Weight on <PY>-><OUT> replay branch")
     ap.add_argument("--val_bin", default="artifacts/v4/tokens/val.bin")
     ap.add_argument("--tokenizer", default="artifacts/v4/tokenizer_v4.json")
     ap.add_argument("--char_pinyin", default="artifacts/v4_char_pinyin.json")
@@ -249,13 +252,33 @@ def main():
     tok = Tokenizer.from_file(args.tokenizer)
     pince_tables = build_pince_tables(tok, args.char_pinyin, device) if args.pince_weight > 0.0 else None
     bench_items = json.loads(Path(args.bench).read_text(encoding="utf-8"))
-    lm_sampler = MemmapBlockSampler(args.train_bin, seq_len=256, extra_tokens=2, seed=args.seed)
+    lm_sampler = MemmapBlockSampler(args.train_bin, seq_len=256, extra_tokens=max(2, cfg.mtp_heads + 1), seed=args.seed)
+    comp_sampler = (
+        MemmapBlockSampler(args.compose_bin, seq_len=256, extra_tokens=max(2, cfg.mtp_heads + 1), seed=args.seed + 77)
+        if (args.compose_bin and Path(args.compose_bin).exists())
+        else None
+    )
     kd_sampler = OfflineDistillSampler(
         args.distill_cache, cn_en_upsample=args.cn_en_upsample, hard_upsample=args.hard_upsample, seed=args.seed
     )
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # If calibrating PQ16 for the entire run, snap Engram table BEFORE baseline eval so every saved ckpt is PQ16-exact!
+    pq16_frozen = False
+    if args.pq16_calib_steps >= args.steps and args.pq16_calib_steps > 0 and model.engram is not None:
+        cb, cd, cos_sim = pq16_encode_table(
+            model.engram.table.weight, n_subvecs=cfg.engram_pq_subvecs, n_centroids=256
+        )
+        rec = torch.from_numpy(pq16_decode_table(cb, cd)).to(
+            device=model.engram.table.weight.device, dtype=model.engram.table.weight.dtype
+        )
+        with torch.no_grad():
+            model.engram.table.weight.copy_(rec)
+        model.engram.table.weight.requires_grad_(False)
+        pq16_frozen = True
+        print(f"[PQ16 Pre-Freeze] Snapped engram.table to exact PQ16 (cos={cos_sim:.5f}) for all {args.steps} steps!", flush=True)
 
     b0 = eval_bench_500_lp0(model, tok, bench_items, device)
     print(f"[DistillV4 Baseline] bench500={b0['bench500_top1_pct']:.2f}% | {b0['by_cat']}", flush=True)
@@ -265,7 +288,7 @@ def main():
         lr=args.lr, betas=(0.9, 0.95), fused=True,
     )
     ema_shadow = (
-        {k: v.detach().float().clone() for k, v in model.state_dict().items()}
+        {k: v.detach().float().cpu().clone() for k, v in model.state_dict().items()}
         if args.ema_decay > 0.0
         else None
     )
@@ -278,7 +301,6 @@ def main():
     t_log = t0
     r_lm = r_kd = r_gt = r_ta = 0.0
     log_n = 0
-    pq16_frozen = False
 
     for step in range(args.steps):
         # Optional PQ16 Engram calibration: snap table to exact PQ16 centroids for final N steps -> 0.00% export drop!
@@ -298,7 +320,7 @@ def main():
                 model.engram.table.weight.copy_(rec)
             model.engram.table.weight.requires_grad_(False)
             if ema_shadow is not None:
-                ema_shadow["engram.table.weight"].copy_(rec.float())
+                ema_shadow["engram.table.weight"].copy_(rec.detach().float().cpu())
             pq16_frozen = True
             print(
                 f"  >>> [PQ16 Calib step {step}] Froze engram.table to exact PQ16 (cos={cos_sim:.5f}) for final {args.steps - step} steps!",
@@ -317,23 +339,92 @@ def main():
 
         opt.zero_grad(set_to_none=True)
 
-        # 1. Causal LM + FIM + MTP + optional PinCE regularization (keeps fluent generation & association calibrated!)
+        # 1. Chunked Causal LM + FIM + 3-Head MTP + PinCE regularization (saves ~1.4GB VRAM on 8GB 4060!)
         x_lm, y_all = lm_sampler.next_batch(args.lm_batch, device)
         y1 = y_all[:, :256].reshape(-1)
         y2 = y_all[:, 1:257].reshape(-1)
+        y3 = y_all[:, 2:258].reshape(-1) if cfg.mtp_heads >= 2 else None
+        y4 = y_all[:, 3:259].reshape(-1) if cfg.mtp_heads >= 3 else None
+        n_lm = y1.numel()
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             h_lm, zl1 = model.forward_hidden(x_lm)
+            # Capture MoE expert load ONLY from unpadded real LM corpus (NEVER from PAD-heavy KD batches!)
+            lm_moe_loads = (
+                [layer.ffn.last_load_frac.detach().clone() for layer in model.layers]
+                if cfg.is_moe()
+                else None
+            )
             hf = h_lm.reshape(-1, cfg.hidden_dim)
-            lg_lm = model.project_logits(hf)
-            loss_lm = F.cross_entropy(lg_lm, y1)
-            if pince_tables is not None:
-                ps, pc = compute_pince_chunk(lg_lm, y1, pince_tables)
-                if pc > 0:
-                    loss_lm = loss_lm + args.pince_weight * (ps / pc)
-            if cfg.mtp_heads >= 1:
-                loss_lm = loss_lm + 0.15 * F.cross_entropy(model.project_mtp_logits(hf, 0), y2)
+            ce_sum = torch.zeros((), device=device, dtype=torch.float32)
+            mtp_sum = torch.zeros((), device=device, dtype=torch.float32)
+            pin_sum = torch.zeros((), device=device, dtype=torch.float32)
+            pin_cnt = 0
+            for s in range(0, n_lm, 1024):
+                e = min(s + 1024, n_lm)
+                hc = hf[s:e]
+                lg_c = model.project_logits(hc)
+                ce_sum = ce_sum + F.cross_entropy(lg_c, y1[s:e], reduction="sum")
+                if pince_tables is not None:
+                    ps, pc = compute_pince_chunk(lg_c, y1[s:e], pince_tables)
+                    pin_sum = pin_sum + ps
+                    pin_cnt += pc
+                if cfg.mtp_heads >= 1:
+                    mtp_sum = mtp_sum + 0.15 * F.cross_entropy(model.project_mtp_logits(hc, 0), y2[s:e], reduction="sum")
+                if cfg.mtp_heads >= 2 and y3 is not None and (step % 2 == 0):
+                    mtp_sum = mtp_sum + 0.08 * F.cross_entropy(model.project_mtp_logits(hc, 1), y3[s:e], reduction="sum")
+                if cfg.mtp_heads >= 3 and y4 is not None and (step % 2 == 0):
+                    mtp_sum = mtp_sum + 0.04 * F.cross_entropy(model.project_mtp_logits(hc, 2), y4[s:e], reduction="sum")
+            loss_lm = (ce_sum + mtp_sum) / n_lm
+            if pince_tables is not None and pin_cnt > 0:
+                loss_lm = loss_lm + args.pince_weight * (pin_sum / pin_cnt)
             loss_lm = loss_lm + cfg.router_z_loss_coef * zl1
         (args.lm_weight * loss_lm).backward()
+
+        # 1b. Dedicated <OUT>..<EOS>-masked <PY>-><OUT> replay + exact in-span 3-head MTP QAT!
+        #     Supervises ONLY complete-prompt <OUT>..<EOS> output tokens (0% random-typo <PY> noise,
+        #     0% cross-<EOS> MTP leak, ~3x fewer vocab projections!).
+        if comp_sampler is not None and args.compose_weight > 0.0:
+            x_cp, yc_all = comp_sampler.next_batch(max(12, args.lm_batch // 2), device)
+            # Build exact complete-prompt output mask on CPU: state 0=wait <PY>, 1=in <PY>, 2=in <OUT>..<EOS>
+            x_np = x_cp.cpu().numpy()
+            B_cp, T_cp = x_np.shape
+            m_out_np = np.zeros((B_cp, T_cp), dtype=np.bool_)
+            for bi in range(B_cp):
+                st = 0
+                row = x_np[bi]
+                for ti in range(T_cp):
+                    tk = int(row[ti])
+                    if tk == PY_ID:
+                        st = 1
+                    elif tk == OUT_ID and st == 1:
+                        st = 2
+                        m_out_np[bi, ti] = True
+                    elif tk == EOS_ID or tk == BOS_ID:
+                        st = 0
+                    elif st == 2:
+                        m_out_np[bi, ti] = True
+            m1_f = torch.from_numpy(m_out_np.reshape(-1)).to(device, non_blocking=True)
+            n_out = int(m1_f.sum().item())
+            if n_out > 0:
+                yc1 = yc_all[:, :256].reshape(-1)[m1_f]
+                yc2 = yc_all[:, 1:257].reshape(-1)[m1_f]
+                yc3 = yc_all[:, 2:258].reshape(-1)[m1_f] if cfg.mtp_heads >= 2 else None
+                yc4 = yc_all[:, 3:259].reshape(-1)[m1_f] if cfg.mtp_heads >= 3 else None
+                m2 = yc1 != EOS_ID
+                m3 = m2 & (yc2 != EOS_ID) if yc3 is not None else None
+                m4 = m3 & (yc3 != EOS_ID) if yc4 is not None else None
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    h_cp, zlc = model.forward_hidden(x_cp)
+                    h_out = h_cp.reshape(-1, cfg.hidden_dim)[m1_f]
+                    cp_loss = F.cross_entropy(model.project_logits(h_out), yc1)
+                    if cfg.mtp_heads >= 1 and bool(m2.any()):
+                        cp_loss = cp_loss + 0.25 * F.cross_entropy(model.project_mtp_logits(h_out[m2], 0), yc2[m2])
+                    if cfg.mtp_heads >= 2 and m3 is not None and bool(m3.any()):
+                        cp_loss = cp_loss + 0.16 * F.cross_entropy(model.project_mtp_logits(h_out[m3], 1), yc3[m3])
+                    if cfg.mtp_heads >= 3 and m4 is not None and bool(m4.any()):
+                        cp_loss = cp_loss + 0.10 * F.cross_entropy(model.project_mtp_logits(h_out[m4], 2), yc4[m4])
+                    loss_cp = cp_loss + cfg.router_z_loss_coef * zlc
+                (args.compose_weight * loss_cp).backward()
 
         # 2. Offline Qwen/DeepSeek Candidate Sequence KL + Pairwise Margin + Cursor FIM (strictly lp=0!)
         kd_l = gt_a = ta_a = 0.0
@@ -352,7 +443,11 @@ def main():
 
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
-        model.update_moe_biases()
+        if lm_moe_loads is not None:
+            with torch.no_grad():
+                for layer, lf in zip(model.layers, lm_moe_loads):
+                    layer.ffn.last_load_frac.copy_(lf)
+            model.update_moe_biases(speed_scale=0.1)
 
         if ema_shadow is not None:
             d = args.ema_decay
@@ -360,10 +455,11 @@ def main():
                 for k, v in model.state_dict().items():
                     if k == "engram.table.weight" and pq16_frozen:
                         continue
+                    v_cpu = v.detach().cpu()
                     if v.is_floating_point():
-                        ema_shadow[k].mul_(d).add_(v.detach().float(), alpha=1.0 - d)
+                        ema_shadow[k].mul_(d).add_(v_cpu.float(), alpha=1.0 - d)
                     else:
-                        ema_shadow[k].copy_(v)
+                        ema_shadow[k].copy_(v_cpu)
 
         r_lm += loss_lm.item()
         r_kd += kd_l
@@ -375,9 +471,14 @@ def main():
             now = time.perf_counter()
             sps = log_n / max(now - t_log, 1e-6)
             eta = (args.steps - step - 1) / max(sps, 1e-6) / 60.0
+            moe_s = ""
+            if cfg.is_moe():
+                ms = model.moe_load_stats()
+                bmax = max(float(layer.ffn.expert_bias.abs().max().item()) for layer in model.layers)
+                moe_s = f" | moe=[{ms['avg_min_load']:.3f}..{ms['avg_max_load']:.3f}] bmax={bmax:.3f}"
             print(
                 f"[DistillV4] step {step+1:4d}/{args.steps} | lm={r_lm/log_n:.4f} kd={r_kd/log_n:.4f} "
-                f"gt_acc={100*r_gt/log_n:.1f}% t_agree={100*r_ta/log_n:.1f}% lr={lr:.2e} {sps:.2f} step/s ETA={eta:.1f}m",
+                f"gt_acc={100*r_gt/log_n:.1f}% t_agree={100*r_ta/log_n:.1f}% lr={lr:.2e} {sps:.2f} step/s ETA={eta:.1f}m{moe_s}",
                 flush=True,
             )
             r_lm = r_kd = r_gt = r_ta = 0.0
@@ -387,9 +488,11 @@ def main():
         if (step + 1) % args.eval_interval == 0 or (step + 1) == args.steps:
             ev_ppl = eval_val_ppl(model, args.val_bin, 256, 24, device, max_batches=32)
             b5 = eval_bench_500_lp0(model, tok, bench_items, device)
+            pyp = eval_py_compose_probe(model, tok, device) if comp_sampler is not None else {}
+            py_s = f" | py_probe={pyp['py_probe_pct']:.1f}% {pyp['py_fails']}" if pyp else ""
             print(
                 f"  >>> [EVAL step {step+1}] val_ppl={ev_ppl['val_ppl']:.2f} | "
-                f"bench500={b5['bench500_top1_pct']:.2f}% (top3={b5['bench500_top3_pct']:.1f}%) | {b5['by_cat']}",
+                f"bench500={b5['bench500_top1_pct']:.2f}% (top3={b5['bench500_top3_pct']:.1f}%) | {b5['by_cat']}{py_s}",
                 flush=True,
             )
             if b5["bench500_top1_pct"] >= best_b500:
@@ -398,12 +501,14 @@ def main():
                 torch.save({"config": cfg.to_dict(), "state_dict": best_state, "eval": b5, "ppl": ev_ppl, "step": step + 1, "source": "live"}, out_dir / "best_distill.pt")
 
             if ema_shadow is not None:
-                live_backup = {k: v.detach().clone() for k, v in model.state_dict().items()}
-                model.load_state_dict({k: v.to(live_backup[k].dtype) for k, v in ema_shadow.items()})
+                live_backup = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                model.load_state_dict({k: v.to(device=device, dtype=live_backup[k].dtype) for k, v in ema_shadow.items()})
                 b5_ema = eval_bench_500_lp0(model, tok, bench_items, device)
+                pyp_ema = eval_py_compose_probe(model, tok, device) if comp_sampler is not None else {}
+                py_es = f" | py_probe={pyp_ema['py_probe_pct']:.1f}%" if pyp_ema else ""
                 print(
                     f"  >>> [EMA  step {step+1}] bench500={b5_ema['bench500_top1_pct']:.2f}% "
-                    f"(top3={b5_ema['bench500_top3_pct']:.1f}%) | {b5_ema['by_cat']}",
+                    f"(top3={b5_ema['bench500_top3_pct']:.1f}%) | {b5_ema['by_cat']}{py_es}",
                     flush=True,
                 )
                 if b5_ema["bench500_top1_pct"] >= best_b500:
@@ -413,7 +518,7 @@ def main():
                 if (step + 1) == args.steps:
                     final_st = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                     torch.save({"config": cfg.to_dict(), "state_dict": final_st, "eval": b5_ema, "ppl": ev_ppl, "step": step + 1, "source": "ema_final"}, out_dir / "final_distill.pt")
-                model.load_state_dict(live_backup)
+                model.load_state_dict({k: v.to(device) for k, v in live_backup.items()})
             elif (step + 1) == args.steps:
                 final_st = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 torch.save({"config": cfg.to_dict(), "state_dict": final_st, "eval": b5, "ppl": ev_ppl, "step": step + 1, "source": "live_final"}, out_dir / "final_distill.pt")

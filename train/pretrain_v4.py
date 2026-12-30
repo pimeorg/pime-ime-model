@@ -36,13 +36,17 @@ from ime.config_v4 import (
     APP_IM_ID,
     BOS_ID,
     DOMAIN_TO_TOKEN_ID_V4,
+    EOS_ID,
     IMEConfigV4,
     MID_ID,
+    OUT_ID,
     PRE_ID,
     PRESETS_V4,
+    PY_ID,
     SUF_ID,
 )
 from ime.model_v4 import IMETransformerV4
+from train.muon import HybridMuonAdamW, build_muon_param_groups
 from train.train_teacher import MemmapBlockSampler, get_wsd_lr
 
 
@@ -250,6 +254,54 @@ def eval_bench_500_lp0(model: IMETransformerV4, tok: Tokenizer, bench_items: lis
     }
 
 
+@torch.no_grad()
+def eval_py_compose_probe(model: IMETransformerV4, tok: Tokenizer, device: torch.device) -> dict:
+    """Fast 16-case greedy `<PY> -> <OUT>` probe tracking mixed-pinyin, typo & CN-EN mastery live!"""
+    cases = [
+        ("", "wmmtjian", "我们明天见"),
+        ("", "gswomenyixia", "告诉我们一下"),
+        ("", "nidezyzuowanlema", "你的作业做完了吗"),
+        ("", "wsyige", "我是一个"),
+        ("", "shemne", "什么"),
+        ("", "shnme", "什么"),
+        ("", "sheenme", "什么"),
+        ("", "kahui", "开会"),
+        ("", "huajing", "环境"),
+        ("", "dangwu", "耽误"),
+        ("", "moxung", "模型"),
+        ("", "qingwnezhegezenmeyong", "请问这个怎么用"),
+        ("", "chongqiyixiadockerrongqi", "重启一下Docker容器"),
+        ("", "zhezhoudekpizenyang", "这周的KPI怎样"),
+        ("", "geiwosendgefile", "给我send个file"),
+        ("", "woyongpyhton", "我用Python"),
+    ]
+    model.eval()
+    ok = 0
+    samples = []
+    for before, keys, exp in cases:
+        ids = [BOS_ID, APP_IM_ID]
+        if before:
+            ids += [PRE_ID] + tok.encode(before).ids
+        ids += [PY_ID] + tok.encode(keys).ids + [OUT_ID]
+        cur = torch.tensor([ids], dtype=torch.long, device=device)
+        gen_ids = []
+        for _ in range(28):
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                h, _ = model.forward_hidden(cur)
+                nxt = int(model.project_logits(h[:, -1:, :]).argmax(dim=-1).item())
+            if nxt == EOS_ID:
+                break
+            gen_ids.append(nxt)
+            cur = torch.cat([cur, torch.tensor([[nxt]], dtype=torch.long, device=device)], dim=1)
+        got = tok.decode(gen_ids, skip_special_tokens=True).replace(" ", "")
+        hit = (got.lower() == exp.lower().replace(" ", ""))
+        ok += int(hit)
+        if not hit and len(samples) < 6:
+            samples.append(f"{keys}:{got}!={exp}")
+    model.train()
+    return {"py_probe_pct": round(100.0 * ok / len(cases), 1), "py_fails": samples}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preset", choices=list(PRESETS_V4.keys()), default="mini_14m")
@@ -265,13 +317,17 @@ def main():
     ap.add_argument("--peak_lr", type=float, default=1.0e-3)
     ap.add_argument("--min_lr", type=float, default=5.0e-5)
     ap.add_argument("--weight_decay", type=float, default=0.1)
+    ap.add_argument("--optimizer", choices=["adamw", "muon"], default="adamw")
+    ap.add_argument("--muon_lr_mult", type=float, default=1.5)
     ap.add_argument("--mtp1_weight", type=float, default=0.20)
     ap.add_argument("--mtp2_weight", type=float, default=0.10)
+    ap.add_argument("--mtp3_weight", type=float, default=0.05)
     ap.add_argument("--mtp_every", type=int, default=1, help="Compute MTP loss every N micro-batches (e.g. 4 for +30% speed)")
     ap.add_argument("--pince_weight", type=float, default=0.0, help="Pinyin-Confusable CE loss weight (e.g. 0.35)")
     ap.add_argument("--char_pinyin", default="artifacts/v4_char_pinyin.json")
     ap.add_argument("--engram_lr_mult", type=float, default=1.0, help="LR multiplier for fresh Engram memory params")
     ap.add_argument("--compile", action="store_true", help="Enable torch.compile on backbone forward_hidden")
+    ap.add_argument("--py_probe", action="store_true", help="Evaluate 16-case <PY>-><OUT> composition probe at each eval")
     ap.add_argument("--init_ckpt", default="", help="Warm-start weights at step 0 with fresh LR schedule")
     ap.add_argument("--grad_ckpt", action="store_true")
     ap.add_argument("--eval_interval", type=int, default=500)
@@ -340,11 +396,21 @@ def main():
         )
 
     bench_items = json.loads(Path(args.bench).read_text(encoding="utf-8")) if (is_master and Path(args.bench).exists()) else []
-    sampler = MemmapBlockSampler(args.train_bin, seq_len=args.seq_len, extra_tokens=3, seed=args.seed + rank * 97)
-    opt = torch.optim.AdamW(
-        build_param_groups_v4(raw_model, args.weight_decay, engram_lr_mult=args.engram_lr_mult),
-        lr=args.peak_lr, betas=(0.9, 0.95), fused=True,
-    )
+    extra_toks = max(3, cfg.mtp_heads + 1)
+    sampler = MemmapBlockSampler(args.train_bin, seq_len=args.seq_len, extra_tokens=extra_toks, seed=args.seed + rank * 97)
+    if args.optimizer == "muon":
+        pgs = build_muon_param_groups(
+            raw_model, weight_decay=args.weight_decay, engram_lr_mult=args.engram_lr_mult, muon_lr_mult=args.muon_lr_mult
+        )
+        opt = HybridMuonAdamW(pgs, lr=args.peak_lr, weight_decay=args.weight_decay)
+        if is_master:
+            n_m = sum(p.numel() for g in pgs if g.get("use_muon") for p in g["params"])
+            print(f"[Optimizer] Hybrid Muon ({n_m/1e6:.2f}M 2D/3D params, mult={args.muon_lr_mult}x) + AdamW!", flush=True)
+    else:
+        opt = torch.optim.AdamW(
+            build_param_groups_v4(raw_model, args.weight_decay, engram_lr_mult=args.engram_lr_mult),
+            lr=args.peak_lr, betas=(0.9, 0.95), fused=True,
+        )
 
     best_val = float("inf")
     best_b500 = 0.0
@@ -379,6 +445,7 @@ def main():
             y1 = y_all[:, : args.seq_len].reshape(-1)
             y2 = y_all[:, 1 : args.seq_len + 1].reshape(-1)
             y3 = y_all[:, 2 : args.seq_len + 2].reshape(-1)
+            y4 = y_all[:, 3 : args.seq_len + 3].reshape(-1) if cfg.mtp_heads >= 3 else None
             n_toks = y1.numel()
             do_mtp = (cfg.mtp_heads >= 1) and ((ga % max(1, args.mtp_every)) == 0)
 
@@ -402,6 +469,8 @@ def main():
                         mtp_sum = mtp_sum + args.mtp1_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 0), y2[s:e], reduction="sum")
                         if cfg.mtp_heads >= 2:
                             mtp_sum = mtp_sum + args.mtp2_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 1), y3[s:e], reduction="sum")
+                        if cfg.mtp_heads >= 3 and y4 is not None:
+                            mtp_sum = mtp_sum + args.mtp3_weight * F.cross_entropy(raw_model.project_mtp_logits(hc, 2), y4[s:e], reduction="sum")
                 loss_lm = ce_sum / n_toks
                 loss_mtp = mtp_sum / n_toks
                 loss_pince = (pince_sum / max(1, pince_cnt)) if (pince_tables is not None and pince_cnt > 0) else torch.zeros((), device=device, dtype=torch.float32)
@@ -445,9 +514,12 @@ def main():
         if is_master and ((step + 1) % args.eval_interval == 0 or (step + 1) == total_steps):
             ev = eval_val_ppl(raw_model, args.val_bin, args.seq_len, args.micro_batch, device)
             b5 = eval_bench_500_lp0(raw_model, tok, bench_items, device) if bench_items else {}
-            rec = {"step": step + 1, "tokens": (step + 1) * tokens_per_step, "lr": lr, **ev, **b5}
+            pyp = eval_py_compose_probe(raw_model, tok, device) if args.py_probe else {}
+            rec = {"step": step + 1, "tokens": (step + 1) * tokens_per_step, "lr": lr, **ev, **b5, **pyp}
             with open(metrics_path, "a", encoding="utf-8") as mf:
                 mf.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            if pyp:
+                print(f"  >>> [PY-COMPOSE step {step+1}] hit={pyp['py_probe_pct']:.1f}% fails={pyp['py_fails']}", flush=True)
             print(
                 f"  >>> [EVAL step {step+1}] val_ppl={ev['val_ppl']:.2f} top1={ev['top1']*100:.2f}% | "
                 f"bench500={b5.get('bench500_top1_pct', 0):.2f}% {b5.get('by_cat', {})}",

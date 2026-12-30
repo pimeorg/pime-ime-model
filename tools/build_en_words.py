@@ -67,16 +67,25 @@ CURATED_EN = [
     "vllm", "triton", "lora", "gguf", "safetensors", "onnx", "pytorch", "cuda", "prompt", "agent",
     "mcp", "MCP", "markdown", "regex", "fastapi", "pandas", "numpy", "vite", "tailwind", "cargo",
     "cmake", "pytest", "emoji", "wifi", "bluetooth", "bilibili", "youtube", "twitter", "reddit",
+    # Everyday Pinyin-colliding English words & modern 2025-2026 terms (unchained for 50M MoE context!)
+    "run", "Run", "ping", "Ping", "can", "man", "long", "sun", "fun", "main", "mail", "fail",
+    "line", "fine", "nine", "mine", "ban", "fan", "pan", "bin", "pin", "song", "hang", "bang",
+    "send", "file", "check", "help", "fix", "issue", "status", "email", "meeting", "overtime",
+    "Codex", "Antigravity", "Muon", "Engram", "TensorRT", "FlashAttention", "Feishu", "Doubao",
+    "Kimi", "MacBook", "AirPods", "GraphQL", "WebSocket", "PostgreSQL", "SQLite", "MongoDB",
+    "ClickHouse", "Cloudflare", "Vercel", "Supabase", "Tailwind", "NextJS", "Electron", "Tauri",
+    "Flutter", "SwiftUI", "Neovim", "JetBrains", "PyCharm", "Xcode", "DirectML", "Vulkan",
+    "WireGuard", "Tailscale", "Clash", "Mihomo", "OpenVPN", "HF", "FP8", "RoPE", "GQA", "SwiGLU",
 ]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--en_dict", default=r"E:\pime\pime-public-plugin\plugins\translate\pime-english-translate\assets\english.dict")
-    ap.add_argument("--char_py", default=r"E:\work\ime-model\artifacts\v4_char_pinyin.json")
-    ap.add_argument("--out", default=r"E:\work\ime-model\artifacts\v4\en_words.tsv")
-    ap.add_argument("--min_freq", type=int, default=200)
-    ap.add_argument("--max_words", type=int, default=18000)
+    ap.add_argument("--char_py", default=r"E:\pime\ime-model\artifacts\v4_char_pinyin.json")
+    ap.add_argument("--out", default=r"E:\pime\ime-model\artifacts\v4\en_words.tsv")
+    ap.add_argument("--min_freq", type=int, default=150)
+    ap.add_argument("--max_words", type=int, default=22000)
     args = ap.parse_args()
 
     valid_syls = set()
